@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex">
+<title>Meza Scholars</title>
+<!-- Short link for the English site: calculator.mezascholars.com/en
+     Sends visitors to the main page in English and keeps any ad-tracking
+     parameters (fbclid, utm_*) so Meta and Calendly attribution still work. -->
+<script>
+(function () {
+  var p = new URLSearchParams(window.location.search);
+  p.set('lang', 'en');
+  window.location.replace('/?' + p.toString() + window.location.hash);
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=/?lang=en"></noscript>
+</head>
+<body>
+<p><a href="/?lang=en">Continue to Meza Scholars</a></p>
+</body>
+</html>

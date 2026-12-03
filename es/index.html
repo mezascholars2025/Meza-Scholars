@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex">
+<title>Meza Scholars</title>
+<!-- Short link for the Spanish site: calculator.mezascholars.com/es
+     Sends visitors to the main page (Spanish is the default) and keeps any
+     ad-tracking parameters (fbclid, utm_*). -->
+<script>
+(function () {
+  var p = new URLSearchParams(window.location.search);
+  p.delete('lang');
+  var qs = p.toString();
+  window.location.replace('/' + (qs ? '?' + qs : '') + window.location.hash);
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=/"></noscript>
+</head>
+<body>
+<p><a href="/">Continuar a Meza Scholars</a></p>
+</body>
+</html>
