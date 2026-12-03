@@ -2423,7 +2423,17 @@ function renderFaq(c) {
   });
 })();
 
-setLang('es');
+// Starting language: Spanish by default; a link with ?lang=en opens the page
+// in English (used by the English Meta ads).
+(function initialLang() {
+  var start = 'es';
+  try {
+    var q = (new URLSearchParams(window.location.search).get('lang') || '').toLowerCase();
+    if (q === 'en') start = 'en';
+  } catch (e) {}
+  setLang(start);
+  document.documentElement.lang = start;
+})();
 
 // --- Language-toggle tracking (fires only on real user clicks, not initial load) ---
 (function trackLanguageToggle() {
