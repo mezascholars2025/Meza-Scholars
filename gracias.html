@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>¡Llamada reservada! | Meza Scholars</title>
+<link rel="icon" href="favicon.ico">
+
+<!-- Meta Pixel Code (same pixel as index.html) -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1979333789636738');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+
+<!-- Microsoft Clarity -->
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "xzc3h481kq");
+</script>
+<!-- End Microsoft Clarity -->
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FTS5MKYBQE"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-FTS5MKYBQE');
+</script>
+<!-- End Google tag -->
+
+<script>
+// ============================================================
+// BOOKING CONFIRMATION EVENT
+// Calendly redirects here after a consult is booked, so every load of this
+// page is a real booking. Fires Meta "Schedule" (use it for the Consult Booked
+// conversion), a GA4 event and a Clarity tag. A refresh in the same tab does
+// not fire it twice.
+// ============================================================
+(function bookingConfirmed() {
+  var params = new URLSearchParams(window.location.search);
+  var key = 'ms_booked_' + (params.get('event_start_time') || params.get('invitee_email') || 'x');
+  var already = false;
+  try { already = sessionStorage.getItem(key) === '1'; } catch (e) {}
+  if (already) return;
+
+  var src = params.get('utm_source') || 'direct';
+  if (typeof fbq === 'function') {
+    fbq('track', 'Schedule', { content_name: 'Free Consultation', source: src });
+  }
+  if (typeof gtag === 'function') {
+    gtag('event', 'consult_booked', { source: src });
+  }
+  if (typeof clarity === 'function') {
+    clarity('set', 'consult_booked', 'yes');
+  }
+  try { sessionStorage.setItem(key, '1'); } catch (e) {}
+})();
+</script>
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #3F60A1;
+    --navy-dark: #2B4478;
+    --gold: #E9A921;
+    --cream: #FBF6EA;
+    --cream-dark: #F2E8CF;
+    --text: #1F2A44;
+  }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 16px 48px;
+    line-height: 1.5;
+  }
+  .top {
+    width: 100%;
+    max-width: 560px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .brand img { width: 40px; height: 40px; object-fit: contain; }
+  .brand span { font-weight: 800; color: var(--navy); letter-spacing: 0.03em; text-transform: uppercase; font-size: 14px; }
+  .lang { display: flex; border: 1px solid var(--navy); border-radius: 999px; overflow: hidden; }
+  .lang button {
+    background: transparent; border: 0; padding: 6px 12px; font-weight: 700;
+    color: var(--navy); cursor: pointer; font-size: 13px;
+  }
+  .lang button.active { background: var(--navy); color: var(--gold); }
+
+  .card {
+    width: 100%;
+    max-width: 560px;
+    background: #ffffff;
+    border-radius: 18px;
+    border-top: 6px solid var(--gold);
+    box-shadow: 0 10px 30px rgba(43, 68, 120, 0.12);
+    padding: 32px 24px;
+  }
+  .check {
+    width: 64px; height: 64px; border-radius: 50%;
+    background: var(--navy); color: var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 34px; font-weight: 800; margin: 0 auto 16px;
+  }
+  h1 { color: var(--navy); font-size: 26px; text-align: center; line-height: 1.2; margin-bottom: 8px; }
+  .sub { text-align: center; color: #4A5878; margin-bottom: 4px; }
+  .when {
+    display: none;
+    text-align: center; font-weight: 700; color: var(--navy-dark);
+    background: var(--cream); border-radius: 10px; padding: 10px 12px; margin: 16px 0 4px;
+  }
+  h2 { color: var(--navy); font-size: 17px; margin: 24px 0 12px; }
+  ol { list-style: none; counter-reset: step; }
+  ol li {
+    counter-increment: step;
+    position: relative;
+    padding: 0 0 14px 44px;
+  }
+  ol li::before {
+    content: counter(step);
+    position: absolute; left: 0; top: 0;
+    width: 30px; height: 30px; border-radius: 50%;
+    background: var(--gold); color: var(--navy-dark);
+    font-weight: 800; display: flex; align-items: center; justify-content: center;
+  }
+  ol li strong { color: var(--navy-dark); display: block; }
+  .note {
+    background: var(--cream); border-left: 4px solid var(--gold);
+    border-radius: 8px; padding: 12px 14px; font-size: 14px; color: #4A5878; margin-top: 8px;
+  }
+  .btns { display: flex; flex-direction: column; gap: 10px; margin-top: 24px; }
+  .btn {
+    display: block; text-align: center; text-decoration: none; font-weight: 800;
+    border-radius: 12px; padding: 14px 16px; font-size: 15px;
+  }
+  .btn-primary { background: var(--navy); color: #ffffff; }
+  .btn-secondary { background: transparent; color: var(--navy); border: 2px solid var(--navy); }
+  .nowrap { white-space: nowrap; }
+  .foot { margin-top: 24px; font-size: 13px; color: #6B7896; text-align: center; }
+  .foot a { color: var(--navy); }
+  [data-lang="en"] .es, [data-lang="es"] .en { display: none; }
+</style>
+</head>
+<body data-lang="es">
+
+<div class="top">
+  <a class="brand" href="/">
+    <img src="logo.png" alt="Meza Scholars">
+    <span>Meza Scholars</span>
+  </a>
+  <div class="lang" role="group" aria-label="Idioma / Language">
+    <button type="button" data-set="es" class="active">ES</button>
+    <button type="button" data-set="en">EN</button>
+  </div>
+</div>
+
+<main class="card">
+  <div class="check" aria-hidden="true">✓</div>
+
+  <h1>
+    <span class="es">¡Listo! Su llamada está reservada.</span>
+    <span class="en">You're all set! Your call is booked.</span>
+  </h1>
+  <p class="sub">
+    <span class="es">Llamada gratis de 15 minutos con Meza Scholars por Zoom.</span>
+    <span class="en">Free 15-minute call with Meza Scholars on Zoom.</span>
+  </p>
+  <p class="when" id="when"></p>
+
+  <h2>
+    <span class="es">Para aprovechar al máximo la llamada:</span>
+    <span class="en">To get the most out of the call:</span>
+  </h2>
+  <ol>
+    <li>
+      <strong class="es">Revise su correo</strong>
+      <strong class="en">Check your email</strong>
+      <span class="es">Le enviamos la confirmación con el enlace de Zoom. Agréguela a su calendario para no olvidarla.</span>
+      <span class="en">We sent your confirmation with the Zoom link. Add it to your calendar so you don't miss it.</span>
+    </li>
+    <li>
+      <strong class="es">Tenga a mano el último puntaje</strong>
+      <strong class="en">Have the latest score ready</strong>
+      <span class="es">El último SAT o PSAT de su hijo/a, si lo tiene. Si no lo tiene, no se preocupe: lo revisamos juntos.</span>
+      <span class="en">Your student's latest SAT or PSAT score, if you have it. If not, no problem — we'll figure it out together.</span>
+    </li>
+    <li>
+      <strong class="es">Si puede, que su hijo/a esté en la llamada</strong>
+      <strong class="en">If possible, have your student join</strong>
+      <span class="es">Así armamos un plan con metas reales para Bright Futures.</span>
+      <span class="en">That way we can build a plan with real Bright Futures targets.</span>
+    </li>
+  </ol>
+
+  <p class="note">
+    <span class="es">¿Necesita cambiar la hora? Use el enlace de su correo de confirmación para reprogramar. Preferimos moverla a que se pierda la llamada.</span>
+    <span class="en">Need a different time? Use the link in your confirmation email to reschedule. We'd rather move it than have you miss it.</span>
+  </p>
+
+  <div class="btns">
+    <a class="btn btn-primary" href="/" id="back-link">
+      <span class="es">Volver a la calculadora</span>
+      <span class="en">Back to the calculator</span>
+    </a>
+    <a class="btn btn-secondary" href="tel:+17542524418">
+      <span class="es">¿Preguntas? Llámenos: <span class="nowrap">(754) 252-4418</span></span>
+      <span class="en">Questions? Call us: <span class="nowrap">(754) 252-4418</span></span>
+    </a>
+  </div>
+</main>
+
+<p class="foot">© Meza Scholars LLC · <a href="mailto:mezascholars2025@gmail.com">mezascholars2025@gmail.com</a></p>
+
+<script>
+(function () {
+  var params = new URLSearchParams(window.location.search);
+
+  // Language: ?lang=en wins, then the browser language, default Spanish.
+  var lang = (params.get('lang') || '').toLowerCase();
+  if (lang !== 'en' && lang !== 'es') {
+    var nav = (navigator.language || 'es').toLowerCase();
+    lang = nav.indexOf('en') === 0 ? 'en' : 'es';
+  }
+  function setLang(l) {
+    document.body.setAttribute('data-lang', l);
+    document.documentElement.lang = l;
+    document.querySelectorAll('.lang button').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-set') === l);
+    });
+    document.title = l === 'en' ? 'Call booked! | Meza Scholars' : '¡Llamada reservada! | Meza Scholars';
+    showWhen(l);
+    var back = document.getElementById('back-link');
+    if (back) back.href = l === 'en' ? '/?lang=en' : '/';
+  }
+  document.querySelectorAll('.lang button').forEach(function (b) {
+    b.addEventListener('click', function () { setLang(b.getAttribute('data-set')); });
+  });
+
+  // Show the booked time when Calendly passes event details.
+  function showWhen(l) {
+    var el = document.getElementById('when');
+    var start = params.get('event_start_time');
+    if (!el || !start) return;
+    var d = new Date(start);
+    if (isNaN(d.getTime())) return;
+    try {
+      var text = d.toLocaleString(l === 'en' ? 'en-US' : 'es-US', {
+        weekday: 'long', month: 'long', day: 'numeric',
+        hour: 'numeric', minute: '2-digit',
+        timeZone: 'America/New_York', timeZoneName: 'short'
+      });
+      el.textContent = (l === 'en' ? 'Your call: ' : 'Su llamada: ') + text;
+      el.style.display = 'block';
+    } catch (e) {}
+  }
+
+  setLang(lang);
+})();
+</script>
+</body>
+</html>
