@@ -199,6 +199,7 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
     transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
   }
   .stat-cell:last-child { border-right: none; }
+  .stat-note { font-size: 11px; color: #5C6E92; text-align: center; margin: 6px 12px 0; line-height: 1.35; }
   a.stat-link { display: block; text-decoration: none; color: inherit; cursor: pointer; }
   a.stat-link .stat-lbl { text-decoration: underline; text-decoration-color: rgba(92,110,146,0.45); text-underline-offset: 2px; }
   a.stat-link:focus-visible { outline: 2px solid #2A5298; outline-offset: 2px; }
@@ -534,6 +535,7 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
 
   .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 8px; }
   .form-group { display: flex; flex-direction: column; gap: 5px; }
+  .grad-group { margin-bottom: 10px; }
 
   .unknown-score-row { display: flex; align-items: center; gap: 7px; font-size: 10.5px; color: #5C6E92; margin-bottom: 14px; cursor: pointer; user-select: none; }
   .unknown-score-row input[type="checkbox"] { position: absolute; opacity: 0; width: 16px; height: 16px; margin: 0; cursor: pointer; }
@@ -1150,6 +1152,7 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
         <div class="stat-lbl" id="t-stat-3">7 reseñas en Google</div>
       </a>
     </div>
+    <p class="stat-note" id="t-stat-note">+160: promedio de los 8 estudiantes cuyos resultados aparecen en esta página.</p>
   </div>
 </section>
 
@@ -1262,13 +1265,22 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
         <div class="calc-screen" aria-live="polite">
           <div class="calc-screen-row">
             <span class="calc-screen-label" id="t-screen-label">Puntos que faltan</span>
-            <span class="calc-screen-target" id="calc-screen-target">Meta: 1330 · $25,000</span>
+            <span class="calc-screen-target" id="calc-screen-target">Meta: 1350 · $25,000</span>
           </div>
           <div class="calc-screen-val" id="calc-screen-val">— —</div>
           <div class="calc-screen-sub" id="calc-screen-sub">Escribe el puntaje abajo</div>
         </div>
 
         <p class="calc-sub" id="t-calc-sub">Ingresa el puntaje actual y te muestro cuánto falta — y el plan para cerrarlo.</p>
+
+        <div class="form-group grad-group">
+          <label id="t-grad-label" for="grad-select">¿En qué año se gradúa tu hijo/a?</label>
+          <select id="grad-select" onchange="applyGradYear()">
+            <option value="2027">Clase de 2027 (12° grado)</option>
+            <option value="2028" selected>Clase de 2028 (11° grado)</option>
+            <option value="2029">Clase de 2029 o después</option>
+          </select>
+        </div>
 
         <div class="form-row">
           <div class="form-group">
@@ -1278,8 +1290,8 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
           <div class="form-group">
             <label id="t-target-label" for="target-select">Meta de beca</label>
             <select id="target-select" onchange="updateButtonText()">
-              <option value="1190">$19,000 — Medallion</option>
-              <option value="1330" selected>$25,000 — Academic</option>
+              <option value="1200">$19,000 — Medallion</option>
+              <option value="1350" selected>$25,000 — Academic</option>
             </select>
           </div>
         </div>
@@ -1387,7 +1399,7 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
       <div class="hiw-result">
         <svg class="hiw-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" fill="#FFD24A" stroke="#ffffff" stroke-width="0.8" stroke-linejoin="round"/></svg>
         <div>
-          <div class="hiw-result-scores">1190+ / 1330+</div>
+          <div class="hiw-result-scores">1200+ / 1350+</div>
           <div class="hiw-result-money">= $19,000–$25,000</div>
           <div class="hiw-result-lbl" id="t-hiw-result-lbl">en becas Bright Futures</div>
         </div>
@@ -1661,17 +1673,18 @@ function updateScarcityLine(l) {
 
 const copy = {
   en: {
-    heroHeadline: "Your child gets A's — but that doesn't guarantee the scholarship. We, on the other hand, guarantee <span class=\"hl-accent\">$25,000</span> in Bright Futures scholarships.",
+    heroHeadline: "Your child gets A's — but that doesn't guarantee the scholarship. We guarantee the SAT score that qualifies for up to <span class=\"hl-accent\">$25,000</span> in Bright Futures.",
     calcSub: "Enter the current score and I'll show you how far there is to go — and the plan to close it.",
     stat1: "Avg point gain",
     stat2: "Avg scholarship",
     stat3: "7 Google reviews",
+    statNote: "+160: average of the 8 students whose results appear on this page.",
     heroCaption: "Families across Miami-Dade and Broward",
     heroVideoCaption: "Watch: how Bright Futures works and how we help, in 5 minutes",
     heroPlayTag: "&#9654; Watch video &middot; 5 min",
     stickyCta: "Book My Free Call →",
     guaranteeMini: "If your child doesn't hit their target score, I keep working with them at no extra cost.",
-    trustGuarantee: "<strong>Guaranteed:</strong> if your child completes the program and doesn't reach the score, they get free tutoring until they hit a Bright Futures qualifying SAT score.",
+    trustGuarantee: "<strong>Guaranteed:</strong> if your child completes the 10-week one-on-one program and doesn't reach the score, they get free tutoring until they hit a Bright Futures qualifying SAT score.",
     gsTitle: "The Bright Futures Score Guarantee",
     gsBody: "We don't just hope your child qualifies — we guarantee it. If they complete the program and haven't yet hit their Bright Futures qualifying score, <strong>we keep working with them at no extra cost until they do.</strong> No other tutor in Miami puts that in writing. You're not paying for hours — you're paying for the result.",
     unknownScoreLabel: "I don't know my child's score yet",
@@ -1726,7 +1739,13 @@ const copy = {
       { q: "How does Bright Futures work?",
         a: "<p>Bright Futures is Florida's state scholarship. It has two levels, and each one needs an SAT score, a Bright Futures GPA, and service hours:</p><table class=\"faq-table\"><thead><tr><th></th><th>100% (FAS)</th><th>75% (FMS)</th></tr></thead><tbody><tr><td>SAT · Class of 2027</td><td>1330</td><td>1190</td></tr><tr class=\"faq-new\"><td>SAT · Class of 2028+</td><td>1350</td><td>1200</td></tr><tr><td>Bright Futures GPA</td><td>3.5</td><td>3.0</td></tr><tr><td>Service hours</td><td>100</td><td>75</td></tr></tbody></table><p class=\"faq-note\">The SAT minimums go up for students graduating in 2028 and later. The Bright Futures GPA is calculated by the school and can differ from the report-card GPA, so ask the counselor. Always confirm at floridastudentfinancialaidsg.org.</p>" },
       { q: "How does the guarantee work?",
-        a: "<p>The guarantee comes with our <strong>10-week one-on-one program</strong>.</p><p>If your child completes the program, meets the guarantee conditions (attendance and homework), and still hasn't reached their Bright Futures score, <strong>we keep tutoring them at no extra cost until they do</strong>.</p>" }
+        a: "<p>The guarantee comes with our <strong>10-week one-on-one program</strong>.</p><p>If your child completes the program, meets the guarantee conditions, and still hasn't reached their Bright Futures score, <strong>we keep tutoring them at no extra cost until they do</strong>.</p><p><strong>Conditions:</strong> no more than 1 missed class and 2 missed homework assignments during the program.</p><p><strong>Refunds:</strong> full refund if you cancel before the second class. After that, unused classes become credit you can use later.</p>" },
+      { q: "Are classes online or in person?",
+        a: "<p>Online, <strong>live on Zoom</strong>, with your child and their tutor. That's how we work with families all over Florida, with no driving.</p><p>After every class, you get a voice note with what was covered and how your child did.</p>" },
+      { q: "Why not just use Khan Academy for free?",
+        a: "<p>Khan Academy is a great free resource, and we recommend it. The difference is <strong>a tutor who finds exactly where your child is losing points</strong>, teaches strategies for those questions, checks the homework, and updates you after every class.</p><p>And with the 10-week one-on-one program, if your child doesn't reach their Bright Futures score, we keep going at no extra cost.</p>" },
+      { q: "Do you prepare for the digital SAT (Bluebook)?",
+        a: "<p>Yes. The SAT is now fully digital and taken in the College Board's Bluebook app. <strong>All of our prep is built for the digital SAT</strong>, and in phase 3 your child practices with timed tests that simulate test day.</p>" }
     ],
     major34: "Bright Futures \u00b7 Academic",
     hiwEyebrow: "How it works",
@@ -1790,22 +1809,27 @@ const copy = {
     signature: "UCF Industrial Engineering · SAT 1490 · $200K+ in scholarship offers · UCF Provost Scholar<br>Helping Florida families ease the cost of college through Bright Futures.",
     medallion: "$19,000 — Medallion",
     academic: "$25,000 — Academic",
+    gradLabel: "What year does your child graduate?",
+    grad2027: "Class of 2027 (senior)",
+    grad2028: "Class of 2028 (junior)",
+    grad2029: "Class of 2029 or later",
     fallback: "<h3>The score you need</h3><p>You're short by a specific number of points — and it's not spread across the whole test. At this level, most of the gap sits in just 2–3 question types.</p><h3>How Bright Futures actually works</h3><p>Bright Futures has three requirements: the SAT score, a minimum GPA, and community service hours. The GPA and service hours are things most students already meet or can plan for — <strong>the SAT score is almost always the deciding factor</strong>, and the one families most often fall short on. That's why we focus here first.</p><p>The Medallion award ($19,000) requires a <strong>1190</strong>; the Academic award ($25,000) requires a <strong>1330</strong>. The number shown above is exactly how far your child is from the target you selected.</p><h3>How achievable it is</h3><p>This is a very reachable gap with focused, expert coaching — students at this range typically close it in a few weeks once they stop drilling everything and start fixing the right things. The bottleneck isn't effort. It's targeting.</p><h3>Your next step</h3><p>Book a free 15-minute call. Sebastian will tell you exactly which areas to fix first and whether your timeline is realistic.</p>",
     unknownFallback: "<h3>That's more common than you'd think</h3><p>A lot of families reach this point without ever having taken the SAT, or without knowing what their child's current score actually means for Bright Futures. That doesn't put you behind — it just means the first step looks a little different.</p><h3>What we do know</h3><p>To reach the scholarship you selected, your child needs a specific number — not just good grades, an exact score. Bright Futures has three requirements — the SAT score, a minimum GPA, and community service hours — but <strong>the SAT is almost always the deciding factor</strong>. The Medallion award ($19,000) needs a <strong>1190</strong>; the Academic award ($25,000) needs a <strong>1330</strong>. The fastest way to find out where they stand today is a short diagnostic that shows exactly which question types they've already mastered and which ones are costing them points.</p><h3>What most families don't realize</h3><p>Most of the SAT is testable pattern recognition, not raw talent. A student who has never taken it can often get a very accurate prediction of their starting range in under an hour, with the right diagnostic.</p><h3>Your next step</h3><p>Book the free 15-minute call below. Sebastian will run that quick diagnostic with your child and give you a real starting point — no guessing, no pressure.</p>",
     alerts: { score: "Please enter a valid SAT score (400–1600)." }
   },
   es: {
-    heroHeadline: "Tu hijo/a saca A's — pero eso no garantiza las becas. En cambio, nosotros sí garantizamos <span class=\"hl-accent\">$25,000</span> en becas Bright Futures.",
+    heroHeadline: "Tu hijo/a saca A's — pero eso no garantiza las becas. Nosotros garantizamos el puntaje de SAT que califica para hasta <span class=\"hl-accent\">$25,000</span> en Bright Futures.",
     calcSub: "¿Ya tienes el puntaje? Ingrésalo. Si no, déjalo en blanco — igual te muestro el plan.",
     stat1: "Puntos promedio",
     stat2: "Beca promedio",
     stat3: "7 reseñas en Google",
+    statNote: "+160: promedio de los 8 estudiantes cuyos resultados aparecen en esta página.",
     heroCaption: "Familias de Miami-Dade y Broward",
     heroVideoCaption: "Mira en 5 minutos cómo funciona Bright Futures y cómo te ayudamos",
     heroPlayTag: "&#9654; Ver video &middot; 5 min",
     stickyCta: "Reservar Llamada Gratis →",
     guaranteeMini: "Si tu hijo/a no alcanza su meta, sigo trabajando con él/ella sin costo adicional.",
-    trustGuarantee: "<strong>Garantizado:</strong> si tu hijo/a completa el programa y no alcanza el puntaje, recibe tutoría gratis hasta lograr un puntaje SAT que califique para Bright Futures.",
+    trustGuarantee: "<strong>Garantizado:</strong> si tu hijo/a completa el programa 1 a 1 de 10 semanas y no alcanza el puntaje, recibe tutoría gratis hasta lograr un puntaje SAT que califique para Bright Futures.",
     gsTitle: "La Garantía del Puntaje Bright Futures",
     gsBody: "No solo esperamos que tu hijo/a califique — lo garantizamos. Si completa el programa y aún no ha alcanzado su puntaje para calificar a Bright Futures, <strong>seguimos trabajando con él/ella sin costo adicional hasta que lo logre.</strong> Ningún otro tutor en Miami lo pone por escrito. No pagas por horas — pagas por el resultado.",
     unknownScoreLabel: "No sé el puntaje de mi hijo/a todavía",
@@ -1860,7 +1884,13 @@ const copy = {
       { q: "¿Cómo funciona Bright Futures?",
         a: "<p>Bright Futures es la beca del estado de Florida. Tiene dos niveles, y cada uno pide un puntaje de SAT, un GPA de Bright Futures y horas de servicio:</p><table class=\"faq-table\"><thead><tr><th></th><th>100% (FAS)</th><th>75% (FMS)</th></tr></thead><tbody><tr><td>SAT · se gradúa en 2027</td><td>1330</td><td>1190</td></tr><tr class=\"faq-new\"><td>SAT · se gradúa en 2028 o después</td><td>1350</td><td>1200</td></tr><tr><td>GPA de Bright Futures</td><td>3.5</td><td>3.0</td></tr><tr><td>Horas de servicio</td><td>100</td><td>75</td></tr></tbody></table><p class=\"faq-note\">El puntaje mínimo de SAT sube para los estudiantes que se gradúan en 2028 o después. El GPA de Bright Futures lo calcula la escuela y puede ser distinto al del boletín, así que pídelo al counselor. Verifica siempre en floridastudentfinancialaidsg.org.</p>" },
       { q: "¿Cómo funciona la garantía?",
-        a: "<p>La garantía viene con nuestro <strong>programa 1 a 1 de 10 semanas</strong>.</p><p>Si tu hijo/a completa el programa, cumple con las condiciones de la garantía (asistencia y tareas) y todavía no alcanza su puntaje de Bright Futures, <strong>seguimos dándole tutoría sin costo adicional hasta que lo logre</strong>.</p>" }
+        a: "<p>La garantía viene con nuestro <strong>programa 1 a 1 de 10 semanas</strong>.</p><p>Si tu hijo/a completa el programa, cumple con las condiciones de la garantía y todavía no alcanza su puntaje de Bright Futures, <strong>seguimos dándole tutoría sin costo adicional hasta que lo logre</strong>.</p><p><strong>Condiciones:</strong> máximo 1 clase perdida y 2 tareas sin entregar durante el programa.</p><p><strong>Reembolsos:</strong> reembolso completo si cancelas antes de la segunda clase. Después, las clases no usadas quedan como crédito para usar más adelante.</p>" },
+      { q: "¿Las clases son en línea o en persona?",
+        a: "<p>En línea, <strong>en vivo por Zoom</strong>, con tu hijo/a y su tutor. Así trabajamos con familias de toda Florida, sin que tengan que manejar a ningún lado.</p><p>Después de cada clase recibes una nota de voz con lo que se vio y cómo le fue a tu hijo/a.</p>" },
+      { q: "¿Por qué no usar solo Khan Academy, que es gratis?",
+        a: "<p>Khan Academy es un gran recurso gratis y lo recomendamos. La diferencia es <strong>un tutor que encuentra exactamente dónde tu hijo/a está perdiendo puntos</strong>, le enseña estrategias para esas preguntas, revisa la tarea y te avisa después de cada clase cómo le fue.</p><p>Y con el programa 1 a 1 de 10 semanas, si tu hijo/a no alcanza su puntaje de Bright Futures, seguimos sin costo adicional.</p>" },
+      { q: "¿Preparan para el SAT digital (Bluebook)?",
+        a: "<p>Sí. El SAT ahora es completamente digital y se toma en la app Bluebook del College Board. <strong>Toda nuestra preparación está hecha para el SAT digital</strong>, y en la fase 3 tu hijo/a practica con exámenes cronometrados que simulan el día del examen.</p>" }
     ],
     major34: "Bright Futures \u00b7 Acad\u00e9mica",
     hiwEyebrow: "Cómo funciona",
@@ -1924,6 +1954,10 @@ const copy = {
     signature: "Ingeniería Industrial UCF · SAT 1490 · $200K+ en ofertas de becas · Beca Provost de UCF<br>Ayudando a familias de Florida a reducir el costo de la universidad con Bright Futures.",
     medallion: "$19,000 — Medallón",
     academic: "$25,000 — Académica",
+    gradLabel: "¿En qué año se gradúa tu hijo/a?",
+    grad2027: "Clase de 2027 (12° grado)",
+    grad2028: "Clase de 2028 (11° grado)",
+    grad2029: "Clase de 2029 o después",
     fallback: "<h3>El puntaje que necesitas</h3><p>Te faltan un número específico de puntos — y no están repartidos por todo el examen. En este nivel, la mayor parte de la brecha está en solo 2–3 tipos de preguntas.</p><h3>Cómo funciona Bright Futures en realidad</h3><p>Bright Futures tiene tres requisitos: el puntaje del SAT, un GPA mínimo y horas de servicio comunitario. El GPA y las horas de servicio son cosas que la mayoría de los estudiantes ya cumple o puede planificar — <strong>el puntaje del SAT casi siempre es el factor decisivo</strong>, y es en el que más familias se quedan cortas. Por eso nos enfocamos aquí primero.</p><p>La beca Medallón ($19,000) requiere un <strong>1190</strong>; la beca Académica ($25,000) requiere un <strong>1330</strong>. El número que aparece arriba es exactamente cuánto le falta a tu hijo/a para la meta que elegiste.</p><h3>Qué tan alcanzable es</h3><p>Es una brecha muy alcanzable con coaching experto y enfocado — los estudiantes en este rango suelen cerrarla en pocas semanas una vez que dejan de practicar todo y empiezan a corregir lo correcto. El obstáculo no es el esfuerzo. Es la dirección.</p><h3>Tu siguiente paso</h3><p>Reserva una llamada gratis de 15 minutos. Sebastian te dirá exactamente qué áreas corregir primero y si tu tiempo es realista.</p>",
     unknownFallback: "<h3>Esto es más común de lo que piensas</h3><p>Muchas familias llegan a este punto sin haber tomado el SAT todavía, o sin saber bien qué significa el puntaje actual de su hijo/a para Bright Futures. Eso no te pone en desventaja — solo significa que el primer paso es distinto.</p><h3>Lo que sí sabemos</h3><p>Para llegar a la beca que elegiste, tu hijo/a necesita un número específico — no solo buenas notas, un puntaje exacto. Bright Futures tiene tres requisitos — el puntaje del SAT, un GPA mínimo y horas de servicio comunitario — pero <strong>el SAT casi siempre es el factor decisivo</strong>. La beca Medallón ($19,000) necesita un <strong>1190</strong>; la Académica ($25,000) necesita un <strong>1330</strong>. La forma más rápida de saber dónde está hoy es con un diagnóstico corto que muestra exactamente qué tipos de preguntas ya domina y cuáles le están costando puntos.</p><h3>Lo que la mayoría no sabe</h3><p>La mayor parte del SAT es reconocimiento de patrones que se puede entrenar, no talento natural. Un estudiante que nunca lo ha tomado puede obtener una predicción bastante precisa de su rango inicial en menos de una hora, con el diagnóstico correcto.</p><h3>Tu siguiente paso</h3><p>Reserva la llamada gratis de 15 minutos. Sebastian hará ese diagnóstico rápido con tu hijo/a y te dará un punto de partida real — sin adivinar, sin presión.</p>",
     alerts: { score: "Por favor ingresa un puntaje SAT válido (400–1600)." }
@@ -2031,6 +2065,7 @@ function setLang(l) {
   document.getElementById('t-stat-1').textContent = c.stat1;
   document.getElementById('t-stat-2').textContent = c.stat2;
   document.getElementById('t-stat-3').textContent = c.stat3;
+  document.getElementById('t-stat-note').textContent = c.statNote;
   document.getElementById('t-hero-caption').textContent = HERO_VIDEO_ID ? c.heroVideoCaption : c.heroCaption;
   document.getElementById('t-hero-play-tag').innerHTML = c.heroPlayTag;
   document.getElementById('t-ts-label').textContent = c.tsLabel;
@@ -2093,11 +2128,37 @@ function setLang(l) {
   const sel = document.getElementById('target-select');
   sel.options[0].text = c.medallion;
   sel.options[1].text = c.academic;
+  document.getElementById('t-grad-label').textContent = c.gradLabel;
+  const gsel = document.getElementById('grad-select');
+  gsel.options[0].text = c.grad2027;
+  gsel.options[1].text = c.grad2028;
+  gsel.options[2].text = c.grad2029;
+}
+
+// Bright Futures SAT minimums by graduation year (FL Dept. of Education):
+// Class of 2027: 1190 Medallion / 1330 Academic.
+// Class of 2028 and later: 1200 / 1350 (update here if the state changes them).
+var BF_TARGETS = {
+  '2027': { fms: 1190, fas: 1330 },
+  '2028': { fms: 1200, fas: 1350 },
+  '2029': { fms: 1200, fas: 1350 }
+};
+function applyGradYear() {
+  var g = document.getElementById('grad-select').value;
+  var t = BF_TARGETS[g] || BF_TARGETS['2028'];
+  var sel = document.getElementById('target-select');
+  sel.options[0].value = String(t.fms);
+  sel.options[1].value = String(t.fas);
+  updateButtonText();
+}
+// Option 0 = Medallion ($19,000), option 1 = Academic ($25,000).
+function targetAmount() {
+  return document.getElementById('target-select').selectedIndex === 1 ? '$25,000' : '$19,000';
 }
 
 function updateButtonText() {
   const target = parseInt(document.getElementById('target-select').value);
-  const amount = target === 1330 ? '$25,000' : '$19,000';
+  const amount = targetAmount();
   // The button always names the scholarship amount, with or without a score.
   document.getElementById('btn-text').textContent = copy[lang].btn.replace('{amount}', amount);
   updateCalcScreen();
@@ -2124,7 +2185,7 @@ function updateCalcScreen() {
   valEl.classList.toggle('is-done', done);
   subEl.textContent = sub;
   document.getElementById('calc-screen-target').textContent =
-    c.screenTarget + ' ' + target + ' \u00b7 ' + (target === 1330 ? '$25,000' : '$19,000');
+    c.screenTarget + ' ' + target + ' \u00b7 ' + targetAmount();
 }
 
 function toggleUnknownScore() {
@@ -2151,7 +2212,7 @@ async function handleSubmit() {
   if (!unknown && (isNaN(cur) || cur < 400 || cur > 1600)) { alert(a.score); return; }
 
   const target = parseInt(document.getElementById('target-select').value);
-  const scholarship = target === 1330 ? '$25,000' : '$19,000';
+  const scholarship = targetAmount();
   const gap = unknown ? null : Math.max(0, target - cur);
   const questions = unknown ? null : Math.round(gap / 12.5);
 
@@ -2163,7 +2224,7 @@ async function handleSubmit() {
   document.getElementById('t-loading-text').textContent = unknown ? copy[lang].loadingTextUnknown : copy[lang].loadingText;
   document.getElementById('t-loading-sub').textContent = unknown ? copy[lang].loadingSubUnknown : copy[lang].loadingSub;
 
-  fbq('trackCustom', 'ViewedBreakdown');
+  fbq('trackCustom', 'ViewedBreakdown', { grad_year: document.getElementById('grad-select').value, target_score: target });
   fetch(SHEETS_ENDPOINT, {
     method: 'POST',
     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
