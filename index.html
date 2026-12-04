@@ -1476,6 +1476,32 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
     .commit-section { border-top: none; border-left: 1px solid rgba(255,255,255,0.18); padding-top: 0 !important; }
   }
 
+
+  /* ===== Spanish hero video blends into the hero (same style as the English photo) ===== */
+  body:not(.lang-en) #hero-cap { display: none !important; }
+  body:not(.lang-en) .hero-media { overflow: hidden; background: #15263F; }
+  body:not(.lang-en) .hero-media .hero-photo { border: none !important; border-radius: 0 !important; box-shadow: none !important; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; object-position: center 30%; }
+  body:not(.lang-en) .hero-media.no-thumb { border: none !important; box-shadow: none !important; }
+  body:not(.lang-en) .hero-video-frame { border: none !important; border-radius: 0 !important; box-shadow: none !important; }
+  body:not(.lang-en) .hero-play-tag { bottom: 18px; }
+  @media (max-width: 899px) {
+    body:not(.lang-en) .hero-band-inner { padding-bottom: 0 !important; }
+    body:not(.lang-en) .hero-visual { margin: 0 -16px !important; }
+    body:not(.lang-en) .hero-media { aspect-ratio: 16 / 10; border-radius: 140px 0 0 0 !important; }
+    body:not(.lang-en) .hero-media.no-thumb { aspect-ratio: 16 / 10; border-radius: 140px 0 0 0 !important; }
+    body:not(.lang-en) .hero-media.playing { aspect-ratio: 16 / 9; border-radius: 0 !important; }
+  }
+  @media (min-width: 900px) {
+    body:not(.lang-en) .hero-band-inner { padding-top: 0 !important; padding-bottom: 0 !important; padding-right: 0 !important; max-width: none !important; }
+    body:not(.lang-en) .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; gap: 56px !important; align-items: stretch !important; max-width: none !important; padding-left: max(24px, calc((100vw - 1080px) / 2)); }
+    body:not(.lang-en) .hero-grid .hero-text { padding: 64px 0; align-self: center; }
+    body:not(.lang-en) .hero-visual { margin: 0 !important; display: flex; align-items: center; }
+    body:not(.lang-en) .hero-media { width: 100%; height: 100%; min-height: 500px; border-radius: 0 0 0 200px !important; }
+    body:not(.lang-en) .hero-media.no-thumb { aspect-ratio: auto; border-radius: 0 0 0 200px !important; }
+    body:not(.lang-en) .hero-media.playing { height: auto; min-height: 0; aspect-ratio: 16 / 9; border-radius: 24px 0 0 24px !important; }
+    body:not(.lang-en) .hero-play { width: 92px; height: 92px; }
+  }
+
   /* Footer columns */
   .foot-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 6px 0 20px; }
   .foot-h { font-size: 11px; font-weight: 800; color: #FFD24A; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; }
@@ -1539,15 +1565,16 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
     </div>
 
     <!-- =============================================================
-         INTRO VIDEO: paste your YouTube link between the quotes in
+         INTRO VIDEO: the thumbnail below is the video's own YouTube image
+         (change the ID in both image links if you change the video).
+         Paste your YouTube link between the quotes in
          data-youtube="..." below (any YouTube link format works).
          Leave it empty and the page just shows the photo, like before.
          ============================================================= -->
     <div class="hero-visual">
     <img src="hero-en.jpg" alt="Graduates throwing their caps in the air" class="hero-photo-en" onload="this.classList.add('loaded')" onerror="this.remove()">
     <div class="hero-media" id="hero-media" data-youtube="https://youtu.be/wjyyWMHzyJc">
-      <img src="hero.jpg" alt="Estudiantes de Meza Scholars" data-alt-es="Estudiantes de Meza Scholars" data-alt-en="Meza Scholars students" class="hero-photo" id="hero-photo"
-           onerror="heroPhotoError(this)">
+      <img src="https://i.ytimg.com/vi/wjyyWMHzyJc/maxresdefault.jpg" alt="Video: cómo funciona Bright Futures" data-alt-es="Video: cómo funciona Bright Futures" data-alt-en="Video: how Bright Futures works" class="hero-photo" id="hero-photo" onload="if (this.naturalWidth &lt;= 120 &amp;&amp; this.src.indexOf('maxres') &gt; -1) this.src='https://i.ytimg.com/vi/wjyyWMHzyJc/hqdefault.jpg';" onerror="if (this.src.indexOf('hqdefault') === -1) { this.src='https://i.ytimg.com/vi/wjyyWMHzyJc/hqdefault.jpg'; } else { this.style.display='none'; this.parentNode.classList.add('no-thumb'); }">
       <button type="button" class="hero-play" id="hero-play" aria-label="Ver video" data-aria-es="Ver video" data-aria-en="Watch video">
         <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="#15263F"/></svg>
       </button>
