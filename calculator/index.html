@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex">
+<title>Meza Scholars</title>
+<!-- Short link to the calculator: calculator.mezascholars.com/calculator
+     Keeps ad-tracking parameters and ?lang=en. -->
+<script>
+(function () {
+  var p = new URLSearchParams(window.location.search);
+  p.set('view', 'calc');
+  window.location.replace('/?' + p.toString() + window.location.hash);
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=/?view=calc"></noscript>
+</head>
+<body>
+<p><a href="/?view=calc">Calculadora / Calculator</a></p>
+</body>
+</html>
