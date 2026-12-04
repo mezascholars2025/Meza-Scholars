@@ -1061,6 +1061,29 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
     .calc-device { padding: 12px 13px 16px; border-radius: 22px; }
   }
 
+
+  /* ---- PRICING ---- */
+  .price-title { font-size: 21px; font-weight: 800; color: #15263F; text-align: center; line-height: 1.25; margin-bottom: 6px; letter-spacing: -0.01em; }
+  .price-sub { font-size: 13px; color: #5C6E92; text-align: center; margin-bottom: 16px; line-height: 1.5; }
+  .price-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .price-card { position: relative; background: #ffffff; border: 1px solid #D5E1F6; border-radius: 14px; padding: 18px 14px 16px; display: flex; flex-direction: column; }
+  .price-card.featured { border: 2px solid #FFD24A; box-shadow: 0 6px 20px rgba(42,82,152,0.12); }
+  .price-badge { position: absolute; top: -11px; left: 50%; transform: translateX(-50%); white-space: nowrap; background: #FFD24A; color: #1E3D73; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; padding: 4px 10px; border-radius: 99px; }
+  .price-name { font-size: 14px; font-weight: 800; color: #2A5298; text-align: center; line-height: 1.3; }
+  .price-meta { font-size: 11px; color: #8090AE; text-align: center; margin-top: 2px; }
+  .price-amt { font-size: 32px; font-weight: 800; color: #15263F; text-align: center; margin-top: 10px; line-height: 1; }
+  .price-plan { font-size: 12px; font-weight: 700; color: #C2941A; text-align: center; margin-top: 6px; }
+  .price-list { list-style: none; margin: 14px 0 0; padding: 0; font-size: 12.5px; color: #3D4F72; line-height: 1.45; }
+  .price-list li { display: flex; gap: 7px; margin-bottom: 7px; }
+  .price-list li::before { content: "\2713"; color: #2A5298; font-weight: 800; flex-shrink: 0; }
+  .price-list li.price-hl { font-weight: 700; color: #15263F; }
+  .price-roi { margin-top: 14px; background: #ffffff; border: 1px dashed #C9D6EE; border-radius: 10px; padding: 10px 12px; font-size: 12.5px; color: #3D4F72; text-align: center; line-height: 1.5; }
+  .price-unsure { margin-top: 16px; text-align: center; }
+  .price-unsure p { font-size: 13px; color: #3D4F72; line-height: 1.55; margin-bottom: 10px; }
+  @media (max-width: 560px) {
+    .price-grid { grid-template-columns: 1fr; gap: 18px; }
+  }
+
   /* ---- TEAM SECTION ---- */
   .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
   .team-member { display: flex; flex-direction: column; align-items: center; text-align: center; }
@@ -1569,6 +1592,35 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
       </div>
     </div>
 
+    <!-- 4b2. PRICING -->
+    <div class="section-gap panel" id="sec-precios">
+      <div class="section-eyebrow" id="t-pr-eyebrow">Precios</div>
+      <h2 class="price-title" id="t-pr-title">Programas de 10 semanas</h2>
+      <p class="price-sub" id="t-pr-sub">20 clases en vivo por Zoom · El mismo sistema de 3 fases · Plan de pagos disponible</p>
+      <div class="price-grid">
+        <div class="price-card featured">
+          <span class="price-badge" id="t-pr1-badge">Incluye garantía</span>
+          <div class="price-name" id="t-pr1-name">1 a 1 de 10 semanas</div>
+          <div class="price-meta" id="t-pr1-meta">20 clases individuales</div>
+          <div class="price-amt">$1,400</div>
+          <div class="price-plan" id="t-pr1-plan">o 4 pagos de $350</div>
+          <ul class="price-list" id="t-pr1-list"><li class="price-hl">Garantía del Puntaje Bright Futures</li><li>Clases enfocadas en las áreas más débiles de tu hijo/a</li><li>Nota de voz para los padres después de cada clase</li><li>App para padres: clases, tareas y puntajes</li><li>Reunión de mitad de programa con examen de práctica</li></ul>
+        </div>
+        <div class="price-card">
+          <div class="price-name" id="t-pr2-name">Grupo de 10 semanas</div>
+          <div class="price-meta" id="t-pr2-meta">20 clases en grupo pequeño</div>
+          <div class="price-amt">$800</div>
+          <div class="price-plan" id="t-pr2-plan">o 4 pagos de $200</div>
+          <ul class="price-list" id="t-pr2-list"><li>El mismo sistema de 3 fases y los mismos materiales</li><li>Nota de voz para los padres después de cada clase</li><li>App para padres: clases, tareas y puntajes</li><li>Reunión de mitad de programa con examen de práctica</li><li>La opción más económica para prepararse</li></ul>
+        </div>
+      </div>
+      <div class="price-roi" id="t-pr-roi">Bright Futures paga hasta <strong>$25,000</strong>. El programa 1 a 1 cuesta menos del 6% de eso.</div>
+      <div class="price-unsure">
+        <p id="t-pr-unsure"><strong>¿No sabes cuál te conviene?</strong> Reserva una llamada gratis de 15 minutos. Revisamos el puntaje de tu hijo/a y te decimos cuál programa es el correcto, o si ninguno lo es.</p>
+        <a href="https://calendly.com/mezascholars2025/freeconsult" target="_blank" class="cta-link" id="t-pr-cta" data-placement="pricing">Reservar Mi Llamada Gratis de 15 Min →</a>
+      </div>
+    </div>
+
     <!-- 4c. FAQ -->
     <div class="section-gap panel" id="sec-faq">
       <div class="section-eyebrow" id="t-faq-eyebrow">Preguntas frecuentes</div>
@@ -1704,6 +1756,20 @@ function updateScarcityLine(l) {
 
 const copy = {
   en: {
+    prEyebrow: "Pricing",
+    prTitle: "10-week programs",
+    prSub: "20 live classes on Zoom \u00b7 The same 3-phase system \u00b7 Payment plan available",
+    pr1Badge: "Includes guarantee",
+    pr1Name: "10-week one-on-one",
+    pr1Meta: "20 private classes",
+    pr1Plan: "or 4 payments of $350",
+    pr1List: ["<li class=\"price-hl\">Bright Futures Score Guarantee</li>", "<li>Classes built around your child's weakest areas</li>", "<li>Voice memo to parents after every class</li>", "<li>Parent app: classes, homework, and scores</li>", "<li>Midpoint conference with a practice test</li>"],
+    pr2Name: "10-week group",
+    pr2Meta: "20 small-group classes",
+    pr2Plan: "or 4 payments of $200",
+    pr2List: ["<li>The same 3-phase system and materials</li>", "<li>Voice memo to parents after every class</li>", "<li>Parent app: classes, homework, and scores</li>", "<li>Midpoint conference with a practice test</li>", "<li>The lowest-cost way to prepare</li>"],
+    prRoi: "Bright Futures pays up to <strong>$25,000</strong>. The one-on-one program costs less than 6% of that.",
+    prUnsure: "<strong>Not sure which one fits?</strong> Book a free 15-minute call. We'll look at your child's score and tell you which program is right, or if neither is.",
     heroHeadline: "Your child gets A's — but that doesn't guarantee the scholarship. We guarantee the SAT score that qualifies for up to <span class=\"hl-accent\">$25,000</span> in Bright Futures.",
     calcSub: "Enter the current score and I'll show you how far there is to go — and the plan to close it.",
     stat1: "Avg point gain",
@@ -1852,6 +1918,20 @@ const copy = {
     alerts: { score: "Please enter a valid SAT score (400–1600)." }
   },
   es: {
+    prEyebrow: "Precios",
+    prTitle: "Programas de 10 semanas",
+    prSub: "20 clases en vivo por Zoom \u00b7 El mismo sistema de 3 fases \u00b7 Plan de pagos disponible",
+    pr1Badge: "Incluye garant\u00eda",
+    pr1Name: "1 a 1 de 10 semanas",
+    pr1Meta: "20 clases individuales",
+    pr1Plan: "o 4 pagos de $350",
+    pr1List: ["<li class=\"price-hl\">Garant\u00eda del Puntaje Bright Futures</li>", "<li>Clases enfocadas en las \u00e1reas m\u00e1s d\u00e9biles de tu hijo/a</li>", "<li>Nota de voz para los padres despu\u00e9s de cada clase</li>", "<li>App para padres: clases, tareas y puntajes</li>", "<li>Reuni\u00f3n de mitad de programa con examen de pr\u00e1ctica</li>"],
+    pr2Name: "Grupo de 10 semanas",
+    pr2Meta: "20 clases en grupo peque\u00f1o",
+    pr2Plan: "o 4 pagos de $200",
+    pr2List: ["<li>El mismo sistema de 3 fases y los mismos materiales</li>", "<li>Nota de voz para los padres despu\u00e9s de cada clase</li>", "<li>App para padres: clases, tareas y puntajes</li>", "<li>Reuni\u00f3n de mitad de programa con examen de pr\u00e1ctica</li>", "<li>La opci\u00f3n m\u00e1s econ\u00f3mica para prepararse</li>"],
+    prRoi: "Bright Futures paga hasta <strong>$25,000</strong>. El programa 1 a 1 cuesta menos del 6% de eso.",
+    prUnsure: "<strong>\u00bfNo sabes cu\u00e1l te conviene?</strong> Reserva una llamada gratis de 15 minutos. Revisamos el puntaje de tu hijo/a y te decimos cu\u00e1l programa es el correcto, o si ninguno lo es.",
     heroHeadline: "Tu hijo/a saca excelentes notas — pero eso no garantiza las becas. Nosotros garantizamos el puntaje de SAT que califica para hasta <span class=\"hl-accent\">$25,000</span> en Bright Futures.",
     calcSub: "¿Ya tienes el puntaje? Ingrésalo. Si no, déjalo en blanco — igual te muestro el plan.",
     stat1: "Puntos promedio",
@@ -2128,6 +2208,13 @@ function setLang(l) {
   document.getElementById('t-team2-bio').textContent = c.team2Bio;
   document.getElementById('t-team3-role').textContent = c.team3Role;
   document.getElementById('t-team3-bio').textContent = c.team3Bio;
+  ['pr-eyebrow:prEyebrow','pr-title:prTitle','pr-sub:prSub','pr1-badge:pr1Badge','pr1-name:pr1Name','pr1-meta:pr1Meta','pr1-plan:pr1Plan','pr2-name:pr2Name','pr2-meta:pr2Meta','pr2-plan:pr2Plan','pr-cta:ctaBtnTop'].forEach(function (pair) {
+    var kv = pair.split(':'); document.getElementById('t-' + kv[0]).textContent = c[kv[1]];
+  });
+  document.getElementById('t-pr1-list').innerHTML = c.pr1List.join('');
+  document.getElementById('t-pr2-list').innerHTML = c.pr2List.join('');
+  document.getElementById('t-pr-roi').innerHTML = c.prRoi;
+  document.getElementById('t-pr-unsure').innerHTML = c.prUnsure;
   document.querySelectorAll('.t-team-stat-sat').forEach(function (el) { el.textContent = c.teamStatSat; });
   document.querySelectorAll('.t-team-stat-fam').forEach(function (el) { el.textContent = c.teamStatFam; });
   // Page language + title, and image / button descriptions, follow the toggle too.
