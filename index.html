@@ -1287,7 +1287,7 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
   .proof-row > .proof-card { margin-bottom: 0 !important; }
   @media (min-width: 900px) {
     .proof-row { display: grid; grid-template-columns: repeat(3, 1fr); overflow: visible; margin: 0 0 24px; padding: 0; align-items: start; }
-    .mr-grid { grid-template-columns: repeat(4, 1fr) !important; }
+    .mr-grid { grid-template-columns: repeat(3, 1fr) !important; gap: 14px !important; }
   }
 
   .founder-story.clamp { display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
@@ -1426,6 +1426,54 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
     body.lang-en .hero-grid:has(.hero-photo-en.loaded) .hero-text { padding: 64px 0 64px; align-self: center; }
     body.lang-en .hero-visual { margin: 0 !important; display: flex; }
     .hero-photo-en { width: 100%; height: 100% !important; min-height: 500px; aspect-ratio: auto !important; border-radius: 0 0 0 200px !important; box-shadow: none !important; border: none !important; margin: 0 !important; }
+  }
+
+  /* ===== v7: fill the laptop screen (phones unchanged) ===== */
+  .cmp [data-desk] { display: none; }
+  @media (min-width: 900px) {
+    .band > * { max-width: 1080px !important; }
+    #sec-garantia > * { max-width: 760px !important; }
+    #sec-como .hiw-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    #sec-como .hiw-step { flex-direction: column; gap: 10px; padding-bottom: 0; }
+    #sec-como .hiw-step::before { display: none !important; }
+    #sec-como .hiw-card { height: 100%; }
+    #sec-como .hiw-sub, #sec-como .hiw-title { text-align: center; }
+    #sec-historia .founder-block { display: grid; grid-template-columns: 46% 1fr; grid-template-rows: auto 1fr; }
+    #sec-historia .founder-photo { grid-column: 1; grid-row: 1 / span 2; height: 100% !important; min-height: 380px; }
+    #sec-historia .founder-caption { grid-column: 2; grid-row: 1; text-align: left; padding: 22px 28px 0; }
+    #sec-historia .founder-text { grid-column: 2; grid-row: 2; padding: 6px 28px 26px; }
+    #sec-historia .founder-story.clamp { -webkit-line-clamp: 9 !important; }
+    #sec-precios .price-grid { gap: 24px; max-width: 920px; margin: 0 auto; }
+    #sec-precios .price-roi, #sec-precios .price-unsure { max-width: 720px; margin-left: auto; margin-right: auto; }
+    .cmp [data-desk] { display: table-cell; }
+    .cmp-wrap { max-width: 1000px; margin: 0 auto; }
+    .cmp { font-size: 14px; }
+    .cmp th { font-size: 12px; }
+    .cmp th:first-child, .cmp td:first-child { width: 26%; }
+    .cmp th:not(:first-child), .cmp td:not(:first-child) { width: 18.5%; }
+    #sec-faq .faq-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 18px; align-items: start; }
+  }
+
+
+  @media (min-width: 1100px) { .mr-grid { grid-template-columns: repeat(6, 1fr) !important; } }
+  @media (min-width: 900px) {
+    #sec-equipo .team-photo { width: 150px !important; height: 150px !important; border-width: 4px; margin-bottom: 14px; }
+    #sec-equipo .team-name { font-size: 18px; }
+    #sec-equipo .team-role { font-size: 12px; }
+    #sec-equipo .team-bio { font-size: 13.5px; }
+  }
+
+
+  /* Guarantee + 20x commitment side by side */
+  .commit-grid { display: grid; grid-template-columns: 1fr; gap: 34px; }
+  .commit-badge { width: 56px; height: 56px; border-radius: 50%; background: var(--ms-green-bright, #3DDC84); color: #0B3B22; font-weight: 900; font-size: 19px; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px; letter-spacing: -0.02em; }
+  .money-light { color: var(--ms-green-bright, #3DDC84) !important; }
+  .commit-section { border-top: 1px solid rgba(255,255,255,0.18); padding-top: 30px !important; border-radius: 0 !important; }
+  @media (min-width: 900px) {
+    #sec-garantia > * { max-width: 1080px !important; }
+    .commit-grid { grid-template-columns: 1fr 1fr; gap: 0; }
+    .commit-grid > .guarantee-section { padding: 0 36px !important; }
+    .commit-section { border-top: none; border-left: 1px solid rgba(255,255,255,0.18); padding-top: 0 !important; }
   }
 
   /* Footer columns */
@@ -1922,12 +1970,19 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
 
     <!-- 4b. GUARANTEE (dedicated) -->
     <div class="section-gap band band-navy" id="sec-garantia">
-      <div class="guarantee-section">
-        <div class="gs-seal">
-          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4z"/><path d="M9 12l2 2 4-4"/></svg>
+      <div class="commit-grid">
+        <div class="guarantee-section">
+          <div class="gs-seal">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4z"/><path d="M9 12l2 2 4-4"/></svg>
+          </div>
+          <div class="gs-title" id="t-gs-title">La Garantía del Puntaje Bright Futures</div>
+          <div class="gs-body" id="t-gs-body">Si tu hijo/a termina el programa 1 a 1 de 10 semanas y no ha alcanzado su puntaje de Bright Futures, <strong>seguimos dándole tutoría gratis hasta que lo logre.</strong> Ningún otro tutor en Florida lo pone por escrito.</div>
         </div>
-        <div class="gs-title" id="t-gs-title">La Garantía del Puntaje Bright Futures</div>
-        <div class="gs-body" id="t-gs-body">Si tu hijo/a termina el programa 1 a 1 de 10 semanas y no ha alcanzado su puntaje de Bright Futures, <strong>seguimos dándole tutoría gratis hasta que lo logre.</strong> Ningún otro tutor en Florida lo pone por escrito.</div>
+        <div class="guarantee-section commit-section">
+          <div class="commit-badge">20x</div>
+          <div class="gs-title" id="t-commit-title">El Compromiso 20x de Meza Scholars</div>
+          <div class="gs-body" id="t-commit-body">Nos comprometemos a ayudar a cada familia a ganar en becas <strong>al menos 20 veces</strong> lo que invierte con nosotros en tutoría. Desde que empezamos, nuestras familias han ganado cerca de <strong class="money-light">25 veces</strong> lo que invirtieron.</div>
+        </div>
       </div>
     </div>
 
@@ -1965,11 +2020,11 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
     <!-- 4b3. COMPARISON -->
     <div class="band band-white" id="sec-compara">
       <div class="section-eyebrow" id="t-cmp-eyebrow">Compara</div>
-      <h2 class="section-h2" id="t-cmp-title">Meza Scholars vs. Kaplan vs. Princeton Review</h2>
+      <h2 class="section-h2" id="t-cmp-title">Meza Scholars vs. las grandes marcas</h2>
       <div class="cmp-wrap">
         <table class="cmp" id="t-cmp-table"></table>
       </div>
-      <p class="cmp-note" id="t-cmp-note">Kaplan Standard SAT Tutoring (20 horas) y Princeton Review SAT Comprehensive Tutoring (18 horas), precio de lista en sus sitios web, verificado en dic. 2026; las promociones pueden bajarlo. Tutores con puntajes altos: Kaplan Premium SAT Tutoring y Princeton Review SAT 1500+ Tutoring. Kaplan y The Princeton Review son marcas de sus dueños y no están afiliadas con Meza Scholars.</p>
+      <p class="cmp-note" id="t-cmp-note">Kaplan Standard SAT Tutoring (20 horas), Princeton Review SAT Comprehensive Tutoring (18 horas) y PrepScholar Full Tutoring Prep (18 horas), precio de lista en sus sitios web, verificado en dic. 2026; las promociones pueden bajarlo. Tutores con puntajes altos: Kaplan Premium SAT Tutoring y Princeton Review SAT 1500+ Tutoring. Kaplan, The Princeton Review y PrepScholar son marcas de sus dueños y no están afiliadas con Meza Scholars.</p>
     </div>
 
     <!-- 4c. FAQ -->
@@ -2128,6 +2183,8 @@ function updateScarcityLine(l) {
 
 const copy = {
   en: {
+    commitTitle: "The 20x Meza Scholars Commitment",
+    commitBody: "We're committed to helping every family earn <strong>at least 20 times</strong> more in scholarships than they spend with us on tutoring. Since we started, our families have earned close to <strong class=\"money-light\">25 times</strong> what they invested.",
     calcBack: "← Back to Meza Scholars",
     calcH1: "How far is your child from Bright Futures?",
     ctaCalc: "Or calculate how far your child is from Bright Futures →",
@@ -2146,17 +2203,17 @@ const copy = {
     annNext: "Next SAT:",
     annEnroll: "Now enrolling: {range} cohort",
     cmpEyebrow: "Compare",
-    cmpTitle: "Meza Scholars vs. Kaplan vs. Princeton Review",
-    cmpCols: ["", "Meza Scholars", "Kaplan", "Princeton Review"],
+    cmpTitle: "Meza Scholars vs. the big names",
+    cmpCols: ["", "Meza Scholars", "Kaplan", "Princeton Review", "PrepScholar"],
     cmpRows: [
-      ["1-on-1 SAT tutoring", "$1,400<br><small>20 hours</small>", "$2,899<br><small>20 hours</small>", "$3,150<br><small>18 hours</small>"],
-      ["Price per hour", "$70", "~$145", "$175"],
-      ["What the guarantee promises", "~<b>Your Bright Futures score</b>, or free tutoring", "~Higher score, or money back", "~Better score, or money back"],
-      ["Tutors with top SAT scores", "~<b>Always</b><br><small>1500+ average</small>", "~Premium tier only<br><small>$4,299 / 20 hrs</small>", "~1500+ tier only<br><small>$387\u2013$420 / hr</small>"],
-      ["Built for Florida Bright Futures", "Y", "N", "N"],
-      ["Payment plan", "~4 payments", "~Affirm financing", "~Not listed"]
+      ["1-on-1 SAT tutoring", "$1,400<br><small>20 hours</small>", "$2,899<br><small>20 hours</small>", "$3,150<br><small>18 hours</small>", "$2,995<br><small>18 hours</small>"],
+      ["Price per hour", "$70", "~$145", "$175", "~$166"],
+      ["What the guarantee promises", "~<b>Your Bright Futures score</b>, or free tutoring", "~Higher score, or money back", "~Better score, or money back", "~160+ point increase"],
+      ["Tutors with top SAT scores", "~<b>Always</b><br><small>1500+ average</small>", "~Premium tier only<br><small>$4,299 / 20 hrs</small>", "~1500+ tier only<br><small>$387\u2013$420 / hr</small>", "~Always<br><small>99th percentile</small>"],
+      ["Built for Florida Bright Futures", "Y", "N", "N", "N"],
+      ["Payment plan", "~4 payments", "~Affirm financing", "~Not listed", "~Not listed"]
     ],
-    cmpNote: "Kaplan Standard SAT Tutoring (20 hours) and Princeton Review SAT Comprehensive Tutoring (18 hours) at list price on their websites, checked Dec 2026; promotions may lower them. Top-scoring tutors: Kaplan Premium SAT Tutoring and Princeton Review SAT 1500+ Tutoring. Kaplan and The Princeton Review are trademarks of their owners and are not affiliated with Meza Scholars.",
+    cmpNote: "Kaplan Standard SAT Tutoring (20 hours), Princeton Review SAT Comprehensive Tutoring (18 hours) and PrepScholar Full Tutoring Prep (18 hours) at list price on their websites, checked Dec 2026; promotions may lower them. Top-scoring tutors: Kaplan Premium SAT Tutoring and Princeton Review SAT 1500+ Tutoring. Kaplan, The Princeton Review and PrepScholar are trademarks of their owners and are not affiliated with Meza Scholars.",
     footH1: "Explore", footH2: "Contact", footPrivacy: "Privacy Policy", footTerms: "Terms of Service",
     fnCalc: "Calculator", fnHow: "How it works", fnPrice: "Pricing", fnTeam: "Team", fnFaq: "FAQ",
     prEyebrow: "Pricing",
@@ -2321,6 +2378,8 @@ const copy = {
     alerts: { score: "Please enter a valid SAT score (400–1600)." }
   },
   es: {
+    commitTitle: "El Compromiso 20x de Meza Scholars",
+    commitBody: "Nos comprometemos a ayudar a cada familia a ganar en becas <strong>al menos 20 veces</strong> lo que invierte con nosotros en tutoría. Desde que empezamos, nuestras familias han ganado cerca de <strong class=\"money-light\">25 veces</strong> lo que invirtieron.",
     calcBack: "← Volver a Meza Scholars",
     calcH1: "¿Qué tan lejos está tu hijo/a de Bright Futures?",
     ctaCalc: "O calcula qué tan lejos está tu hijo/a de Bright Futures →",
@@ -2339,18 +2398,18 @@ const copy = {
     annNext: "Próximo SAT:",
     annEnroll: "Inscripciones abiertas: ciclo {range}",
     cmpEyebrow: "Compara",
-    cmpTitle: "Meza Scholars vs. Kaplan vs. Princeton Review",
-    cmpCols: ["", "Meza Scholars", "Kaplan", "Princeton Review"],
+    cmpTitle: "Meza Scholars vs. las grandes marcas",
+    cmpCols: ["", "Meza Scholars", "Kaplan", "Princeton Review", "PrepScholar"],
     cmpRows: [
-      ["Tutor\u00eda SAT 1 a 1", "$1,400<br><small>20 horas</small>", "$2,899<br><small>20 horas</small>", "$3,150<br><small>18 horas</small>"],
-      ["Precio por hora", "$70", "~$145", "$175"],
-      ["Qu\u00e9 promete la garant\u00eda", "~<b>Tu puntaje de Bright Futures</b>, o tutor\u00eda gratis", "~Un puntaje m\u00e1s alto, o reembolso", "~Un mejor puntaje, o reembolso"],
-      ["Tutores con puntajes SAT altos", "~<b>Siempre</b><br><small>1500+ en promedio</small>", "~Solo nivel premium<br><small>$4,299 / 20 h</small>", "~Solo nivel 1500+<br><small>$387\u2013$420 / h</small>"],
-      ["Enfocado en Bright Futures de Florida", "Y", "N", "N"],
-      ["Pensado para familias hispanas", "Y", "N", "N"],
-      ["Plan de pagos", "~4 pagos", "~Financiamiento Affirm", "~No aparece"]
+      ["Tutor\u00eda SAT 1 a 1", "$1,400<br><small>20 horas</small>", "$2,899<br><small>20 horas</small>", "$3,150<br><small>18 horas</small>", "$2,995<br><small>18 horas</small>"],
+      ["Precio por hora", "$70", "~$145", "$175", "~$166"],
+      ["Qu\u00e9 promete la garant\u00eda", "~<b>Tu puntaje de Bright Futures</b>, o tutor\u00eda gratis", "~Un puntaje m\u00e1s alto, o reembolso", "~Un mejor puntaje, o reembolso", "~Aumento de 160+ puntos"],
+      ["Tutores con puntajes SAT altos", "~<b>Siempre</b><br><small>1500+ en promedio</small>", "~Solo nivel premium<br><small>$4,299 / 20 h</small>", "~Solo nivel 1500+<br><small>$387\u2013$420 / h</small>", "~Siempre<br><small>percentil 99</small>"],
+      ["Enfocado en Bright Futures de Florida", "Y", "N", "N", "N"],
+      ["Pensado para familias hispanas", "Y", "N", "N", "N"],
+      ["Plan de pagos", "~4 pagos", "~Financiamiento Affirm", "~No aparece", "~No aparece"]
     ],
-    cmpNote: "Kaplan Standard SAT Tutoring (20 horas) y Princeton Review SAT Comprehensive Tutoring (18 horas), precio de lista en sus sitios web, verificado en dic. 2026; las promociones pueden bajarlo. Tutores con puntajes altos: Kaplan Premium SAT Tutoring y Princeton Review SAT 1500+ Tutoring. Kaplan y The Princeton Review son marcas de sus due\u00f1os y no est\u00e1n afiliadas con Meza Scholars.",
+    cmpNote: "Kaplan Standard SAT Tutoring (20 horas), Princeton Review SAT Comprehensive Tutoring (18 horas) y PrepScholar Full Tutoring Prep (18 horas), precio de lista en sus sitios web, verificado en dic. 2026; las promociones pueden bajarlo. Tutores con puntajes altos: Kaplan Premium SAT Tutoring y Princeton Review SAT 1500+ Tutoring. Kaplan, The Princeton Review y PrepScholar son marcas de sus due\u00f1os y no est\u00e1n afiliadas con Meza Scholars.",
     footH1: "Explora", footH2: "Contacto", footPrivacy: "Pol\u00edtica de Privacidad", footTerms: "T\u00e9rminos del Servicio",
     fnCalc: "Calculadora", fnHow: "Cómo funciona", fnPrice: "Precios", fnTeam: "Equipo", fnFaq: "Preguntas frecuentes",
     prEyebrow: "Precios",
@@ -2607,9 +2666,9 @@ function renderCompare(c) {
     if (v.charAt(0) === '~') return '<td' + cls + '><span class="maybe">' + v.slice(1) + '</span></td>';
     return '<td' + cls + '>' + v + '</td>';
   };
-  var h = '<thead><tr>' + c.cmpCols.map(function (x, i) { return '<th' + (i === 1 ? ' class="cmp-us"' : '') + '>' + x + '</th>'; }).join('') + '</tr></thead><tbody>';
+  var h = '<thead><tr>' + c.cmpCols.map(function (x, i) { return '<th' + (i === 1 ? ' class="cmp-us"' : '') + (i === 4 ? ' data-desk="1"' : '') + '>' + x + '</th>'; }).join('') + '</tr></thead><tbody>';
   c.cmpRows.forEach(function (r) {
-    h += '<tr><td>' + r[0] + '</td>' + cell(r[1], true) + cell(r[2]) + cell(r[3]) + '</tr>';
+    h += '<tr><td>' + r[0] + '</td>' + cell(r[1], true) + cell(r[2]) + cell(r[3]) + (r[4] ? cell(r[4]).replace('<td', '<td data-desk="1"') : '') + '</tr>';
   });
   t.innerHTML = h + '</tbody>';
 }
@@ -2683,6 +2742,8 @@ function setLang(l) {
   document.getElementById('t-team3-role').textContent = c.team3Role;
   document.getElementById('t-team3-bio').textContent = c.team3Bio;
   updateAnnounce(l, c);
+  document.getElementById('t-commit-title').textContent = c.commitTitle;
+  document.getElementById('t-commit-body').innerHTML = c.commitBody;
   var calcHref = '/?view=calc' + (l === 'en' ? '&lang=en' : '');
   ['t-nav-calc', 't-fn-calc', 't-cta-calc'].forEach(function (id) { var a = document.getElementById(id); if (a) a.href = calcHref; });
   var back = document.getElementById('t-calc-back'); back.textContent = c.calcBack; back.href = l === 'en' ? '/?lang=en' : '/';
@@ -2965,13 +3026,22 @@ function mrSyncVisibility(track) {
   });
 }
 
+// Re-render when the screen crosses the laptop/phone breakpoint.
+(function () {
+  try {
+    window.matchMedia('(min-width: 900px)').addEventListener('change', function () {
+      if (typeof copy !== 'undefined' && typeof lang !== 'undefined') renderMoreResults(copy[lang]);
+    });
+  } catch (e) {}
+})();
+
 function renderMoreResults(c) {
   document.getElementById('t-mr-label').textContent = c.mrLabel;
   var box = document.getElementById('mr-grid');
   var cards = MORE_RESULTS.map(function (r) { return mrCardHtml(r, c); });
 
-  // Reduced motion (or 4 or fewer results): plain static grid, no rotation.
-  if (MR_REDUCE || cards.length <= 4) {
+  // Reduced motion, 4 or fewer results, or a laptop screen: plain static grid showing all of them.
+  if (MR_REDUCE || cards.length <= 4 || window.matchMedia('(min-width: 900px)').matches) {
     box.className = 'mr-grid';
     box.innerHTML = cards.join('');
     return;
