@@ -473,6 +473,8 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
   }
   /* ---- HERO VIDEO (click-to-play; photo is the thumbnail) ---- */
   .hero-media { position: relative; }
+  /* The intro video is Spanish-only: hide it (and its caption) on the English page */
+  body.lang-en #hero-media, body.lang-en #hero-cap { display: none !important; }
   .hero-media.has-video { cursor: pointer; }
   .hero-play {
     display: none;
@@ -1977,6 +1979,8 @@ function heroYouTubeId(url) {
 var HERO_VIDEO_ID = heroYouTubeId((document.getElementById('hero-media') || {}).getAttribute
   ? document.getElementById('hero-media').getAttribute('data-youtube') : '');
 
+window.HERO_ORIG_HTML = (document.getElementById('hero-media') || {}).innerHTML || '';
+
 function heroPhotoError(img) {
   // No hero.jpg? Use the YouTube thumbnail if there's a video, otherwise hide the photo.
   if (HERO_VIDEO_ID && img.src.indexOf('ytimg.com') === -1) {
@@ -2022,6 +2026,14 @@ function heroPlayVideo() {
 
 function setLang(l) {
   lang = l;
+  // Spanish-only intro video: hidden in English; stop it if it was playing.
+  document.body.classList.toggle('lang-en', l === 'en');
+  var heroBox = document.getElementById('hero-media');
+  if (l === 'en' && heroBox && heroBox.classList.contains('playing') && window.HERO_ORIG_HTML) {
+    heroBox.innerHTML = window.HERO_ORIG_HTML;
+    heroBox.classList.remove('playing');
+    heroBox.classList.add('has-video');
+  }
   document.querySelectorAll('.top-lang-toggle .lang-btn').forEach(b => b.classList.toggle('active', b.textContent === l.toUpperCase()));
   const c = copy[l];
 
@@ -2635,6 +2647,21 @@ function renderFaq(c) {
     // domain, before the user leaves. Reliable mid-funnel signal + lets you
     // measure click-to-book drop-off.
     link.addEventListener('click', function () {
+      // Tell Calendly (and from there the thank-you page) which language the
+      // parent was reading, so gracias.html opens in the same language.
+      try {
+        const u = new URL(link.href);
+        const pageLang = (typeof lang !== 'undefined' ? lang : 'es');
+        u.searchParams.set('utm_campaign', 'lang_' + pageLang);
+        // English page -> English consult event; Spanish page -> Spanish one.
+        // Both use the same "Working hours" availability in Calendly.
+        if (/\/(freeconsult|meza-scholars-free-consultation-english)\/?$/.test(u.pathname)) {
+          u.pathname = pageLang === 'en'
+            ? '/mezascholars2025/meza-scholars-free-consultation-english'
+            : '/mezascholars2025/freeconsult';
+        }
+        link.href = u.toString();
+      } catch (e) {}
       if (typeof fbq === 'function') {
         fbq('trackCustom', 'ClickedBookingLink', { placement: link.dataset.placement || 'other' });
       }

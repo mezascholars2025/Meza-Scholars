@@ -241,8 +241,10 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
 (function () {
   var params = new URLSearchParams(window.location.search);
 
-  // Language: ?lang=en wins, then the browser language, default Spanish.
-  var lang = (params.get('lang') || '').toLowerCase();
+  // Language: the language the parent used on the site (sent through Calendly as
+  // utm_campaign=lang_en / lang_es), then ?lang=, then the browser language, default Spanish.
+  var siteLang = (params.get('utm_campaign') || '').toLowerCase().match(/^lang_(en|es)$/);
+  var lang = siteLang ? siteLang[1] : (params.get('lang') || '').toLowerCase();
   if (lang !== 'en' && lang !== 'es') {
     var nav = (navigator.language || 'es').toLowerCase();
     lang = nav.indexOf('en') === 0 ? 'en' : 'es';
