@@ -1502,6 +1502,91 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
     body:not(.lang-en) .hero-play { width: 92px; height: 92px; }
   }
 
+
+  /* How it works: a photo on each phase, 4 phases */
+  #sec-como .hiw-card { padding: 0 0 14px; overflow: hidden; }
+  #sec-como .hiw-card > :not(.hiw-img) { padding-left: 15px; padding-right: 15px; }
+  .hiw-img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; margin-bottom: 12px; }
+  .hiw-wins { list-style: none; margin: 8px 0 0; padding-top: 0; padding-bottom: 0; display: grid; gap: 5px; }
+  .hiw-wins li { display: flex; gap: 7px; font-size: 13px; font-weight: 700; color: #15263F; }
+  .hiw-wins li::before { content: "\2713"; color: var(--ms-green, #16A34A); font-weight: 800; }
+  @media (min-width: 900px) {
+    #sec-como .hiw-steps { grid-template-columns: repeat(4, 1fr) !important; }
+    #sec-como .hiw-num { align-self: center; }
+    #sec-como .hiw-card > :not(.hiw-img) { text-align: left !important; }
+  }
+
+
+  /* Parent app: photo of parents next to the app card; no feature chips */
+  .app-feats { display: none !important; }
+  .app-row { display: grid; grid-template-columns: 1fr; }
+  .app-parents { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 62% 35%; border-radius: 16px 16px 0 0; }
+  .app-row .app-band { border-radius: 0 0 16px 16px; }
+  @media (min-width: 700px) {
+    .app-row { grid-template-columns: 0.9fr 1.4fr; }
+    .app-parents-wrap { position: relative; min-height: 100%; }
+    .app-parents { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; border-radius: 16px 0 0 16px; }
+    .app-row .app-band { border-radius: 0 16px 16px 0; }
+  }
+
+
+  /* Parent app v2: text sits on the photo (navy fade), no separate card */
+  .app-row { position: relative; display: block !important; border-radius: 18px; overflow: hidden; isolation: isolate; }
+  .app-parents-wrap { position: absolute !important; inset: 0; min-height: 0 !important; z-index: 0; }
+  .app-parents { position: absolute !important; inset: 0; width: 100%; height: 100% !important; aspect-ratio: auto !important; object-fit: cover; object-position: 66% 22%; border-radius: 0 !important; }
+  .app-row .app-band { position: relative; z-index: 1; display: flex !important; align-items: flex-end; height: 470px !important; border-radius: 0 !important; background: linear-gradient(180deg, rgba(21,38,63,0) 0%, rgba(21,38,63,0.05) 34%, rgba(30,61,115,0.88) 60%, #1E3D73 100%) !important; }
+  .app-row .app-stage { display: none !important; }
+  .app-row .app-copy { padding: 22px 20px 24px !important; max-width: 520px; }
+  .app-row .app-title { font-size: 20px; }
+  @media (min-width: 700px) {
+    .app-parents { object-position: 50% 45%; }
+    .app-row .app-band { height: 440px !important; align-items: center; background: linear-gradient(90deg, #1E3D73 0%, rgba(30,61,115,0.93) 30%, rgba(30,61,115,0.6) 42%, rgba(30,61,115,0) 56%) !important; }
+    .app-row .app-copy { padding: 0 0 0 44px !important; max-width: 40%; }
+    .app-row .app-title { font-size: 26px; }
+    .app-row .app-sub { font-size: 15px; }
+  }
+
+
+  /* Parent app v3: app phones rise from the bottom of the photo card */
+  .app-row .app-stage { display: block !important; position: absolute; z-index: 2; pointer-events: auto; right: 6px; bottom: 0; width: 150px; height: 230px; }
+  .app-row .app-phone { top: auto !important; bottom: -46px; width: 84px !important; border-radius: 16px; padding-top: 10px; }
+  .app-row .app-phone img { border-radius: 11px 11px 0 0; }
+  .app-row .app-phone::before { width: 24px; margin-left: -12px; top: 4px; height: 4px; }
+  .app-row .app-phone[data-screen="home"] { left: 0 !important; right: auto !important; }
+  .app-row .app-phone[data-screen="progress"] { right: 0 !important; left: auto !important; }
+  .app-row .app-copy { max-width: 62% !important; }
+  .app-row .app-title { font-size: 18px; }
+  @media (min-width: 700px) {
+    .app-row .app-stage { right: auto; left: 33%; width: 270px; height: 100%; }
+    .app-row .app-phone { width: 126px !important; bottom: -70px; border-radius: 22px; padding-top: 14px; }
+    .app-row .app-phone img { border-radius: 15px 15px 0 0; }
+    .app-row .app-phone::before { width: 34px; margin-left: -17px; top: 5px; height: 5px; }
+    .app-row .app-copy { max-width: 32% !important; }
+    .app-row .app-title { font-size: 24px; }
+  }
+
+
+  /* Parent app v4 (laptop): text at the top-left, phones slide in underneath it */
+  @media (min-width: 700px) {
+    .app-row .app-band { height: 520px !important; align-items: flex-start; }
+    .app-row .app-copy { padding: 40px 0 0 44px !important; max-width: 38% !important; }
+    .app-row .app-stage { left: 40px; right: auto; bottom: 0; width: 300px; height: 210px; }
+    .app-row .app-phone { width: 132px !important; bottom: -96px; }
+    .app-row .app-phone[data-screen="home"] { left: 0 !important; }
+    .app-row .app-phone[data-screen="progress"] { left: 150px !important; right: auto !important; }
+  }
+
+
+  /* Parent app v5 (laptop): shorter card */
+  @media (min-width: 700px) {
+    .app-row .app-band { height: 420px !important; }
+    .app-row .app-copy { padding: 46px 0 0 44px !important; }
+    .app-row .app-stage { height: 170px; width: 260px; }
+    .app-row .app-phone { width: 108px !important; bottom: -76px; border-radius: 19px; padding-top: 12px; }
+    .app-row .app-phone img { border-radius: 13px 13px 0 0; }
+    .app-row .app-phone[data-screen="progress"] { left: 124px !important; }
+  }
+
   /* Footer columns */
   .foot-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 6px 0 20px; }
   .foot-h { font-size: 11px; font-weight: 800; color: #FFD24A; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; }
@@ -1829,6 +1914,7 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
         <li class="hiw-step">
           <div class="hiw-num">1</div>
           <div class="hiw-card">
+            <img src="hiw-1.jpg" alt="" class="hiw-img" loading="lazy">
             <div class="hiw-phase" id="t-hiw-p1-label">Fase 1</div>
             <div class="hiw-step-title" id="t-hiw-p1-title">Construyendo la base</div>
             <p class="hiw-text" id="t-hiw-p1-text"></p>
@@ -1837,6 +1923,7 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
         <li class="hiw-step">
           <div class="hiw-num">2</div>
           <div class="hiw-card">
+            <img src="hiw-2.jpg" alt="" class="hiw-img" loading="lazy">
             <div class="hiw-phase" id="t-hiw-p2-label">Fase 2</div>
             <div class="hiw-step-title" id="t-hiw-p2-title">Crecimiento</div>
             <p class="hiw-text" id="t-hiw-p2-text"></p>
@@ -1845,9 +1932,20 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
         <li class="hiw-step">
           <div class="hiw-num">3</div>
           <div class="hiw-card">
+            <img src="hiw-3.jpg" alt="" class="hiw-img" loading="lazy">
             <div class="hiw-phase" id="t-hiw-p3-label">Fase 3</div>
             <div class="hiw-step-title" id="t-hiw-p3-title">Practicar el ambiente del examen</div>
             <p class="hiw-text" id="t-hiw-p3-text"></p>
+          </div>
+        </li>
+        <li class="hiw-step">
+          <div class="hiw-num">4</div>
+          <div class="hiw-card">
+            <img src="hiw-4.jpg" alt="" class="hiw-img" loading="lazy">
+            <div class="hiw-phase" id="t-hiw-p4-label">Fase 4 · Día del examen</div>
+            <div class="hiw-step-title" id="t-hiw-p4-title">Día del examen y resultados</div>
+            <p class="hiw-text" id="t-hiw-p4-text"></p>
+            <ul class="hiw-wins" id="t-hiw-p4-wins"></ul>
           </div>
         </li>
       </ol>
@@ -1863,7 +1961,9 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
     </div>
 
     <!-- 2c. PARENT APP -->
-    <div class="band band-white" id="sec-app-wrap"><div class="app-band" id="sec-app">
+    <div class="band band-white" id="sec-app-wrap"><div class="app-row">
+      <div class="app-parents-wrap"><img src="app-parents.jpg" alt="" class="app-parents" loading="lazy"></div>
+      <div class="app-band" id="sec-app">
       <div class="app-copy">
         <div class="app-head">
           <img src="app-icon.png" alt="App de Meza Scholars" data-alt-es="App de Meza Scholars" data-alt-en="Meza Scholars app" class="app-icon" width="40" height="40">
@@ -1885,6 +1985,7 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
         <div class="app-phone" data-screen="home"><img src="app-home.jpg" alt="" loading="lazy" width="540" height="877"></div>
         <div class="app-phone" data-screen="progress"><img src="app-progress.jpg" alt="" loading="lazy" width="540" height="877"></div>
       </div>
+    </div>
     </div>
 
     </div>
@@ -2334,9 +2435,12 @@ const copy = {
     major34: "Bright Futures \u00b7 Academic",
     hiwEyebrow: "How it works",
     hiwTitle: "How my system works",
-    hiwSub: "Three phases, in order. Each one sets up the next.",
+    hiwSub: "Four phases, in order. Each one sets up the next.",
     hiwPhase: "Phase",
-    hiwClasses: ["10 classes", "5 classes", "5 classes"],
+    hiwClasses: ["10 classes", "5 classes", "5 classes", "Test day"],
+    hiwP4Title: "Test day & results",
+    hiwP4Text: "Your child takes the real SAT, then we go over the results together.",
+    hiwP4Wins: ["Score increase", "Dream college acceptance", "Scholarships"],
     hiwP1Title: "Building the foundation",
     hiwP1Text: "We cover the 8 topics the SAT tests.",
     hiwRwLabel: "Reading & Writing",
@@ -2530,9 +2634,12 @@ const copy = {
     major34: "Bright Futures \u00b7 Acad\u00e9mica",
     hiwEyebrow: "Cómo funciona",
     hiwTitle: "Cómo trabaja mi sistema",
-    hiwSub: "Tres fases, en orden. Cada una prepara la siguiente.",
+    hiwSub: "Cuatro fases, en orden. Cada una prepara la siguiente.",
     hiwPhase: "Fase",
-    hiwClasses: ["10 clases", "5 clases", "5 clases"],
+    hiwClasses: ["10 clases", "5 clases", "5 clases", "D\u00eda del examen"],
+    hiwP4Title: "D\u00eda del examen y resultados",
+    hiwP4Text: "Tu hijo/a presenta el SAT real y luego revisamos juntos los resultados.",
+    hiwP4Wins: ["Aumento de puntaje", "Admisi\u00f3n a la universidad so\u00f1ada", "Becas"],
     hiwP1Title: "Construyendo la base",
     hiwP1Text: "Cubrimos los 8 temas que evalúa el SAT.",
     hiwRwLabel: "Lectura y Escritura",
@@ -2700,7 +2807,18 @@ function renderCompare(c) {
   t.innerHTML = h + '</tbody>';
 }
 
+// Keep the chosen language in the address (?lang=en), so a refresh or a shared
+// link stays in the same language. Other parameters (utm_*, view) are kept.
+function rememberLang(l) {
+  try {
+    var u = new URL(window.location.href);
+    if (l === 'en') u.searchParams.set('lang', 'en'); else u.searchParams.delete('lang');
+    if (u.href !== window.location.href) window.history.replaceState(null, '', u.pathname + u.search + u.hash);
+  } catch (e) {}
+}
+
 function setLang(l) {
+  rememberLang(l);
   lang = l;
   // Spanish-only intro video: hidden in English; stop it if it was playing.
   document.body.classList.toggle('lang-en', l === 'en');
@@ -3168,9 +3286,12 @@ function renderHowItWorks(c) {
   document.getElementById('t-hiw-eyebrow').textContent = c.hiwEyebrow;
   document.getElementById('t-hiw-title').textContent = c.hiwTitle;
   document.getElementById('t-hiw-sub').textContent = c.hiwSub;
-  ['1','2','3'].forEach(function (n) {
+  ['1','2','3','4'].forEach(function (n) {
     document.getElementById('t-hiw-p' + n + '-label').textContent = c.hiwPhase + ' ' + n + ' \u00b7 ' + c.hiwClasses[n - 1];
   });
+  document.getElementById('t-hiw-p4-title').textContent = c.hiwP4Title;
+  document.getElementById('t-hiw-p4-text').textContent = c.hiwP4Text;
+  document.getElementById('t-hiw-p4-wins').innerHTML = c.hiwP4Wins.map(function (x) { return '<li>' + x + '</li>'; }).join('');
   document.getElementById('t-hiw-p1-title').textContent = c.hiwP1Title;
   document.getElementById('t-hiw-p1-text').textContent = c.hiwP1Text;
   document.getElementById('t-hiw-p2-title').textContent = c.hiwP2Title;
