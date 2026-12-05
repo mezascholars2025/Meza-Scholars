@@ -3383,6 +3383,24 @@ function grSync() {
   window.addEventListener('resize', grSync);
   document.getElementById('gr-prev').onclick = function () { t.scrollBy({ left: -grStep(), behavior: 'smooth' }); };
   document.getElementById('gr-next').onclick = function () { t.scrollBy({ left: grStep(), behavior: 'smooth' }); };
+
+  // Autoplay: slide one review every 5 seconds while the section is on screen,
+  // loop back to the start, and pause while a visitor hovers, touches or clicks.
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var wrap = document.getElementById('sec-google'), visible = false, holdUntil = 0, hovering = false;
+  function tick() {
+    if (!visible || hovering || document.hidden || Date.now() < holdUntil) return;
+    if (t.scrollLeft + t.clientWidth >= t.scrollWidth - 4) t.scrollTo({ left: 0, behavior: 'smooth' });
+    else t.scrollBy({ left: grStep(), behavior: 'smooth' });
+  }
+  function hold() { holdUntil = Date.now() + 9000; }
+  setInterval(tick, 5000);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }, { threshold: 0.4 }).observe(wrap);
+  } else { visible = true; }
+  wrap.addEventListener('mouseenter', function () { hovering = true; });
+  wrap.addEventListener('mouseleave', function () { hovering = false; });
+  ['touchstart', 'pointerdown', 'wheel', 'keydown'].forEach(function (ev) { wrap.addEventListener(ev, hold, { passive: true }); });
 })();
 
 function renderHowItWorks(c) {
