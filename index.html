@@ -1690,10 +1690,12 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
   .rx-more-btn { font-family: inherit; font-size: 15px; font-weight: 800; color: #1E3D73; background: #fff; border: 2px solid #2A5298; border-radius: 999px; padding: 12px 22px; min-height: 46px; cursor: pointer; }
   .rx-more-btn:hover { background: #F5F8FD; }
   .rx-more-count { font-weight: 700; color: #5C6E92; }
-  .rx-more { margin-top: 16px; }
-  .rx-more-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
-  @media (min-width: 700px) { .rx-more-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (min-width: 900px) { .rx-more-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; } }
+  .rx-more { margin: 16px 0; }
+  .rx-more-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+  .rx-more-grid > .rx-card { flex: 0 0 100%; }
+  .rx-more-grid > .rx-card[hidden] { display: none; }
+  @media (min-width: 700px) { .rx-more-grid > .rx-card { flex: 0 0 calc((100% - 14px) / 2); } }
+  @media (min-width: 900px) { .rx-more-grid { gap: 22px; } .rx-more-grid > .rx-card { flex: 0 0 calc((100% - 44px) / 3); } }
   .rx-cta { display: flex; justify-content: center; margin-top: 26px; }
   .rx-cta .cta-link { max-width: 420px; width: 100%; text-align: center; }
   /* College logos band right under the stats */
@@ -1701,8 +1703,9 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
   #sec-logos .acc-wrap { margin-top: 0; }
   /* How it works: compact. Phones: no photos, tight numbered list. Laptops: shorter photos. */
   @media (max-width: 899px) {
-    #sec-como .hiw-img { display: none !important; }
-    #sec-como .hiw-card { padding: 12px 0 10px !important; }
+    #sec-como .hiw-card { display: grid; grid-template-columns: 76px minmax(0, 1fr); column-gap: 12px; align-items: start; padding: 12px !important; }
+    #sec-como .hiw-img { grid-column: 1; grid-row: 1 / span 4; width: 76px; height: 76px; aspect-ratio: 1 / 1; border-radius: 10px; margin: 0; }
+    #sec-como .hiw-card > :not(.hiw-img) { grid-column: 2; padding-left: 0 !important; padding-right: 0 !important; }
     #sec-como .hiw-step { padding-bottom: 10px; }
     #sec-como .hiw-num { width: 30px; height: 30px; font-size: 14px; }
   }
@@ -1717,6 +1720,13 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
     .app-row .app-stage { height: 130px; width: 230px; }
     .app-row .app-phone { width: 96px !important; bottom: -66px; }
     .app-row .app-phone[data-screen="progress"] { left: 110px !important; }
+  }
+  /* Laptops: bigger "Book my call" buttons */
+  @media (min-width: 900px) {
+    .cta-link { font-size: 17px !important; padding: 17px 34px !important; border-radius: 10px; }
+    .hero-ctas { max-width: 440px !important; }
+    .hero-ctas .cta-link-full { font-size: 18px !important; padding: 19px 28px !important; }
+    .rx-cta .cta-link { max-width: 460px; }
   }
   /* Google reviews carousel */
   .gr-wrap { margin: 26px 0 4px; }
@@ -2172,11 +2182,11 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
         <div class="rx-dots" id="ft-dots" aria-hidden="true"></div>
         <button type="button" class="rx-btn" id="ft-next" aria-label="Siguiente">&#8250;</button>
       </div>
-      <div class="rx-more-wrap">
-        <button type="button" class="rx-more-btn" id="mr-toggle" aria-expanded="false" aria-controls="mr-grid"><span id="t-mr-toggle">Ver más resultados</span> <span class="rx-more-count">(5)</span></button>
-      </div>
       <div class="rx-more" id="mr-grid" hidden>
         <div class="rx-more-grid" id="mr-track"></div>
+      </div>
+      <div class="rx-more-wrap">
+        <button type="button" class="rx-more-btn" id="mr-toggle" aria-expanded="false" aria-controls="mr-grid"><span id="t-mr-toggle">Ver más resultados</span> <span class="rx-more-count">(5)</span></button>
       </div>
 
       <div class="gr-wrap" id="sec-google">
@@ -2685,7 +2695,7 @@ const copy = {
     appCta: "Download on the App Store",
     appF1: "Classes", appF2: "Homework", appF3: "Scores",
     mrLabel: "More recent results",
-    rxMoreShow: "See more results", rxMoreHide: "Show fewer results",
+    rxMoreShow: "See more results", rxMoreNext: "See another result", rxMoreHide: "Show fewer results",
     rxAvgPts: "average points gained", rxAvgSch: "average scholarship", rxBefore: "Before", rxAfter: "After", rxPrev: "Previous results", rxNext: "Next results",
     grTitle: "What families say on Google", grAll: "See all reviews", grMore: "Read more", grLess: "Show less", grNote: "Google review", grNoteTr: "Google review \u00b7 Translated from Spanish", grPrev: "Previous", grNext: "Next",
     mrPts: "points",
@@ -2889,7 +2899,7 @@ const copy = {
     appCta: "Descárgala en el App Store",
     appF1: "Clases", appF2: "Tareas", appF3: "Puntajes",
     mrLabel: "Más resultados recientes",
-    rxMoreShow: "Ver más resultados", rxMoreHide: "Ver menos resultados",
+    rxMoreShow: "Ver más resultados", rxMoreNext: "Ver otro resultado", rxMoreHide: "Ver menos resultados",
     rxAvgPts: "puntos de aumento promedio", rxAvgSch: "en becas promedio", rxBefore: "Antes", rxAfter: "Después", rxPrev: "Resultados anteriores", rxNext: "Siguientes resultados",
     grTitle: "Lo que dicen las familias en Google", grAll: "Ver todas las reseñas", grMore: "Leer más", grLess: "Ver menos", grNote: "Reseña de Google", grNoteTr: "Reseña de Google \u00b7 Traducida del inglés", grPrev: "Anterior", grNext: "Siguiente",
     mrPts: "puntos",
@@ -3393,24 +3403,31 @@ function mrCardHtml(r, c) {
     '</article>';
 }
 
+// "See more results": one extra student per click, so parents are never hit with a wall of cards.
+var mrShown = 0;
 function renderMoreResults(c) {
-  var track = document.getElementById('mr-track');
+  var track = document.getElementById('mr-track'), box = document.getElementById('mr-grid');
+  var n = MORE_RESULTS.length;
   track.innerHTML = MORE_RESULTS.map(function (r) { return mrCardHtml(r, c); }).join('');
-  var open = !document.getElementById('mr-grid').hidden;
-  document.getElementById('t-mr-toggle').textContent = open ? c.rxMoreHide : c.rxMoreShow;
-  document.querySelector('#mr-toggle .rx-more-count').textContent = open ? '' : '(' + MORE_RESULTS.length + ')';
+  Array.prototype.forEach.call(track.children, function (card, k) { card.hidden = k >= mrShown; });
+  box.hidden = mrShown === 0;
+  var label = document.getElementById('t-mr-toggle'), count = document.querySelector('#mr-toggle .rx-more-count');
+  if (mrShown === 0) { label.textContent = c.rxMoreShow; count.textContent = '(' + n + ')'; }
+  else if (mrShown < n) { label.textContent = c.rxMoreNext; count.textContent = '(' + (n - mrShown) + ')'; }
+  else { label.textContent = c.rxMoreHide; count.textContent = ''; }
+  document.getElementById('mr-toggle').setAttribute('aria-expanded', mrShown > 0 ? 'true' : 'false');
 }
 
-// "See more results": the other students stay folded away until a parent asks for them.
 (function initMoreResults() {
-  var btn = document.getElementById('mr-toggle'), box = document.getElementById('mr-grid');
-  if (!btn || !box) return;
+  var btn = document.getElementById('mr-toggle');
+  if (!btn) return;
   btn.addEventListener('click', function () {
-    var open = box.hidden;
-    box.hidden = !open;
-    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    var n = MORE_RESULTS.length, closing = mrShown >= n;
+    mrShown = closing ? 0 : mrShown + 1;
     if (typeof copy !== 'undefined' && typeof lang !== 'undefined') renderMoreResults(copy[lang]);
-    if (!open) btn.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    if (closing) { btn.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
+    var card = document.getElementById('mr-track').children[mrShown - 1];
+    if (card) card.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   });
 })();
 
@@ -3442,7 +3459,7 @@ function chipsHtml(list) {
   }).join('');
 }
 
-var GOOGLE_REVIEWS = [{"n": "Los ranchos De chano", "i": "L", "c": "#7B5EA7", "o": "es", "es": "Estaba buscando por todos lados un tutor para mi nieta para el SAT. Todos los programas son muy caros y las cosas en Youtube o Khan Academy no ayudaron tanto su puntaje\n\nLo que le ayudo fue el tutor Sebastian de Meza Scholars. Con su programa de 10 semanas subio mas de 250 a tener un top puntaje de SAT 1430. Antes no teniamos nada en becas y gracias a su ayuda tenemos mas de $25,000 en becas!\n\nSiento que con ellos ni gaste porque lo que costo era minimo comparado a los $25,000 en becas que nos ayudaron conseguir. Voy a contratarlos para todos mia otros nietos.\n\nTambien siempre tenia calma porque nos ofreció una garantia de Bright Futures.\n\nLo recomiendo!!", "en": "I was searching everywhere for a tutor for my granddaughter to prepare for the SATs. All the programs were very expensive, and the things on YouTube or Khan Academy didn't help her score much.\n\nWhat helped her was Sebastian from Meza Scholars. With his 10-week program, she improved her score by more than 250 points to a top SAT score of 1430. Before, we had no scholarships, and thanks to his help, we now have over $25,000 in scholarships!\n\nI feel like I barely spent a penny with them because the cost was minimal compared to the $25,000 in scholarships they helped us get. I'm going to hire them for all my other grandchildren.\n\nI also always felt reassured because he offered us a Bright Futures guarantee.\n\nI highly recommend him!"}, {"n": "casa vallspillado", "i": "C", "c": "#00838F", "o": "en", "en": "Great work guys!! My daughter was able to rise the SAT score and get the BrightFuture Scholarship.", "es": "¡¡Excelente trabajo!! Mi hija pudo subir su puntaje del SAT y obtener la beca Bright Futures."}, {"n": "Lisseth Herrera", "i": "L", "c": "#AD1457", "o": "en", "en": "Great to get Bright Futures very happy with the results highly recommend!!", "es": "¡Excelente para conseguir Bright Futures! Muy contentos con los resultados, ¡lo recomiendo mucho!"}, {"n": "Yakori Yu", "i": "Y", "c": "#1A73E8", "o": "en", "en": "I had a great experience with Meza Scholars. With their help and guidance, I was able to improve my SAT score by 200 points, which I’m incredibly grateful for. Gabe was especially helpful throughout the process, and I truly appreciate all the support, encouragement, and effort they put into helping me succeed. I highly recommend Meza Scholars to anyone looking to improve their SAT score.", "es": "Tuve una gran experiencia con Meza Scholars. Con su ayuda y orientación pude subir mi puntaje del SAT 200 puntos, algo que agradezco muchísimo. Gabe me ayudó especialmente durante todo el proceso, y de verdad aprecio todo el apoyo, el ánimo y el esfuerzo que pusieron para ayudarme a lograrlo. Recomiendo mucho Meza Scholars a cualquiera que quiera mejorar su puntaje del SAT."}, {"n": "Samantha Hurtado", "i": "S", "c": "#C2410C", "o": "en", "photo": "samantha", "en": "Sebastian is a smart and kind tutor who cares about your success, not just finishing a lesson. He shares tricks that make learning easier and was determined to help me pass the SAT. I wouldn't have progressed without him. With their help I went up 250+ on the SAT!! I’m so happy they helped me out.", "es": "Sebastian es un tutor inteligente y amable al que le importa tu éxito, no solo terminar la lección. Comparte trucos que facilitan el aprendizaje y estaba decidido a ayudarme a pasar el SAT. No habría progresado sin él. ¡¡Con su ayuda subí más de 250 puntos en el SAT!! Estoy muy feliz de que me hayan ayudado."}, {"n": "Rana Lolo", "i": "R", "c": "#0F8A6A", "o": "en", "en": "10/10 Tutoring service! My daughter absolutely loved working with them and we were so satisfied with the results. Would definitely recommend to everyone!! ❤️❤️", "es": "¡Servicio de tutoría 10/10! A mi hija le encantó trabajar con ellos y quedamos muy satisfechos con los resultados. ¡Definitivamente se lo recomendaría a todos!! ❤️❤️"}, {"n": "Anthony Tanourji", "i": "A", "c": "#B45309", "o": "en", "en": "I had a great experience with Meza Scholars! The SAT tutoring was really helpful, and I genuinely enjoyed the sessions. I felt supported throughout the process, and the tutoring made studying for the SAT much easier. I definitely recommend Meza Scholars to anyone looking for SAT tutoring!", "es": "¡Tuve una gran experiencia con Meza Scholars! Las tutorías del SAT me ayudaron mucho y de verdad disfruté las clases. Me sentí apoyado durante todo el proceso, y las tutorías hicieron que estudiar para el SAT fuera mucho más fácil. ¡Definitivamente recomiendo Meza Scholars a cualquiera que busque tutoría para el SAT!"}, {"n": "Luke Zerbst", "i": "L", "c": "#3949AB", "o": "en", "en": "Sebastian was great, he is very easy to coordinate meeting times, and he offers a great service. Definitely recommend.", "es": "Sebastian fue excelente, es muy fácil coordinar horarios con él y ofrece un gran servicio. Definitivamente lo recomiendo."}, {"n": "Kjell", "i": "K", "c": "#5D4037", "o": "en", "en": "My sister worked with Sebastian and said she had a great experience and would highly recommend him to other students!", "es": "¡Mi hermana trabajó con Sebastian, dijo que tuvo una gran experiencia y que lo recomendaría mucho a otros estudiantes!"}, {"n": "Alcira Buelvas", "i": "A", "c": "#0B8043", "o": "es", "es": "Buenos tutores buen precio!", "en": "Good tutors, good price!"}, {"n": "Esmeralda", "i": "E", "c": "#D81B60", "o": "es", "es": "Fácil de usar y muy util", "en": "Easy to use and very useful"}];
+var GOOGLE_REVIEWS = [{"n": "Los ranchos De chano", "i": "L", "c": "#7B5EA7", "o": "es", "es": "Estaba buscando por todos lados un tutor para mi nieta para el SAT. Todos los programas son muy caros y las cosas en Youtube o Khan Academy no ayudaron tanto su puntaje\n\nLo que le ayudo fue el tutor Sebastian de Meza Scholars. Con su programa de 10 semanas subio mas de 250 a tener un top puntaje de SAT 1430. Antes no teniamos nada en becas y gracias a su ayuda tenemos mas de $25,000 en becas!\n\nSiento que con ellos ni gaste porque lo que costo era minimo comparado a los $25,000 en becas que nos ayudaron conseguir. Voy a contratarlos para todos mia otros nietos.\n\nTambien siempre tenia calma porque nos ofreció una garantia de Bright Futures.\n\nLo recomiendo!!", "en": "I was searching everywhere for a tutor for my granddaughter to prepare for the SATs. All the programs were very expensive, and the things on YouTube or Khan Academy didn't help her score much.\n\nWhat helped her was Sebastian from Meza Scholars. With his 10-week program, she improved her score by more than 250 points to a top SAT score of 1430. Before, we had no scholarships, and thanks to his help, we now have over $25,000 in scholarships!\n\nI feel like I barely spent a penny with them because the cost was minimal compared to the $25,000 in scholarships they helped us get. I'm going to hire them for all my other grandchildren.\n\nI also always felt reassured because he offered us a Bright Futures guarantee.\n\nI highly recommend him!"}, {"n": "casa vallspillado", "i": "C", "c": "#00838F", "o": "en", "en": "Great work guys!! My daughter was able to rise the SAT score and get the BrightFuture Scholarship.", "es": "¡¡Excelente trabajo!! Mi hija pudo subir su puntaje del SAT y obtener la beca Bright Futures."}, {"n": "Lisseth Herrera", "i": "L", "c": "#AD1457", "o": "en", "en": "Great to get Bright Futures very happy with the results highly recommend!!", "es": "¡Excelente para conseguir Bright Futures! Muy contentos con los resultados, ¡lo recomiendo mucho!"}, {"n": "Rana Lolo", "i": "R", "c": "#0F8A6A", "o": "en", "en": "10/10 Tutoring service! My daughter absolutely loved working with them and we were so satisfied with the results. Would definitely recommend to everyone!! ❤️❤️", "es": "¡Servicio de tutoría 10/10! A mi hija le encantó trabajar con ellos y quedamos muy satisfechos con los resultados. ¡Definitivamente se lo recomendaría a todos!! ❤️❤️"}, {"n": "Anthony Tanourji", "i": "A", "c": "#B45309", "o": "en", "en": "I had a great experience with Meza Scholars! The SAT tutoring was really helpful, and I genuinely enjoyed the sessions. I felt supported throughout the process, and the tutoring made studying for the SAT much easier. I definitely recommend Meza Scholars to anyone looking for SAT tutoring!", "es": "¡Tuve una gran experiencia con Meza Scholars! Las tutorías del SAT me ayudaron mucho y de verdad disfruté las clases. Me sentí apoyado durante todo el proceso, y las tutorías hicieron que estudiar para el SAT fuera mucho más fácil. ¡Definitivamente recomiendo Meza Scholars a cualquiera que busque tutoría para el SAT!"}, {"n": "Luke Zerbst", "i": "L", "c": "#3949AB", "o": "en", "en": "Sebastian was great, he is very easy to coordinate meeting times, and he offers a great service. Definitely recommend.", "es": "Sebastian fue excelente, es muy fácil coordinar horarios con él y ofrece un gran servicio. Definitivamente lo recomiendo."}, {"n": "Kjell", "i": "K", "c": "#5D4037", "o": "en", "en": "My sister worked with Sebastian and said she had a great experience and would highly recommend him to other students!", "es": "¡Mi hermana trabajó con Sebastian, dijo que tuvo una gran experiencia y que lo recomendaría mucho a otros estudiantes!"}, {"n": "Alcira Buelvas", "i": "A", "c": "#0B8043", "o": "es", "es": "Buenos tutores buen precio!", "en": "Good tutors, good price!"}, {"n": "Esmeralda", "i": "E", "c": "#D81B60", "o": "es", "es": "Fácil de usar y muy util", "en": "Easy to use and very useful"}];
 var GR_G = '<svg class="gr-g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.2C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.5c-.5-1.4-.8-2.9-.8-4.5s.3-3.1.8-4.5l-7.9-6.2C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.7l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.2-13.5-10l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg>';
 // ---- Endless sideways rows -------------------------------------------------------------
 // A row (track) gets a copy of all its cards added at the end. When it moves past the last real
