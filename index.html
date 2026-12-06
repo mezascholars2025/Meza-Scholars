@@ -1419,15 +1419,19 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
             mask-image: linear-gradient(90deg, transparent 0, #000 3%, #000 97%, transparent 100%); }
   .acc-track { display: flex; width: max-content; will-change: transform; }
   .acc-set { display: flex; gap: 16px; padding: 0 16px 0 0; list-style: none; margin: 0; }
-  .acc-item { flex: 0 0 auto; display: flex; align-items: center; justify-content: center;
-    height: 124px; padding: 18px 28px; background: #ffffff; border: 1px solid #D5E1F6; border-radius: 14px;
+  .acc-item { flex: 0 0 auto; width: 172px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 10px;
+    padding: 16px 12px 14px; background: #ffffff; border: 1px solid #D5E1F6; border-radius: 14px;
     box-shadow: 0 2px 10px rgba(42,82,152,0.06); box-sizing: border-box; }
-  .acc-item img { display: block; width: auto; height: auto; max-height: 84px; max-width: 300px; }
+  .acc-logo { height: 72px; width: 100%; display: flex; align-items: center; justify-content: center; }
+  .acc-logo img { display: block; width: auto; height: auto; max-height: 72px; max-width: 120px; }
+  .acc-name { font-size: 12.5px; font-weight: 700; line-height: 1.3; color: #1E3D73; text-align: center; min-height: 2.6em; display: flex; align-items: center; }
   @media (min-width: 900px) { .acc-title { font-size: 22px; } }
   @media (max-width: 600px) {
-    .acc-item { height: 100px; padding: 14px 20px; }
-    .acc-item img { max-height: 66px; max-width: 220px; }
-    .acc-set { gap: 12px; padding-right: 12px; }
+    .acc-item { width: 136px; padding: 12px 8px 10px; gap: 8px; }
+    .acc-logo { height: 56px; }
+    .acc-logo img { max-height: 56px; max-width: 96px; }
+    .acc-name { font-size: 11px; }
+    .acc-set { gap: 10px; padding-right: 10px; }
   }
   .acc-marquee.is-static { -webkit-mask-image: none; mask-image: none; }
   .acc-marquee.is-static .acc-track { width: auto; transform: none !important; }
@@ -2161,46 +2165,46 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
         <div class="acc-marquee" id="acc-marquee">
           <div class="acc-track" id="acc-track">
           <ul class="acc-set">
-            <li class="acc-item"><img src="logos/uf.png?v=3" width="520" height="97" alt="Universidad de Florida" data-alt-es="Universidad de Florida" data-alt-en="University of Florida"></li>
-            <li class="acc-item"><img src="logos/ucf.png?v=3" width="127" height="200" alt="Universidad de Florida Central" data-alt-es="Universidad de Florida Central" data-alt-en="University of Central Florida"></li>
-            <li class="acc-item"><img src="logos/vanderbilt.png?v=3" width="480" height="104" alt="Universidad Vanderbilt" data-alt-es="Universidad Vanderbilt" data-alt-en="Vanderbilt University"></li>
-            <li class="acc-item"><img src="logos/fiu.png?v=3" width="267" height="200" alt="Universidad Internacional de Florida" data-alt-es="Universidad Internacional de Florida" data-alt-en="Florida International University"></li>
-            <li class="acc-item"><img src="logos/fsu.png?v=3" width="520" height="114" alt="Universidad Estatal de Florida" data-alt-es="Universidad Estatal de Florida" data-alt-en="Florida State University"></li>
-            <li class="acc-item"><img src="logos/usf.png?v=3" width="497" height="77" alt="Universidad del Sur de Florida" data-alt-es="Universidad del Sur de Florida" data-alt-en="University of South Florida"></li>
-            <li class="acc-item"><img src="logos/northeastern.png?v=3" width="480" height="154" alt="Universidad Northeastern" data-alt-es="Universidad Northeastern" data-alt-en="Northeastern University"></li>
-            <li class="acc-item"><img src="logos/nsu.png?v=3" width="358" height="200" alt="Universidad Nova Southeastern" data-alt-es="Universidad Nova Southeastern" data-alt-en="Nova Southeastern University"></li>
-            <li class="acc-item"><img src="logos/miami.png?v=3" width="520" height="136" alt="Universidad de Miami" data-alt-es="Universidad de Miami" data-alt-en="University of Miami"></li>
-            <li class="acc-item"><img src="logos/syracuse.png?v=3" width="520" height="99" alt="Universidad de Syracuse" data-alt-es="Universidad de Syracuse" data-alt-en="Syracuse University"></li>
-            <li class="acc-item"><img src="logos/bc.png?v=3" width="480" height="131" alt="Boston College" data-alt-es="Boston College" data-alt-en="Boston College"></li>
-            <li class="acc-item"><img src="logos/jhu.png?v=3" width="239" height="240" alt="Universidad Johns Hopkins" data-alt-es="Universidad Johns Hopkins" data-alt-en="Johns Hopkins University"></li>
+            <li class="acc-item"><span class="acc-logo"><img src="logos/uf-mark.png?v=1" width="290" height="200" alt="Logo de Universidad de Florida" data-alt-es="Logo de Universidad de Florida" data-alt-en="University of Florida logo"></span><span class="acc-name">University of Florida</span></li>
+            <li class="acc-item"><span class="acc-logo"><img src="logos/ucf-mark.png?v=1" width="188" height="200" alt="Logo de Universidad de Florida Central" data-alt-es="Logo de Universidad de Florida Central" data-alt-en="University of Central Florida logo"></span><span class="acc-name">University of Central Florida</span></li>
+            <li class="acc-item"><span class="acc-logo"><img src="logos/vanderbilt-mark.png?v=1" width="178" height="127" alt="Logo de Universidad Vanderbilt" data-alt-es="Logo de Universidad Vanderbilt" data-alt-en="Vanderbilt University logo"></span><span class="acc-name">Vanderbilt University</span></li>
+            <li class="acc-item"><span class="acc-logo"><img src="logos/fiu-mark.png?v=1" width="360" height="167" alt="Logo de Universidad Internacional de Florida" data-alt-es="Logo de Universidad Internacional de Florida" data-alt-en="Florida International University logo"></span><span class="acc-name">Florida International University</span></li>
+            <li class="acc-item"><span class="acc-logo"><img src="logos/fsu-mark.png?v=1" width="200" height="200" alt="Logo de Universidad Estatal de Florida" data-alt-es="Logo de Universidad Estatal de Florida" data-alt-en="Florida State University logo"></span><span class="acc-name">Florida State University</span></li>
+            <li class="acc-item"><span class="acc-logo"><img src="logos/usf-mark.png?v=1" width="170" height="76" alt="Logo de Universidad del Sur de Florida" data-alt-es="Logo de Universidad del Sur de Florida" data-alt-en="University of South Florida logo"></span><span class="acc-name">University of South Florida</span></li>
+            <li class="acc-item"><span class="acc-logo"><img src="logos/northeastern-mark.png?v=1" width="258" height="200" alt="Logo de Universidad Northeastern" data-alt-es="Logo de Universidad Northeastern" data-alt-en="Northeastern University logo"></span><span class="acc-name">Northeastern University</span></li>
+            <li class="acc-item"><span class="acc-logo"><img src="logos/nsu-mark.png?v=1" width="360" height="122" alt="Logo de Universidad Nova Southeastern" data-alt-es="Logo de Universidad Nova Southeastern" data-alt-en="Nova Southeastern University logo"></span><span class="acc-name">Nova Southeastern University</span></li>
+            <li class="acc-item"><span class="acc-logo"><img src="logos/miami-mark.png?v=1" width="196" height="118" alt="Logo de Universidad de Miami" data-alt-es="Logo de Universidad de Miami" data-alt-en="University of Miami logo"></span><span class="acc-name">University of Miami</span></li>
+            <li class="acc-item"><span class="acc-logo"><img src="logos/syracuse-mark.png?v=1" width="146" height="200" alt="Logo de Universidad de Syracuse" data-alt-es="Logo de Universidad de Syracuse" data-alt-en="Syracuse University logo"></span><span class="acc-name">Syracuse University</span></li>
+            <li class="acc-item"><span class="acc-logo"><img src="logos/bc-mark.png?v=1" width="201" height="200" alt="Logo de Boston College" data-alt-es="Logo de Boston College" data-alt-en="Boston College logo"></span><span class="acc-name">Boston College</span></li>
+            <li class="acc-item"><span class="acc-logo"><img src="logos/jhu-mark.png?v=1" width="199" height="200" alt="Logo de Universidad Johns Hopkins" data-alt-es="Logo de Universidad Johns Hopkins" data-alt-en="Johns Hopkins University logo"></span><span class="acc-name">Johns Hopkins University</span></li>
           </ul>
           <ul class="acc-set" aria-hidden="true">
-            <li class="acc-item"><img src="logos/uf.png?v=3" width="520" height="97" alt=""></li>
-            <li class="acc-item"><img src="logos/ucf.png?v=3" width="127" height="200" alt=""></li>
-            <li class="acc-item"><img src="logos/vanderbilt.png?v=3" width="480" height="104" alt=""></li>
-            <li class="acc-item"><img src="logos/fiu.png?v=3" width="267" height="200" alt=""></li>
-            <li class="acc-item"><img src="logos/fsu.png?v=3" width="520" height="114" alt=""></li>
-            <li class="acc-item"><img src="logos/usf.png?v=3" width="497" height="77" alt=""></li>
-            <li class="acc-item"><img src="logos/northeastern.png?v=3" width="480" height="154" alt=""></li>
-            <li class="acc-item"><img src="logos/nsu.png?v=3" width="358" height="200" alt=""></li>
-            <li class="acc-item"><img src="logos/miami.png?v=3" width="520" height="136" alt=""></li>
-            <li class="acc-item"><img src="logos/syracuse.png?v=3" width="520" height="99" alt=""></li>
-            <li class="acc-item"><img src="logos/bc.png?v=3" width="480" height="131" alt=""></li>
-            <li class="acc-item"><img src="logos/jhu.png?v=3" width="239" height="240" alt=""></li>
+            <li class="acc-item"><span class="acc-logo"><img src="logos/uf-mark.png?v=1" width="290" height="200" alt=""></span><span class="acc-name">University of Florida</span></li>
+            <li class="acc-item"><span class="acc-logo"><img src="logos/ucf-mark.png?v=1" width="188" height="200" alt=""></span><span class="acc-name">University of Central Florida</span></li>
+            <li class="acc-item"><span class="acc-logo"><img src="logos/vanderbilt-mark.png?v=1" width="178" height="127" alt=""></span><span class="acc-name">Vanderbilt University</span></li>
+            <li class="acc-item"><span class="acc-logo"><img src="logos/fiu-mark.png?v=1" width="360" height="167" alt=""></span><span class="acc-name">Florida International University</span></li>
+            <li class="acc-item"><span class="acc-logo"><img src="logos/fsu-mark.png?v=1" width="200" height="200" alt=""></span><span class="acc-name">Florida State University</span></li>
+            <li class="acc-item"><span class="acc-logo"><img src="logos/usf-mark.png?v=1" width="170" height="76" alt=""></span><span class="acc-name">University of South Florida</span></li>
+            <li class="acc-item"><span class="acc-logo"><img src="logos/northeastern-mark.png?v=1" width="258" height="200" alt=""></span><span class="acc-name">Northeastern University</span></li>
+            <li class="acc-item"><span class="acc-logo"><img src="logos/nsu-mark.png?v=1" width="360" height="122" alt=""></span><span class="acc-name">Nova Southeastern University</span></li>
+            <li class="acc-item"><span class="acc-logo"><img src="logos/miami-mark.png?v=1" width="196" height="118" alt=""></span><span class="acc-name">University of Miami</span></li>
+            <li class="acc-item"><span class="acc-logo"><img src="logos/syracuse-mark.png?v=1" width="146" height="200" alt=""></span><span class="acc-name">Syracuse University</span></li>
+            <li class="acc-item"><span class="acc-logo"><img src="logos/bc-mark.png?v=1" width="201" height="200" alt=""></span><span class="acc-name">Boston College</span></li>
+            <li class="acc-item"><span class="acc-logo"><img src="logos/jhu-mark.png?v=1" width="199" height="200" alt=""></span><span class="acc-name">Johns Hopkins University</span></li>
           </ul>
           <ul class="acc-set" aria-hidden="true">
-            <li class="acc-item"><img src="logos/uf.png?v=3" width="520" height="97" alt=""></li>
-            <li class="acc-item"><img src="logos/ucf.png?v=3" width="127" height="200" alt=""></li>
-            <li class="acc-item"><img src="logos/vanderbilt.png?v=3" width="480" height="104" alt=""></li>
-            <li class="acc-item"><img src="logos/fiu.png?v=3" width="267" height="200" alt=""></li>
-            <li class="acc-item"><img src="logos/fsu.png?v=3" width="520" height="114" alt=""></li>
-            <li class="acc-item"><img src="logos/usf.png?v=3" width="497" height="77" alt=""></li>
-            <li class="acc-item"><img src="logos/northeastern.png?v=3" width="480" height="154" alt=""></li>
-            <li class="acc-item"><img src="logos/nsu.png?v=3" width="358" height="200" alt=""></li>
-            <li class="acc-item"><img src="logos/miami.png?v=3" width="520" height="136" alt=""></li>
-            <li class="acc-item"><img src="logos/syracuse.png?v=3" width="520" height="99" alt=""></li>
-            <li class="acc-item"><img src="logos/bc.png?v=3" width="480" height="131" alt=""></li>
-            <li class="acc-item"><img src="logos/jhu.png?v=3" width="239" height="240" alt=""></li>
+            <li class="acc-item"><span class="acc-logo"><img src="logos/uf-mark.png?v=1" width="290" height="200" alt=""></span><span class="acc-name">University of Florida</span></li>
+            <li class="acc-item"><span class="acc-logo"><img src="logos/ucf-mark.png?v=1" width="188" height="200" alt=""></span><span class="acc-name">University of Central Florida</span></li>
+            <li class="acc-item"><span class="acc-logo"><img src="logos/vanderbilt-mark.png?v=1" width="178" height="127" alt=""></span><span class="acc-name">Vanderbilt University</span></li>
+            <li class="acc-item"><span class="acc-logo"><img src="logos/fiu-mark.png?v=1" width="360" height="167" alt=""></span><span class="acc-name">Florida International University</span></li>
+            <li class="acc-item"><span class="acc-logo"><img src="logos/fsu-mark.png?v=1" width="200" height="200" alt=""></span><span class="acc-name">Florida State University</span></li>
+            <li class="acc-item"><span class="acc-logo"><img src="logos/usf-mark.png?v=1" width="170" height="76" alt=""></span><span class="acc-name">University of South Florida</span></li>
+            <li class="acc-item"><span class="acc-logo"><img src="logos/northeastern-mark.png?v=1" width="258" height="200" alt=""></span><span class="acc-name">Northeastern University</span></li>
+            <li class="acc-item"><span class="acc-logo"><img src="logos/nsu-mark.png?v=1" width="360" height="122" alt=""></span><span class="acc-name">Nova Southeastern University</span></li>
+            <li class="acc-item"><span class="acc-logo"><img src="logos/miami-mark.png?v=1" width="196" height="118" alt=""></span><span class="acc-name">University of Miami</span></li>
+            <li class="acc-item"><span class="acc-logo"><img src="logos/syracuse-mark.png?v=1" width="146" height="200" alt=""></span><span class="acc-name">Syracuse University</span></li>
+            <li class="acc-item"><span class="acc-logo"><img src="logos/bc-mark.png?v=1" width="201" height="200" alt=""></span><span class="acc-name">Boston College</span></li>
+            <li class="acc-item"><span class="acc-logo"><img src="logos/jhu-mark.png?v=1" width="199" height="200" alt=""></span><span class="acc-name">Johns Hopkins University</span></li>
           </ul>
           </div>
         </div>
