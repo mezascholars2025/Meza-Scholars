@@ -1411,36 +1411,28 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
   #sec-stats .stat-cell + .stat-cell::before { content: ""; position: absolute; left: 0; top: 18%; bottom: 18%; width: 1px; background: #D5E1F6; }
   #sec-stats .stat-num { font-size: 28px !important; }
 
-  /* College acceptances: rotating logo strip under the Google reviews */
+  /* College acceptances: rotating logo strip under the Google reviews (motion handled in JS) */
   .acc-wrap { margin: 34px 0 4px; }
   .acc-title { font-size: 18px; font-weight: 800; color: #1E3D73; margin: 0 0 14px; text-align: center; }
   .acc-marquee { position: relative; overflow: hidden; padding: 4px 0;
-    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
-            mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%); }
-  .acc-track { display: flex; width: max-content; animation: acc-scroll 42s linear infinite; }
-  .acc-marquee:hover .acc-track { animation-play-state: paused; }
-  .acc-set { display: flex; gap: 16px; padding-right: 16px; list-style: none; margin: 0; }
-  .acc-item { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
-    min-width: 150px; height: 150px; padding: 16px 20px 12px; background: #ffffff; border: 1px solid #D5E1F6; border-radius: 14px;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 3%, #000 97%, transparent 100%);
+            mask-image: linear-gradient(90deg, transparent 0, #000 3%, #000 97%, transparent 100%); }
+  .acc-track { display: flex; width: max-content; will-change: transform; }
+  .acc-set { display: flex; gap: 16px; padding: 0 16px 0 0; list-style: none; margin: 0; }
+  .acc-item { flex: 0 0 auto; display: flex; align-items: center; justify-content: center;
+    height: 124px; padding: 18px 28px; background: #ffffff; border: 1px solid #D5E1F6; border-radius: 14px;
     box-shadow: 0 2px 10px rgba(42,82,152,0.06); box-sizing: border-box; }
-  .acc-logo { display: flex; align-items: center; justify-content: center; height: 88px; }
-  .acc-logo img { max-height: 88px; max-width: 210px; width: auto; height: auto; object-fit: contain; display: block; }
-  .acc-name { font-size: 12px; font-weight: 700; color: #5C6E92; letter-spacing: 0.03em; white-space: nowrap; }
-  @keyframes acc-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .acc-item img { display: block; width: auto; height: auto; max-height: 84px; max-width: 300px; }
   @media (min-width: 900px) { .acc-title { font-size: 22px; } }
   @media (max-width: 600px) {
-    .acc-item { min-width: 124px; height: 124px; padding: 12px 14px 10px; }
-    .acc-logo { height: 68px; }
-    .acc-logo img { max-height: 68px; max-width: 170px; }
+    .acc-item { height: 100px; padding: 14px 20px; }
+    .acc-item img { max-height: 66px; max-width: 220px; }
     .acc-set { gap: 12px; padding-right: 12px; }
-    .acc-track { animation-duration: 34s; }
   }
-  @media (prefers-reduced-motion: reduce) {
-    .acc-track { animation: none; width: auto; }
-    .acc-set { flex-wrap: wrap; justify-content: center; padding-right: 0; }
-    .acc-set[aria-hidden="true"] { display: none; }
-    .acc-marquee { -webkit-mask-image: none; mask-image: none; }
-  }
+  .acc-marquee.is-static { -webkit-mask-image: none; mask-image: none; }
+  .acc-marquee.is-static .acc-track { width: auto; transform: none !important; }
+  .acc-marquee.is-static .acc-set { flex-wrap: wrap; justify-content: center; padding-right: 0; }
+  .acc-marquee.is-static .acc-set[aria-hidden="true"] { display: none; }
   #sec-stats .stat-lbl { font-size: 10.5px !important; }
   @media (min-width: 900px) { #sec-stats .stat-num { font-size: 38px !important; } #sec-stats .stat-lbl { font-size: 12px !important; } }
 
@@ -2160,38 +2152,55 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
         <div class="gr-dots" id="gr-dots"></div>
       </div>
 
-      <!-- College acceptances: rotating logo strip (logos live in /logos; the list is repeated twice so the loop is seamless) -->
+      <!-- College acceptances: rotating logo strip.
+           Order matters: UF is first and starts at the right edge, so it stays on screen the longest.
+           The list is repeated 3 times so the loop is seamless; the JS at the bottom moves it
+           and only starts once this section is close to the screen. -->
       <div class="acc-wrap" id="sec-aceptados">
         <h3 class="acc-title" id="t-acc-label">Nuestros estudiantes de Florida han sido aceptados en</h3>
-        <div class="acc-marquee">
-          <div class="acc-track">
+        <div class="acc-marquee" id="acc-marquee">
+          <div class="acc-track" id="acc-track">
           <ul class="acc-set">
-            <li class="acc-item"><span class="acc-logo"><img src="logos/uf.png" alt="Universidad de Florida" data-alt-es="Universidad de Florida" data-alt-en="University of Florida" loading="lazy"></span><span class="acc-name">UF</span></li>
-            <li class="acc-item"><span class="acc-logo"><img src="logos/fsu.png" alt="Universidad Estatal de Florida" data-alt-es="Universidad Estatal de Florida" data-alt-en="Florida State University" loading="lazy"></span><span class="acc-name">FSU</span></li>
-            <li class="acc-item"><span class="acc-logo"><img src="logos/miami.png" alt="Universidad de Miami" data-alt-es="Universidad de Miami" data-alt-en="University of Miami" loading="lazy"></span><span class="acc-name">Miami</span></li>
-            <li class="acc-item"><span class="acc-logo"><img src="logos/ucf.png" alt="Universidad de Florida Central" data-alt-es="Universidad de Florida Central" data-alt-en="University of Central Florida" loading="lazy"></span><span class="acc-name">UCF</span></li>
-            <li class="acc-item"><span class="acc-logo"><img src="logos/usf.png" alt="Universidad del Sur de Florida" data-alt-es="Universidad del Sur de Florida" data-alt-en="University of South Florida" loading="lazy"></span><span class="acc-name">USF</span></li>
-            <li class="acc-item"><span class="acc-logo"><img src="logos/fiu.png" alt="Universidad Internacional de Florida" data-alt-es="Universidad Internacional de Florida" data-alt-en="Florida International University" loading="lazy"></span><span class="acc-name">FIU</span></li>
-            <li class="acc-item"><span class="acc-logo"><img src="logos/nsu.png" alt="Universidad Nova Southeastern" data-alt-es="Universidad Nova Southeastern" data-alt-en="Nova Southeastern University" loading="lazy"></span><span class="acc-name">NSU</span></li>
-            <li class="acc-item"><span class="acc-logo"><img src="logos/vanderbilt.png" alt="Universidad Vanderbilt" data-alt-es="Universidad Vanderbilt" data-alt-en="Vanderbilt University" loading="lazy"></span><span class="acc-name">Vanderbilt</span></li>
-            <li class="acc-item"><span class="acc-logo"><img src="logos/jhu.png" alt="Universidad Johns Hopkins" data-alt-es="Universidad Johns Hopkins" data-alt-en="Johns Hopkins University" loading="lazy"></span><span class="acc-name">Johns Hopkins</span></li>
-            <li class="acc-item"><span class="acc-logo"><img src="logos/bc.png" alt="Boston College" data-alt-es="Boston College" data-alt-en="Boston College" loading="lazy"></span><span class="acc-name">Boston College</span></li>
-            <li class="acc-item"><span class="acc-logo"><img src="logos/northeastern.png" alt="Universidad Northeastern" data-alt-es="Universidad Northeastern" data-alt-en="Northeastern University" loading="lazy"></span><span class="acc-name">Northeastern</span></li>
-            <li class="acc-item"><span class="acc-logo"><img src="logos/syracuse.png" alt="Universidad de Syracuse" data-alt-es="Universidad de Syracuse" data-alt-en="Syracuse University" loading="lazy"></span><span class="acc-name">Syracuse</span></li>
+            <li class="acc-item"><img src="logos/uf.png" width="520" height="97" alt="Universidad de Florida" data-alt-es="Universidad de Florida" data-alt-en="University of Florida"></li>
+            <li class="acc-item"><img src="logos/ucf.png" width="127" height="200" alt="Universidad de Florida Central" data-alt-es="Universidad de Florida Central" data-alt-en="University of Central Florida"></li>
+            <li class="acc-item"><img src="logos/vanderbilt.png" width="480" height="104" alt="Universidad Vanderbilt" data-alt-es="Universidad Vanderbilt" data-alt-en="Vanderbilt University"></li>
+            <li class="acc-item"><img src="logos/fiu.png" width="267" height="200" alt="Universidad Internacional de Florida" data-alt-es="Universidad Internacional de Florida" data-alt-en="Florida International University"></li>
+            <li class="acc-item"><img src="logos/fsu.png" width="520" height="114" alt="Universidad Estatal de Florida" data-alt-es="Universidad Estatal de Florida" data-alt-en="Florida State University"></li>
+            <li class="acc-item"><img src="logos/usf.png" width="497" height="77" alt="Universidad del Sur de Florida" data-alt-es="Universidad del Sur de Florida" data-alt-en="University of South Florida"></li>
+            <li class="acc-item"><img src="logos/northeastern.png" width="480" height="154" alt="Universidad Northeastern" data-alt-es="Universidad Northeastern" data-alt-en="Northeastern University"></li>
+            <li class="acc-item"><img src="logos/nsu.png" width="358" height="200" alt="Universidad Nova Southeastern" data-alt-es="Universidad Nova Southeastern" data-alt-en="Nova Southeastern University"></li>
+            <li class="acc-item"><img src="logos/miami.png" width="520" height="136" alt="Universidad de Miami" data-alt-es="Universidad de Miami" data-alt-en="University of Miami"></li>
+            <li class="acc-item"><img src="logos/syracuse.png" width="520" height="99" alt="Universidad de Syracuse" data-alt-es="Universidad de Syracuse" data-alt-en="Syracuse University"></li>
+            <li class="acc-item"><img src="logos/bc.png" width="480" height="131" alt="Boston College" data-alt-es="Boston College" data-alt-en="Boston College"></li>
+            <li class="acc-item"><img src="logos/jhu.png" width="239" height="240" alt="Universidad Johns Hopkins" data-alt-es="Universidad Johns Hopkins" data-alt-en="Johns Hopkins University"></li>
           </ul>
           <ul class="acc-set" aria-hidden="true">
-            <li class="acc-item"><span class="acc-logo"><img src="logos/uf.png" alt="" loading="lazy"></span><span class="acc-name">UF</span></li>
-            <li class="acc-item"><span class="acc-logo"><img src="logos/fsu.png" alt="" loading="lazy"></span><span class="acc-name">FSU</span></li>
-            <li class="acc-item"><span class="acc-logo"><img src="logos/miami.png" alt="" loading="lazy"></span><span class="acc-name">Miami</span></li>
-            <li class="acc-item"><span class="acc-logo"><img src="logos/ucf.png" alt="" loading="lazy"></span><span class="acc-name">UCF</span></li>
-            <li class="acc-item"><span class="acc-logo"><img src="logos/usf.png" alt="" loading="lazy"></span><span class="acc-name">USF</span></li>
-            <li class="acc-item"><span class="acc-logo"><img src="logos/fiu.png" alt="" loading="lazy"></span><span class="acc-name">FIU</span></li>
-            <li class="acc-item"><span class="acc-logo"><img src="logos/nsu.png" alt="" loading="lazy"></span><span class="acc-name">NSU</span></li>
-            <li class="acc-item"><span class="acc-logo"><img src="logos/vanderbilt.png" alt="" loading="lazy"></span><span class="acc-name">Vanderbilt</span></li>
-            <li class="acc-item"><span class="acc-logo"><img src="logos/jhu.png" alt="" loading="lazy"></span><span class="acc-name">Johns Hopkins</span></li>
-            <li class="acc-item"><span class="acc-logo"><img src="logos/bc.png" alt="" loading="lazy"></span><span class="acc-name">Boston College</span></li>
-            <li class="acc-item"><span class="acc-logo"><img src="logos/northeastern.png" alt="" loading="lazy"></span><span class="acc-name">Northeastern</span></li>
-            <li class="acc-item"><span class="acc-logo"><img src="logos/syracuse.png" alt="" loading="lazy"></span><span class="acc-name">Syracuse</span></li>
+            <li class="acc-item"><img src="logos/uf.png" width="520" height="97" alt=""></li>
+            <li class="acc-item"><img src="logos/ucf.png" width="127" height="200" alt=""></li>
+            <li class="acc-item"><img src="logos/vanderbilt.png" width="480" height="104" alt=""></li>
+            <li class="acc-item"><img src="logos/fiu.png" width="267" height="200" alt=""></li>
+            <li class="acc-item"><img src="logos/fsu.png" width="520" height="114" alt=""></li>
+            <li class="acc-item"><img src="logos/usf.png" width="497" height="77" alt=""></li>
+            <li class="acc-item"><img src="logos/northeastern.png" width="480" height="154" alt=""></li>
+            <li class="acc-item"><img src="logos/nsu.png" width="358" height="200" alt=""></li>
+            <li class="acc-item"><img src="logos/miami.png" width="520" height="136" alt=""></li>
+            <li class="acc-item"><img src="logos/syracuse.png" width="520" height="99" alt=""></li>
+            <li class="acc-item"><img src="logos/bc.png" width="480" height="131" alt=""></li>
+            <li class="acc-item"><img src="logos/jhu.png" width="239" height="240" alt=""></li>
+          </ul>
+          <ul class="acc-set" aria-hidden="true">
+            <li class="acc-item"><img src="logos/uf.png" width="520" height="97" alt=""></li>
+            <li class="acc-item"><img src="logos/ucf.png" width="127" height="200" alt=""></li>
+            <li class="acc-item"><img src="logos/vanderbilt.png" width="480" height="104" alt=""></li>
+            <li class="acc-item"><img src="logos/fiu.png" width="267" height="200" alt=""></li>
+            <li class="acc-item"><img src="logos/fsu.png" width="520" height="114" alt=""></li>
+            <li class="acc-item"><img src="logos/usf.png" width="497" height="77" alt=""></li>
+            <li class="acc-item"><img src="logos/northeastern.png" width="480" height="154" alt=""></li>
+            <li class="acc-item"><img src="logos/nsu.png" width="358" height="200" alt=""></li>
+            <li class="acc-item"><img src="logos/miami.png" width="520" height="136" alt=""></li>
+            <li class="acc-item"><img src="logos/syracuse.png" width="520" height="99" alt=""></li>
+            <li class="acc-item"><img src="logos/bc.png" width="480" height="131" alt=""></li>
+            <li class="acc-item"><img src="logos/jhu.png" width="239" height="240" alt=""></li>
           </ul>
           </div>
         </div>
@@ -3762,6 +3771,61 @@ function renderFaq(c) {
       rm.textContent = fs.classList.contains('clamp') ? c.readMore : c.readLess;
     });
   }
+})();
+</script>
+<script>
+/* College acceptances strip: UF starts at the right edge, and the strip only begins
+   moving once the section is close to the screen, so it is already gliding when parents reach it. */
+(function () {
+  var box = document.getElementById('acc-marquee');
+  var track = document.getElementById('acc-track');
+  if (!box || !track) return;
+  var sets = track.querySelectorAll('.acc-set');
+  if (sets.length < 3) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    box.classList.add('is-static');
+    return;
+  }
+  var SPEED = 32;               // pixels per second (slower on phones, set below)
+  var x = 0, setW = 0, started = false, visible = false, hover = false, last = 0, raf = 0;
+
+  function apply() { track.style.transform = 'translate3d(' + x.toFixed(2) + 'px,0,0)'; }
+  function measure() { setW = sets[1].offsetLeft - sets[0].offsetLeft; }
+  function placeUF() {
+    // first card of the middle set (UF) lines up with the right edge, just inside the fade
+    measure();
+    var uf = sets[1].querySelector('.acc-item');
+    var inset = Math.round(box.clientWidth * 0.03);
+    x = box.clientWidth - inset - uf.offsetWidth - (sets[1].offsetLeft + uf.offsetLeft);
+    apply();
+  }
+  function wrap() {
+    while (x < -2 * setW) x += setW;
+    while (x > 0) x -= setW;
+  }
+  function tick(t) {
+    raf = 0;
+    if (!visible) { last = 0; return; }
+    if (last && !hover) { x -= SPEED * Math.min((t - last) / 1000, 0.05); wrap(); apply(); }
+    last = t;
+    raf = requestAnimationFrame(tick);
+  }
+  function run() { if (!raf) { last = 0; raf = requestAnimationFrame(tick); } }
+
+  placeUF();
+  if (box.clientWidth < 600) SPEED = 22;
+  window.addEventListener('load', function () { if (!started) placeUF(); else { measure(); wrap(); apply(); } });
+  window.addEventListener('resize', function () { if (!started) placeUF(); else { measure(); wrap(); apply(); } });
+  box.addEventListener('mouseenter', function () { hover = true; });
+  box.addEventListener('mouseleave', function () { hover = false; });
+
+  if ('IntersectionObserver' in window) {
+    // starts a little before the strip scrolls into view; pauses again when far off screen
+    new IntersectionObserver(function (entries) {
+      visible = entries[0].isIntersecting;
+      if (visible) { started = true; run(); }
+    }, { rootMargin: '0px 0px 60px 0px' }).observe(box);
+  } else { visible = started = true; run(); }
 })();
 </script>
 </body>
