@@ -572,7 +572,7 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
   .guarantee-section { background: linear-gradient(135deg, #2A5298 0%, #5B84CC 100%); border-radius: 14px; padding: 26px 24px; text-align: center; box-shadow: 0 4px 20px rgba(42,82,152,0.2); }
   .guarantee-section .gs-seal { width: 56px; height: 56px; border-radius: 50%; background: #FFD24A; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px; }
   .guarantee-section .gs-seal svg { color: #2A5298; }
-  .guarantee-section .gs-title { font-size: 18px; font-weight: 800; color: #FFD24A; margin-bottom: 10px; line-height: 1.3; }
+  .guarantee-section .gs-title { font-size: 22px; font-weight: 800; color: #FFD24A; margin-bottom: 10px; line-height: 1.3; }
   .guarantee-section .gs-body { font-size: 14px; line-height: 1.65; color: rgba(255,255,255,0.92); max-width: 440px; margin: 0 auto; }
   .guarantee-section .gs-body strong { color: #ffffff; font-weight: 700; }
 
@@ -1277,10 +1277,13 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
     #sec-equipo > *, #sec-resultados > * { max-width: 1080px; }
     #sec-calculadora { max-width: 600px; margin-left: auto; margin-right: auto; }
     .section-h2, .faq-title, .price-title { font-size: 28px !important; }
+    #sec-resultados .section-h2 { font-size: 34px !important; }
+    .guarantee-section .gs-title { font-size: 26px; }
     #sec-equipo .team-grid { gap: 28px; }
   }
 
   .section-h2 { margin-bottom: 20px; }
+  #sec-resultados .section-h2 { font-size: 25px; }
 
   .proof-row { display: flex; flex-direction: column; gap: 14px; margin: 0 0 18px; }
   .proof-row::-webkit-scrollbar { display: none; }
@@ -1413,8 +1416,8 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
 
   /* College acceptances: rotating logo strip under the Google reviews (motion handled in JS) */
   .acc-wrap { margin: 34px 0 4px; }
-  .acc-title { font-size: 18px; font-weight: 800; color: #1E3D73; margin: 0 0 14px; text-align: center; }
-  .acc-hl { color: #C2941A; text-decoration: underline; text-decoration-color: #E9A921; text-decoration-thickness: 3px; text-underline-offset: 5px; }
+  .acc-title { font-size: 22px; font-weight: 800; color: #1E3D73; margin: 0 0 14px; text-align: center; }
+  .acc-hl, .hl-gold { color: #C2941A; text-decoration: underline; text-decoration-color: #E9A921; text-decoration-thickness: 3px; text-underline-offset: 5px; }
   .acc-marquee { position: relative; overflow: hidden; padding: 4px 0;
     -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 3%, #000 97%, transparent 100%);
             mask-image: linear-gradient(90deg, transparent 0, #000 3%, #000 97%, transparent 100%); }
@@ -1427,7 +1430,7 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
   .acc-logo img { display: block; width: auto; height: auto; max-height: 72px; max-width: 120px; }
   .acc-wide .acc-logo img { max-width: 150px; }
   .acc-name { font-size: 12.5px; font-weight: 700; line-height: 1.3; color: #1E3D73; text-align: center; min-height: 2.6em; display: flex; align-items: center; }
-  @media (min-width: 900px) { .acc-title { font-size: 22px; } }
+  @media (min-width: 900px) { .acc-title { font-size: 28px; } }
   @media (max-width: 600px) {
     .acc-item { width: var(--acc-w, 136px); padding: 12px 8px 10px; gap: 8px; }
     .acc-logo { height: 56px; }
@@ -1621,7 +1624,7 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
   /* Google reviews carousel */
   .gr-wrap { margin: 26px 0 4px; }
   .gr-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
-  .gr-title { font-size: 18px; font-weight: 800; color: #1E3D73; margin: 0; }
+  .gr-title { font-size: 22px; font-weight: 800; color: #1E3D73; margin: 0; }
   .gr-g { width: 18px; height: 18px; flex: none; }
   .gr-badge { display: inline-flex; align-items: center; gap: 6px; background: #fff; border: 1px solid #D5E1F6; border-radius: 99px; padding: 6px 12px; font-size: 12.5px; color: #1E3D73; text-decoration: none; box-shadow: 0 2px 8px rgba(42,82,152,0.06); }
   .gr-badge b { font-size: 14px; }
@@ -1652,7 +1655,7 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
   .gr-dots button { width: 8px; height: 8px; border-radius: 50%; border: 0; padding: 0; background: #C9D5EC; cursor: pointer; }
   .gr-dots button.on { background: #3F60A1; width: 20px; border-radius: 99px; }
   @media (min-width: 900px) {
-    .gr-title { font-size: 22px; }
+    .gr-title { font-size: 28px; }
     .gr-track { gap: 16px; }
     .gr-card { flex: 0 0 calc((100% - 32px) / 3); padding: 20px 22px 16px; }
     .gr-arrow { display: flex; }
@@ -2106,7 +2109,7 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
     <!-- 4. REVIEWS -->
     <div class="section-gap panel band band-white" id="sec-resultados">
       <div class="section-eyebrow" id="t-res-eyebrow">Resultados</div>
-      <h2 class="section-h2" id="t-proof-header">Familias de Florida que ya encontraron el mapa</h2>
+      <h2 class="section-h2" id="t-proof-header">Resultados que cambian <span class="hl-gold">vidas</span></h2>
       <div class="proof-row">
       <div class="proof-card">
         <div class="proof-band">
@@ -2620,7 +2623,7 @@ const copy = {
     founderName: "Sebastian Meza · Founder",
     founderCaption: "With my family in Colombia",
     founderStory: "I grew up here in Florida and went through the same schools your child is in now. My parents immigrated from Colombia and gave up everything so I could have a shot at college. They wanted to help me earn scholarships more than anything — they just didn't know how, and no one explained it to us. So I taught myself. I scored 1490, got accepted to every major Florida university — UF, FSU, FIU, UMiami — and earned over $200,000 in scholarship offers, including a full Provost Scholarship to UCF. I know your family is making that same sacrifice right now. You want to help your child — you just need someone to show you how. That's why I do this. You don't have to figure this out alone.",
-    proofHeader: "Florida families who already found the map",
+    proofHeader: 'Results That Change <span class="hl-gold">Lives</span>',
     proofQ1: "\"Before tutoring, I wasn't sure I could get the score I needed for Bright Futures. We went deep on the topics I struggled with most instead of rushing. I improved from 1110 to 1240 — 50 points above the threshold I needed.\"",
     pbBefore: "Points gained", pbAfter: "In scholarships", pbMoney: "5.0 out of 5",
     proofN1: "Joshua V.", proofD1: "Doral Academy HS",
@@ -2821,7 +2824,7 @@ const copy = {
     founderName: "Sebastian Meza · Fundador",
     founderCaption: "Con mi familia en Colombia",
     founderStory: "Crecí aquí en Florida y pasé por las mismas escuelas en las que está tu hijo/a ahora. Mis padres emigraron de Colombia y lo sacrificaron todo para que yo tuviera la oportunidad de ir a la universidad. Querían ayudarme a ganar becas más que nada — solo que no sabían cómo, y nadie nos lo explicó. Así que aprendí por mi cuenta. Saqué 1490, fui aceptado en todas las universidades principales de Florida — UF, FSU, FIU, UMiami — y obtuve más de $200,000 en ofertas de becas, incluyendo una Beca Provost completa en UCF. Sé que tu familia está haciendo ese mismo sacrificio ahora. Quieres ayudar a tu hijo/a — solo necesitas que alguien te muestre cómo. Por eso hago esto. No tienes que resolver esto sola.",
-    proofHeader: "Familias de Florida que ya encontraron el mapa",
+    proofHeader: 'Resultados que cambian <span class="hl-gold">vidas</span>',
     proofQ1: "\"Antes de las tutorías, no estaba seguro de poder alcanzar el puntaje que necesitaba para Bright Futures. Profundizamos en los temas que más me costaban en vez de apurarnos. Subí de 1110 a 1240 — 50 puntos por encima del umbral que necesitaba.\"",
     pbBefore: "Puntos ganados", pbAfter: "En becas", pbMoney: "5.0 de 5",
     proofN1: "Joshua V.", proofD1: "Doral Academy HS",
@@ -3080,7 +3083,7 @@ function setLang(l) {
   document.getElementById('t-founder-name').textContent = c.founderName;
   document.getElementById('t-founder-caption').textContent = c.founderCaption;
   document.getElementById('t-founder-story').textContent = c.founderStory;
-  document.getElementById('t-proof-header').textContent = c.proofHeader;
+  document.getElementById('t-proof-header').innerHTML = c.proofHeader;
   document.getElementById('t-proof-q1').textContent = c.proofQ1;
   ['1','2'].forEach(function (n) {
     document.getElementById('t-pb-before-' + n).textContent = c.pbBefore;
