@@ -1428,7 +1428,7 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
   .acc-name { font-size: 12.5px; font-weight: 700; line-height: 1.3; color: #1E3D73; text-align: center; min-height: 2.6em; display: flex; align-items: center; }
   @media (min-width: 900px) { .acc-title { font-size: 22px; } }
   @media (max-width: 600px) {
-    .acc-item { width: 136px; padding: 12px 8px 10px; gap: 8px; }
+    .acc-item { width: var(--acc-w, 136px); padding: 12px 8px 10px; gap: 8px; }
     .acc-logo { height: 56px; }
     .acc-logo img { max-height: 56px; max-width: 96px; }
     .acc-name { font-size: 11px; }
@@ -2158,55 +2158,55 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
       </div>
 
       <!-- College acceptances: rotating logo strip.
-           Order matters: UF is first and starts at the right edge, so it stays on screen the longest;
-           the end of the list (Boston College, Johns Hopkins, Vanderbilt) shows to the left of UF at first,
-           and the next to arrive are Northeastern, FSU, Miami; the rest come after.
-           The list is repeated 3 times so the loop is seamless; the JS at the bottom moves it
-           and only starts once this section is close to the screen. -->
+           Order matters. Vanderbilt (last in the list) starts as the leftmost card, so it is seen first
+           and leaves first; UF (first in the list) sits right after it, so on phones it starts on the right
+           and stays on screen the longest. Then: Johns Hopkins, FSU, Miami, UCF, Boston College,
+           Northeastern, USF, Syracuse, FIU, NSU. The list is repeated 3 times so the loop is seamless;
+           the JS at the bottom moves it and only starts once this section is close to the screen. -->
       <div class="acc-wrap" id="sec-aceptados">
         <h3 class="acc-title" id="t-acc-label">Nuestros estudiantes son aceptados <span class="acc-hl">en todo Florida</span> y más allá</h3>
         <div class="acc-marquee" id="acc-marquee">
           <div class="acc-track" id="acc-track">
           <ul class="acc-set">
             <li class="acc-item"><span class="acc-logo"><img src="logos/uf-mark.png?v=1" width="290" height="200" alt="Logo de Universidad de Florida" data-alt-es="Logo de Universidad de Florida" data-alt-en="University of Florida logo"></span><span class="acc-name">University of Florida</span></li>
-            <li class="acc-item"><span class="acc-logo"><img src="logos/northeastern-mark.png?v=1" width="258" height="200" alt="Logo de Universidad Northeastern" data-alt-es="Logo de Universidad Northeastern" data-alt-en="Northeastern University logo"></span><span class="acc-name">Northeastern University</span></li>
+            <li class="acc-item"><span class="acc-logo"><img src="logos/jhu-shield.png" width="187" height="200" alt="Logo de Universidad Johns Hopkins" data-alt-es="Logo de Universidad Johns Hopkins" data-alt-en="Johns Hopkins University logo"></span><span class="acc-name">Johns Hopkins University</span></li>
             <li class="acc-item"><span class="acc-logo"><img src="logos/fsu-mark.png?v=1" width="200" height="200" alt="Logo de Universidad Estatal de Florida" data-alt-es="Logo de Universidad Estatal de Florida" data-alt-en="Florida State University logo"></span><span class="acc-name">Florida State University</span></li>
             <li class="acc-item"><span class="acc-logo"><img src="logos/miami-mark.png?v=1" width="196" height="118" alt="Logo de Universidad de Miami" data-alt-es="Logo de Universidad de Miami" data-alt-en="University of Miami logo"></span><span class="acc-name">University of Miami</span></li>
             <li class="acc-item"><span class="acc-logo"><img src="logos/ucf-mark.png?v=1" width="188" height="200" alt="Logo de Universidad de Florida Central" data-alt-es="Logo de Universidad de Florida Central" data-alt-en="University of Central Florida logo"></span><span class="acc-name">University of Central Florida</span></li>
+            <li class="acc-item"><span class="acc-logo"><img src="logos/bc-mark.png?v=1" width="201" height="200" alt="Logo de Boston College" data-alt-es="Logo de Boston College" data-alt-en="Boston College logo"></span><span class="acc-name">Boston College</span></li>
+            <li class="acc-item"><span class="acc-logo"><img src="logos/northeastern-mark.png?v=1" width="258" height="200" alt="Logo de Universidad Northeastern" data-alt-es="Logo de Universidad Northeastern" data-alt-en="Northeastern University logo"></span><span class="acc-name">Northeastern University</span></li>
             <li class="acc-item"><span class="acc-logo"><img src="logos/usf-mark.png?v=1" width="170" height="76" alt="Logo de Universidad del Sur de Florida" data-alt-es="Logo de Universidad del Sur de Florida" data-alt-en="University of South Florida logo"></span><span class="acc-name">University of South Florida</span></li>
+            <li class="acc-item"><span class="acc-logo"><img src="logos/syracuse-mark.png?v=1" width="146" height="200" alt="Logo de Universidad de Syracuse" data-alt-es="Logo de Universidad de Syracuse" data-alt-en="Syracuse University logo"></span><span class="acc-name">Syracuse University</span></li>
             <li class="acc-item"><span class="acc-logo"><img src="logos/fiu-mark.png?v=1" width="360" height="167" alt="Logo de Universidad Internacional de Florida" data-alt-es="Logo de Universidad Internacional de Florida" data-alt-en="Florida International University logo"></span><span class="acc-name">Florida International University</span></li>
             <li class="acc-item"><span class="acc-logo"><img src="logos/nsu-mark.png?v=1" width="360" height="122" alt="Logo de Universidad Nova Southeastern" data-alt-es="Logo de Universidad Nova Southeastern" data-alt-en="Nova Southeastern University logo"></span><span class="acc-name">Nova Southeastern University</span></li>
-            <li class="acc-item"><span class="acc-logo"><img src="logos/syracuse-mark.png?v=1" width="146" height="200" alt="Logo de Universidad de Syracuse" data-alt-es="Logo de Universidad de Syracuse" data-alt-en="Syracuse University logo"></span><span class="acc-name">Syracuse University</span></li>
-            <li class="acc-item"><span class="acc-logo"><img src="logos/bc-mark.png?v=1" width="201" height="200" alt="Logo de Boston College" data-alt-es="Logo de Boston College" data-alt-en="Boston College logo"></span><span class="acc-name">Boston College</span></li>
-            <li class="acc-item"><span class="acc-logo"><img src="logos/jhu-shield.png" width="187" height="200" alt="Logo de Universidad Johns Hopkins" data-alt-es="Logo de Universidad Johns Hopkins" data-alt-en="Johns Hopkins University logo"></span><span class="acc-name">Johns Hopkins University</span></li>
             <li class="acc-item"><span class="acc-logo"><img src="logos/vanderbilt-mark.png?v=1" width="178" height="127" alt="Logo de Universidad Vanderbilt" data-alt-es="Logo de Universidad Vanderbilt" data-alt-en="Vanderbilt University logo"></span><span class="acc-name">Vanderbilt University</span></li>
           </ul>
           <ul class="acc-set" aria-hidden="true">
             <li class="acc-item"><span class="acc-logo"><img src="logos/uf-mark.png?v=1" width="290" height="200" alt=""></span><span class="acc-name">University of Florida</span></li>
-            <li class="acc-item"><span class="acc-logo"><img src="logos/northeastern-mark.png?v=1" width="258" height="200" alt=""></span><span class="acc-name">Northeastern University</span></li>
+            <li class="acc-item"><span class="acc-logo"><img src="logos/jhu-shield.png" width="187" height="200" alt=""></span><span class="acc-name">Johns Hopkins University</span></li>
             <li class="acc-item"><span class="acc-logo"><img src="logos/fsu-mark.png?v=1" width="200" height="200" alt=""></span><span class="acc-name">Florida State University</span></li>
             <li class="acc-item"><span class="acc-logo"><img src="logos/miami-mark.png?v=1" width="196" height="118" alt=""></span><span class="acc-name">University of Miami</span></li>
             <li class="acc-item"><span class="acc-logo"><img src="logos/ucf-mark.png?v=1" width="188" height="200" alt=""></span><span class="acc-name">University of Central Florida</span></li>
+            <li class="acc-item"><span class="acc-logo"><img src="logos/bc-mark.png?v=1" width="201" height="200" alt=""></span><span class="acc-name">Boston College</span></li>
+            <li class="acc-item"><span class="acc-logo"><img src="logos/northeastern-mark.png?v=1" width="258" height="200" alt=""></span><span class="acc-name">Northeastern University</span></li>
             <li class="acc-item"><span class="acc-logo"><img src="logos/usf-mark.png?v=1" width="170" height="76" alt=""></span><span class="acc-name">University of South Florida</span></li>
+            <li class="acc-item"><span class="acc-logo"><img src="logos/syracuse-mark.png?v=1" width="146" height="200" alt=""></span><span class="acc-name">Syracuse University</span></li>
             <li class="acc-item"><span class="acc-logo"><img src="logos/fiu-mark.png?v=1" width="360" height="167" alt=""></span><span class="acc-name">Florida International University</span></li>
             <li class="acc-item"><span class="acc-logo"><img src="logos/nsu-mark.png?v=1" width="360" height="122" alt=""></span><span class="acc-name">Nova Southeastern University</span></li>
-            <li class="acc-item"><span class="acc-logo"><img src="logos/syracuse-mark.png?v=1" width="146" height="200" alt=""></span><span class="acc-name">Syracuse University</span></li>
-            <li class="acc-item"><span class="acc-logo"><img src="logos/bc-mark.png?v=1" width="201" height="200" alt=""></span><span class="acc-name">Boston College</span></li>
-            <li class="acc-item"><span class="acc-logo"><img src="logos/jhu-shield.png" width="187" height="200" alt=""></span><span class="acc-name">Johns Hopkins University</span></li>
             <li class="acc-item"><span class="acc-logo"><img src="logos/vanderbilt-mark.png?v=1" width="178" height="127" alt=""></span><span class="acc-name">Vanderbilt University</span></li>
           </ul>
           <ul class="acc-set" aria-hidden="true">
             <li class="acc-item"><span class="acc-logo"><img src="logos/uf-mark.png?v=1" width="290" height="200" alt=""></span><span class="acc-name">University of Florida</span></li>
-            <li class="acc-item"><span class="acc-logo"><img src="logos/northeastern-mark.png?v=1" width="258" height="200" alt=""></span><span class="acc-name">Northeastern University</span></li>
+            <li class="acc-item"><span class="acc-logo"><img src="logos/jhu-shield.png" width="187" height="200" alt=""></span><span class="acc-name">Johns Hopkins University</span></li>
             <li class="acc-item"><span class="acc-logo"><img src="logos/fsu-mark.png?v=1" width="200" height="200" alt=""></span><span class="acc-name">Florida State University</span></li>
             <li class="acc-item"><span class="acc-logo"><img src="logos/miami-mark.png?v=1" width="196" height="118" alt=""></span><span class="acc-name">University of Miami</span></li>
             <li class="acc-item"><span class="acc-logo"><img src="logos/ucf-mark.png?v=1" width="188" height="200" alt=""></span><span class="acc-name">University of Central Florida</span></li>
+            <li class="acc-item"><span class="acc-logo"><img src="logos/bc-mark.png?v=1" width="201" height="200" alt=""></span><span class="acc-name">Boston College</span></li>
+            <li class="acc-item"><span class="acc-logo"><img src="logos/northeastern-mark.png?v=1" width="258" height="200" alt=""></span><span class="acc-name">Northeastern University</span></li>
             <li class="acc-item"><span class="acc-logo"><img src="logos/usf-mark.png?v=1" width="170" height="76" alt=""></span><span class="acc-name">University of South Florida</span></li>
+            <li class="acc-item"><span class="acc-logo"><img src="logos/syracuse-mark.png?v=1" width="146" height="200" alt=""></span><span class="acc-name">Syracuse University</span></li>
             <li class="acc-item"><span class="acc-logo"><img src="logos/fiu-mark.png?v=1" width="360" height="167" alt=""></span><span class="acc-name">Florida International University</span></li>
             <li class="acc-item"><span class="acc-logo"><img src="logos/nsu-mark.png?v=1" width="360" height="122" alt=""></span><span class="acc-name">Nova Southeastern University</span></li>
-            <li class="acc-item"><span class="acc-logo"><img src="logos/syracuse-mark.png?v=1" width="146" height="200" alt=""></span><span class="acc-name">Syracuse University</span></li>
-            <li class="acc-item"><span class="acc-logo"><img src="logos/bc-mark.png?v=1" width="201" height="200" alt=""></span><span class="acc-name">Boston College</span></li>
-            <li class="acc-item"><span class="acc-logo"><img src="logos/jhu-shield.png" width="187" height="200" alt=""></span><span class="acc-name">Johns Hopkins University</span></li>
             <li class="acc-item"><span class="acc-logo"><img src="logos/vanderbilt-mark.png?v=1" width="178" height="127" alt=""></span><span class="acc-name">Vanderbilt University</span></li>
           </ul>
           </div>
@@ -3781,7 +3781,7 @@ function renderFaq(c) {
 })();
 </script>
 <script>
-/* College acceptances strip: UF starts at the right edge, and the strip only begins
+/* College acceptances strip: Vanderbilt starts on the left with UF next to it, and the strip only begins
    moving once the section is close to the screen, so it is already gliding when parents reach it. */
 (function () {
   var box = document.getElementById('acc-marquee');
@@ -3798,12 +3798,21 @@ function renderFaq(c) {
 
   function apply() { track.style.transform = 'translate3d(' + x.toFixed(2) + 'px,0,0)'; }
   function measure() { setW = sets[1].offsetLeft - sets[0].offsetLeft; }
-  function placeUF() {
-    // first card of the middle set (UF) lines up with the right edge, just inside the fade
-    measure();
-    var uf = sets[1].querySelector('.acc-item');
+  function placeStart() {
+    // Vanderbilt (last card of the first copy) lines up with the left edge, UF right after it.
+    // On phones the cards are sized so exactly Vanderbilt + UF fill the width, which puts UF on the right.
     var inset = Math.round(box.clientWidth * 0.03);
-    x = box.clientWidth - inset - uf.offsetWidth - (sets[1].offsetLeft + uf.offsetLeft);
+    if (box.clientWidth < 600) {
+      var gap = parseFloat(getComputedStyle(sets[0]).columnGap) || 10;
+      box.style.setProperty('--acc-w', Math.floor((box.clientWidth - 2 * inset - gap) / 2) + 'px');
+    } else {
+      box.style.removeProperty('--acc-w');
+    }
+    measure();
+    var items = sets[0].querySelectorAll('.acc-item');
+    var vandy = items[items.length - 1];
+    x = inset - (sets[0].offsetLeft + vandy.offsetLeft);
+    wrap();
     apply();
   }
   function wrap() {
@@ -3819,10 +3828,10 @@ function renderFaq(c) {
   }
   function run() { if (!raf) { last = 0; raf = requestAnimationFrame(tick); } }
 
-  placeUF();
+  placeStart();
   if (box.clientWidth < 600) SPEED = 22;
-  window.addEventListener('load', function () { if (!started) placeUF(); else { measure(); wrap(); apply(); } });
-  window.addEventListener('resize', function () { if (!started) placeUF(); else { measure(); wrap(); apply(); } });
+  window.addEventListener('load', function () { if (!started) placeStart(); else { measure(); wrap(); apply(); } });
+  window.addEventListener('resize', function () { if (!started) placeStart(); else { measure(); wrap(); apply(); } });
   box.addEventListener('mouseenter', function () { hover = true; });
   box.addEventListener('mouseleave', function () { hover = false; });
 
