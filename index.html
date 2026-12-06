@@ -1681,6 +1681,10 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
     .rx-track { gap: 22px; }
     .rx-track > .rx-card { flex: 0 0 calc((100% - 44px) / 3); }
   }
+  .hero-ast { font-size: 0.45em; vertical-align: super; margin-left: 1px; }
+  .hero-fine { margin: 4px 0 14px; font-size: 12px; line-height: 1.4; }
+  .hero-fine a { color: #5C6E92; text-decoration: underline; text-underline-offset: 2px; }
+  .hero-fine a:hover { color: #1E3D73; }
   /* Google reviews carousel */
   .gr-wrap { margin: 26px 0 4px; }
   .gr-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
@@ -1774,7 +1778,8 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
     <div class="hero-text">
     <div class="hero-eyebrow" id="t-hero-eyebrow"><a href="https://share.google/BMRveje0wVGbqIEv4" target="_blank" rel="noopener"><span class="hr-stars">★★★★★</span> 5.0 en Google</a></div>
     <div class="hero-hook">
-      <h1 class="hero-headline" id="t-hero-headline">El puntaje SAT que tu hijo/a necesita para Bright Futures. <span class="hl-accent-blue">Garantizado.</span></h1>
+      <h1 class="hero-headline" id="t-hero-headline">El puntaje SAT que tu hijo/a necesita para Bright Futures. <span class="hl-accent-blue">Garantizado.<sup class="hero-ast">*</sup></span></h1>
+      <p class="hero-fine"><a href="#sec-garantia" id="t-hero-fine">*Aplican condiciones. Mira cómo funciona la garantía.</a></p>
     </div>
     <p class="hero-subhead" id="t-hero-subhead">Tutoría SAT en vivo por Zoom para estudiantes de Florida, enfocada en conseguir hasta <strong class="money">$25,000</strong> en becas.</p>
     <ul class="hero-checks" id="t-hero-checks"><li>Garantía del Puntaje Bright Futures</li><li>Clases en vivo con tutores que sacaron 1480+</li><li>Una nota de voz a los padres después de cada clase</li></ul>
@@ -2542,7 +2547,8 @@ const copy = {
     pr2List: ["<li>The same 3-phase system</li>", "<li>Voice update to parents after every class</li>", "<li>The lowest-cost way to prepare</li>"],
     prRoi: "Bright Futures pays up to <strong>$25,000</strong>. The one-on-one program costs less than 6% of that.",
     prUnsure: "<strong>Not sure which one fits?</strong> Book a free 15-minute call. We'll look at your child's score and tell you which program is right, or if neither is.",
-    heroHeadline: "The SAT score your child needs for Bright Futures. <span class=\"hl-accent-blue\">Guaranteed.</span>",
+    heroHeadline: "The SAT score your child needs for Bright Futures. <span class=\"hl-accent-blue\">Guaranteed.<sup class=\"hero-ast\">*</sup></span>",
+    heroFine: "*Conditions apply. See how the guarantee works.",
     calcSub: "Enter the current score and I'll show you how far there is to go — and the plan to close it.",
     stat1: "Avg point gain",
     stat2: "Avg scholarship",
@@ -2744,7 +2750,8 @@ const copy = {
     pr2List: ["<li>El mismo sistema de 3 fases</li>", "<li>Nota de voz a los padres despu\u00e9s de cada clase</li>", "<li>La opci\u00f3n m\u00e1s econ\u00f3mica</li>"],
     prRoi: "Bright Futures paga hasta <strong>$25,000</strong>. El programa 1 a 1 cuesta menos del 6% de eso.",
     prUnsure: "<strong>\u00bfNo sabes cu\u00e1l te conviene?</strong> Reserva una llamada gratis de 15 minutos. Revisamos el puntaje de tu hijo/a y te decimos cu\u00e1l programa es el correcto, o si ninguno lo es.",
-    heroHeadline: "El puntaje SAT que tu hijo/a necesita para Bright Futures. <span class=\"hl-accent-blue\">Garantizado.</span>",
+    heroHeadline: "El puntaje SAT que tu hijo/a necesita para Bright Futures. <span class=\"hl-accent-blue\">Garantizado.<sup class=\"hero-ast\">*</sup></span>",
+    heroFine: "*Aplican condiciones. Mira cómo funciona la garantía.",
     calcSub: "¿Ya tienes el puntaje? Ingrésalo. Si no, déjalo en blanco — igual te muestro el plan.",
     stat1: "Puntos promedio",
     stat2: "Beca promedio",
@@ -3022,6 +3029,7 @@ function setLang(l) {
   const c = copy[l];
 
   document.getElementById('t-hero-headline').innerHTML = c.heroHeadline;
+  document.getElementById('t-hero-fine').textContent = c.heroFine;
   document.getElementById('t-calc-sub').textContent = c.calcSub;
   document.getElementById('t-sticky-cta-btn').textContent = c.stickyCta;
   document.getElementById('t-guarantee-mini').textContent = c.guaranteeMini;
