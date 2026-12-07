@@ -84,6 +84,10 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'G-FTS5MKYBQE');
+  // Google Ads tag: saves the ad click (gclid) so gracias.html can credit the booking.
+  // Paste the same AW- ID used in gracias.html.
+  var GOOGLE_ADS_ID = 'AW-18621204821';
+  if (GOOGLE_ADS_ID.indexOf('XXXX') === -1) gtag('config', GOOGLE_ADS_ID);
 </script>
 <!-- End Google tag -->
 
@@ -3770,6 +3774,7 @@ function renderFaq(c) {
     return m ? m[1] : null;
   }
   const fbclid = getParam('fbclid');
+  const gclid = getParam('gclid');   // Google Ads click id (auto-tagging)
   const fbp = getFbp();
 
   // Find every Calendly booking link on the page (all CTAs, current and future).
@@ -3783,6 +3788,12 @@ function renderFaq(c) {
       if (fbclid) url.searchParams.set('utm_source', 'facebook');
       if (fbclid) url.searchParams.set('utm_medium', 'paid');
       if (fbclid) url.searchParams.set('utm_content', fbclid);   // the ad-click id
+      // Google Ads click: label it so Calendly and gracias.html show "google"
+      if (gclid && !fbclid) {
+        url.searchParams.set('utm_source', 'google');
+        url.searchParams.set('utm_medium', 'cpc');
+        url.searchParams.set('utm_content', gclid);
+      }
       if (fbp)    url.searchParams.set('utm_term', fbp);         // the browser id
       link.href = url.toString();
     } catch (e) {}

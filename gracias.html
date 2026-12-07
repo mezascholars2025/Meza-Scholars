@@ -42,6 +42,13 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'G-FTS5MKYBQE');
+
+  // ---- Google Ads conversion (Consult Booked) ----
+  // Paste the two values Google Ads gives you ("send_to": 'AW-XXXXXXXXXX/abcDEF123')
+  var GOOGLE_ADS_ID = 'AW-18621204821';
+  var GOOGLE_ADS_LABEL = 'fDtCCJa2tscdENWSpK9F';
+  var GOOGLE_ADS_READY = GOOGLE_ADS_ID.indexOf('XXXX') === -1 && GOOGLE_ADS_LABEL.indexOf('XXXX') === -1;
+  if (GOOGLE_ADS_READY) gtag('config', GOOGLE_ADS_ID);
 </script>
 <!-- End Google tag -->
 
@@ -66,6 +73,19 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
   }
   if (typeof gtag === 'function') {
     gtag('event', 'consult_booked', { source: src });
+    // Google Ads conversion — the same page serves the English and Spanish consults
+    if (GOOGLE_ADS_READY) {
+      // Enhanced conversions: the parent's email from Calendly, which the Google tag
+      // hashes before sending, so Google can match the booking to the ad click.
+      var email = (params.get('invitee_email') || '').trim().toLowerCase();
+      if (email) gtag('set', 'user_data', { email: email });
+      gtag('event', 'conversion', {
+        send_to: GOOGLE_ADS_ID + '/' + GOOGLE_ADS_LABEL,
+        value: 1.0,
+        currency: 'USD',
+        transaction_id: params.get('invitee_uuid') || params.get('event_start_time') || ''
+      });
+    }
   }
   if (typeof clarity === 'function') {
     clarity('set', 'consult_booked', 'yes');
