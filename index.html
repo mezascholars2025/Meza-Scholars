@@ -1125,6 +1125,7 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
   .team-name { font-size: 14px; font-weight: 700; color: #2A5298; line-height: 1.2; margin-bottom: 2px; }
   .team-role { font-size: 11px; font-weight: 700; color: #C2941A; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 8px; }
   .team-bio { font-size: 12px; line-height: 1.55; color: #5C6E92; }
+  .team-bio strong { font-weight: 700; color: #1E3D73; }
   .team-stats { display: flex; gap: 6px; margin-top: 10px; justify-content: center; }
   .team-stat { flex: 1 1 0; max-width: 92px; display: flex; flex-direction: column; align-items: center; background: #F5F8FE; border: 1px solid #D5E1F6; border-top: 3px solid #FFD24A; border-radius: 10px; padding: 6px 4px 7px; }
   .team-stat-num { font-size: 18px; font-weight: 800; color: #2A5298; line-height: 1.1; }
@@ -2236,7 +2237,7 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
               <div class="team-stat"><span class="team-stat-num">1540</span><span class="team-stat-lbl t-team-stat-sat">SAT Digital · 2026</span></div>
               <div class="team-stat"><span class="team-stat-num">25+</span><span class="team-stat-lbl t-team-stat-fam">familias atendidas</span></div>
             </div>
-            <div class="team-bio" id="t-team2-bio">Su familia emigró de Colombia. Sacó 1490 en el SAT y obtuvo más de $200,000 en ofertas de becas. 3 años de experiencia como tutor, ayudando a familias a obtener un promedio de $24,000 en becas.</div>
+            <div class="team-bio" id="t-team2-bio">Su familia emigró de Colombia. Sacó 1490 en el SAT y obtuvo <strong>más de $200,000 en ofertas de becas</strong>. 3 años de experiencia como tutor, ayudando a familias a <strong>obtener un promedio de $24,000 en becas</strong>.</div>
           </div>
         </div>
         <div class="team-member">
@@ -2248,19 +2249,19 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
               <div class="team-stat"><span class="team-stat-num">1480</span><span class="team-stat-lbl t-team-stat-sat">SAT Digital · 2026</span></div>
               <div class="team-stat"><span class="team-stat-num">125+</span><span class="team-stat-lbl t-team-stat-fam">familias atendidas</span></div>
             </div>
-            <div class="team-bio" id="t-team3-bio">Nació en Siria y llegó a EE. UU. a los 8 años. Ahora ayuda a estudiantes a obtener el 100% de Bright Futures. Futuro estudiante de medicina, 3 años de experiencia como tutor.</div>
+            <div class="team-bio" id="t-team3-bio">Nació en Siria y llegó a EE. UU. a los 8 años. Ahora ayuda a estudiantes a obtener el 100% de Bright Futures. Futuro estudiante de medicina, <strong>3 años de experiencia como tutor de SAT</strong>.</div>
           </div>
         </div>
         <div class="team-member">
           <img src="paul.jpg" alt="Paul Fabian" class="team-photo" onerror="this.style.display='none'">
           <div class="team-body">
             <div class="team-name">Paul</div>
-            <div class="team-role" id="t-team4-role">Tutor de SAT</div>
+            <div class="team-role" id="t-team4-role">Coach de SAT</div>
             <div class="team-stats">
               <div class="team-stat"><span class="team-stat-num">1430</span><span class="team-stat-lbl" id="t-team4-stat-sat">SAT Digital</span></div>
-              <div class="team-stat"><span class="team-stat-num">100%</span><span class="team-stat-lbl" id="t-team4-stat-ucf">Beca UCF</span></div>
+              <div class="team-stat"><span class="team-stat-num">$39K+</span><span class="team-stat-lbl" id="t-team4-stat-ucf">en becas</span></div>
             </div>
-            <div class="team-bio" id="t-team4-bio">Estudiante de segundo año de Ingeniería Mecánica en UCF con beca completa. Trabaja en Limitless Solutions, una organización sin fines de lucro de UCF que ayuda a niños pequeños con discapacidades a recibir prótesis de alta calidad. Sacó 1430 en el SAT Digital.</div>
+            <div class="team-bio" id="t-team4-bio">Estudiante de segundo año de Ingeniería Mecánica en UCF que obtuvo <strong>más de $39,000 en becas</strong>. Trabaja en Limitless Solutions, una organización sin fines de lucro de UCF que ayuda a niños pequeños con discapacidades a recibir prótesis de alta calidad. Sacó 1430 en el SAT Digital.</div>
           </div>
         </div>
       </div>
@@ -2746,12 +2747,12 @@ const copy = {
     team1Role: "Scholarship Coach",
     team1Bio: "Helps connect students with scholarships worth tens of thousands of dollars, so families know which awards to go after.",
     team2Role: "Founder & SAT Coach",
-    team2Bio: "UCF Industrial Engineering student and UCF Provost Scholar. Scored 1490 on the SAT in high school and earned over $200,000 in scholarship offers. 3 years of tutoring experience, helping families earn an average of $24,000 in scholarships.",
+    team2Bio: "UCF Industrial Engineering student and UCF Provost Scholar. Scored 1490 on the SAT in high school and earned <strong>over $200,000 in scholarship offers</strong>. 3 years of tutoring experience, helping families <strong>earn an average of $24,000 in scholarships</strong>.",
     team3Role: "SAT Coach & Scholarship Finder",
-    team3Bio: "Incoming medical student with 3 years of SAT tutoring experience. Specializes in getting students to the 100% Bright Futures (Academic Scholars) score.",
-    team4Role: "SAT Tutor",
-    team4Bio: "Mechanical Engineering sophomore at UCF on a full-ride scholarship. Works with Limitless Solutions, a UCF nonprofit that helps young kids with disabilities receive high-quality prosthetics. Scored 1430 on the Digital SAT.",
-    team4StatUcf: "UCF scholarship",
+    team3Bio: "Incoming medical student with <strong>3 years of SAT tutoring experience</strong>. Specializes in getting students to the 100% Bright Futures (Academic Scholars) score.",
+    team4Role: "SAT Coach",
+    team4Bio: "Mechanical Engineering sophomore at UCF who earned <strong>$39,000+ in scholarships</strong>. Works with Limitless Solutions, a UCF nonprofit that helps young kids with disabilities receive high-quality prosthetics. Scored 1430 on the Digital SAT.",
+    team4StatUcf: "in scholarships",
     team4StatSat: "Digital SAT",
     teamStatSat: "Digital SAT \u00b7 2026",
     teamStatFam: "families served",
@@ -2954,12 +2955,12 @@ const copy = {
     team1Role: "Asesor de Becas",
     team1Bio: "Su familia emigró de México. Ahora ayuda a conectar a los estudiantes con becas que cubren decenas de miles de dólares.",
     team2Role: "Fundador y Tutor de SAT",
-    team2Bio: "Su familia emigró de Colombia. Sacó 1490 en el SAT y obtuvo más de $200,000 en ofertas de becas. 3 años de experiencia como tutor, ayudando a familias a obtener un promedio de $24,000 en becas.",
+    team2Bio: "Su familia emigró de Colombia. Sacó 1490 en el SAT y obtuvo <strong>más de $200,000 en ofertas de becas</strong>. 3 años de experiencia como tutor, ayudando a familias a <strong>obtener un promedio de $24,000 en becas</strong>.",
     team3Role: "Coach de SAT y Buscador de Becas",
-    team3Bio: "Nació en Siria y llegó a EE. UU. a los 8 años. Ahora ayuda a estudiantes a obtener el 100% de Bright Futures. Futuro estudiante de medicina, 3 años de experiencia como tutor.",
-    team4Role: "Tutor de SAT",
-    team4Bio: "Estudiante de segundo año de Ingeniería Mecánica en UCF con beca completa. Trabaja en Limitless Solutions, una organización sin fines de lucro de UCF que ayuda a niños pequeños con discapacidades a recibir prótesis de alta calidad. Sacó 1430 en el SAT Digital.",
-    team4StatUcf: "Beca UCF",
+    team3Bio: "Nació en Siria y llegó a EE. UU. a los 8 años. Ahora ayuda a estudiantes a obtener el 100% de Bright Futures. Futuro estudiante de medicina, <strong>3 años de experiencia como tutor de SAT</strong>.",
+    team4Role: "Coach de SAT",
+    team4Bio: "Estudiante de segundo año de Ingeniería Mecánica en UCF que obtuvo <strong>más de $39,000 en becas</strong>. Trabaja en Limitless Solutions, una organización sin fines de lucro de UCF que ayuda a niños pequeños con discapacidades a recibir prótesis de alta calidad. Sacó 1430 en el SAT Digital.",
+    team4StatUcf: "en becas",
     team4StatSat: "SAT Digital",
     teamStatSat: "SAT Digital \u00b7 2026",
     teamStatFam: "familias atendidas",
@@ -3172,11 +3173,11 @@ function setLang(l) {
   document.getElementById('t-brand-tagline').textContent = c.brandTagline;
   document.getElementById('t-team-eyebrow').textContent = c.teamEyebrow;
   document.getElementById('t-team2-role').textContent = c.team2Role;
-  document.getElementById('t-team2-bio').textContent = c.team2Bio;
+  document.getElementById('t-team2-bio').innerHTML = c.team2Bio;
   document.getElementById('t-team3-role').textContent = c.team3Role;
-  document.getElementById('t-team3-bio').textContent = c.team3Bio;
+  document.getElementById('t-team3-bio').innerHTML = c.team3Bio;
   document.getElementById('t-team4-role').textContent = c.team4Role;
-  document.getElementById('t-team4-bio').textContent = c.team4Bio;
+  document.getElementById('t-team4-bio').innerHTML = c.team4Bio;
   document.getElementById('t-team4-stat-ucf').textContent = c.team4StatUcf;
   document.getElementById('t-team4-stat-sat').textContent = c.team4StatSat;
   updateAnnounce(l, c);
