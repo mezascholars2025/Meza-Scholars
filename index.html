@@ -1137,6 +1137,12 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
     .team-member .team-body { flex: 1; }
     .team-stats { justify-content: flex-start; }
   }
+  @media (min-width: 561px) and (max-width: 860px) {
+    .team-grid > .team-member:nth-child(3):last-child { grid-column: 1 / -1; justify-self: center; width: calc(50% - 7px); }
+  }
+  @media (min-width: 861px) {
+    .team-grid { grid-template-columns: repeat(3, 1fr); max-width: 1080px; }
+  }
 
   @media (max-width: 480px) {
     .page { padding: 18px 14px 0; }
@@ -2245,6 +2251,18 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
             <div class="team-bio" id="t-team3-bio">Nació en Siria y llegó a EE. UU. a los 8 años. Ahora ayuda a estudiantes a obtener el 100% de Bright Futures. Futuro estudiante de medicina, 3 años de experiencia como tutor.</div>
           </div>
         </div>
+        <div class="team-member">
+          <img src="paul.jpg" alt="Paul Fabian" class="team-photo" onerror="this.style.display='none'">
+          <div class="team-body">
+            <div class="team-name">Paul</div>
+            <div class="team-role" id="t-team4-role">Tutor de SAT</div>
+            <div class="team-stats">
+              <div class="team-stat"><span class="team-stat-num">1430</span><span class="team-stat-lbl">SAT</span></div>
+              <div class="team-stat"><span class="team-stat-num">100%</span><span class="team-stat-lbl" id="t-team4-stat-ucf">Beca UCF</span></div>
+            </div>
+            <div class="team-bio" id="t-team4-bio">Estudiante de segundo año de Ingeniería Mecánica en UCF con beca completa. Trabaja en Limitless Solutions, una organización sin fines de lucro de UCF que ayuda a niños pequeños con discapacidades a recibir prótesis de alta calidad. Sacó 1430 en el SAT.</div>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -2731,6 +2749,9 @@ const copy = {
     team2Bio: "UCF Industrial Engineering student and UCF Provost Scholar. Scored 1490 on the SAT in high school and earned over $200,000 in scholarship offers. 3 years of tutoring experience, helping families earn an average of $24,000 in scholarships.",
     team3Role: "SAT Coach & Scholarship Finder",
     team3Bio: "Incoming medical student with 3 years of SAT tutoring experience. Specializes in getting students to the 100% Bright Futures (Academic Scholars) score.",
+    team4Role: "SAT Tutor",
+    team4Bio: "Mechanical Engineering sophomore at UCF on a full-ride scholarship. Works with Limitless Solutions, a UCF nonprofit that helps young kids with disabilities receive high-quality prosthetics. Scored 1430 on the SAT.",
+    team4StatUcf: "UCF scholarship",
     teamStatSat: "Digital SAT \u00b7 2026",
     teamStatFam: "families served",
     pageTitle: "SAT Score Gap Calculator | Meza Scholars",
@@ -2935,6 +2956,9 @@ const copy = {
     team2Bio: "Su familia emigró de Colombia. Sacó 1490 en el SAT y obtuvo más de $200,000 en ofertas de becas. 3 años de experiencia como tutor, ayudando a familias a obtener un promedio de $24,000 en becas.",
     team3Role: "Coach de SAT y Buscador de Becas",
     team3Bio: "Nació en Siria y llegó a EE. UU. a los 8 años. Ahora ayuda a estudiantes a obtener el 100% de Bright Futures. Futuro estudiante de medicina, 3 años de experiencia como tutor.",
+    team4Role: "Tutor de SAT",
+    team4Bio: "Estudiante de segundo año de Ingeniería Mecánica en UCF con beca completa. Trabaja en Limitless Solutions, una organización sin fines de lucro de UCF que ayuda a niños pequeños con discapacidades a recibir prótesis de alta calidad. Sacó 1430 en el SAT.",
+    team4StatUcf: "Beca UCF",
     teamStatSat: "SAT Digital \u00b7 2026",
     teamStatFam: "familias atendidas",
     pageTitle: "Calculadora de Brecha del SAT | Meza Scholars",
@@ -3149,6 +3173,9 @@ function setLang(l) {
   document.getElementById('t-team2-bio').textContent = c.team2Bio;
   document.getElementById('t-team3-role').textContent = c.team3Role;
   document.getElementById('t-team3-bio').textContent = c.team3Bio;
+  document.getElementById('t-team4-role').textContent = c.team4Role;
+  document.getElementById('t-team4-bio').textContent = c.team4Bio;
+  document.getElementById('t-team4-stat-ucf').textContent = c.team4StatUcf;
   updateAnnounce(l, c);
   document.getElementById('t-commit-title').textContent = c.commitTitle;
   document.getElementById('t-commit-body').innerHTML = c.commitBody;
