@@ -1811,6 +1811,24 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
     .team-dot { width: 8px; height: 8px; border-radius: 99px; background: #C9D6EE; border: 0; padding: 0; cursor: pointer; transition: width .2s, background .2s; }
     .team-dot.on { width: 22px; background: #2A5298; }
   }
+
+  /* How it works: compact tap-to-open steps on phones, no photos */
+  .hiw-tap { display: none; }
+  @media (max-width: 560px) {
+    .hiw-tap { display: inline; }
+    #sec-como .hiw-steps { margin-top: 4px; }
+    #sec-como .hiw-step { padding-bottom: 8px !important; gap: 10px; align-items: flex-start; }
+    #sec-como .hiw-step:not(:last-child)::before { top: 34px !important; bottom: -2px !important; }
+    #sec-como .hiw-num { width: 30px !important; height: 30px !important; font-size: 14px !important; margin-top: 8px; }
+    #sec-como .hiw-card { display: block !important; padding: 11px 38px 11px 14px !important; position: relative; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    #sec-como .hiw-card > :not(.hiw-img) { padding-left: 0 !important; padding-right: 0 !important; }
+    #sec-como .hiw-card::after { content: ""; position: absolute; right: 14px; top: 50%; width: 8px; height: 8px; border-right: 2px solid #2A5298; border-bottom: 2px solid #2A5298; transform: translateY(-70%) rotate(45deg); transition: transform .2s; }
+    #sec-como .hiw-step.open .hiw-card::after { top: 22px; transform: rotate(-135deg); }
+    #sec-como .hiw-img, #sec-como .hiw-text, #sec-como .hiw-wins { display: none !important; }
+    #sec-como .hiw-step-title { margin-bottom: 0 !important; font-size: 15px !important; }
+    #sec-como .hiw-step.open .hiw-text { display: block !important; margin-top: 6px; }
+    #sec-como .hiw-step.open .hiw-wins { display: grid !important; }
+  }
 </style>
 </head>
 <body>
@@ -2301,7 +2319,7 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
     <div class="section-gap panel band band-light" id="sec-como">
       <div class="section-eyebrow" id="t-hiw-eyebrow">Cómo funciona</div>
       <h2 class="hiw-title" id="t-hiw-title">Cómo trabaja mi sistema</h2>
-      <p class="hiw-sub" id="t-hiw-sub"></p>
+      <p class="hiw-sub"><span id="t-hiw-sub"></span><span class="hiw-tap" id="t-hiw-tap"></span></p>
       <ol class="hiw-steps">
         <li class="hiw-step">
           <div class="hiw-num">1</div>
@@ -2724,6 +2742,7 @@ const copy = {
     hiwEyebrow: "How it works",
     hiwTitle: "How my system works",
     hiwSub: "Four phases, in order. Each one sets up the next.",
+    hiwTap: "Tap one to see more.",
     hiwPhase: "Phase",
     hiwClasses: ["10 classes", "5 classes", "5 classes", "Test day"],
     hiwP4Title: "Test day & results",
@@ -2932,6 +2951,7 @@ const copy = {
     hiwEyebrow: "Cómo funciona",
     hiwTitle: "Cómo trabaja mi sistema",
     hiwSub: "Cuatro fases, en orden. Cada una prepara la siguiente.",
+    hiwTap: "Toca una para ver más.",
     hiwPhase: "Fase",
     hiwClasses: ["10 clases", "5 clases", "5 clases", "D\u00eda del examen"],
     hiwP4Title: "D\u00eda del examen y resultados",
@@ -3655,6 +3675,7 @@ function renderHowItWorks(c) {
   document.getElementById('t-hiw-eyebrow').textContent = c.hiwEyebrow;
   document.getElementById('t-hiw-title').textContent = c.hiwTitle;
   document.getElementById('t-hiw-sub').textContent = c.hiwSub;
+  document.getElementById('t-hiw-tap').textContent = ' ' + c.hiwTap;
   ['1','2','3','4'].forEach(function (n) {
     document.getElementById('t-hiw-p' + n + '-label').textContent = c.hiwPhase + ' ' + n + ' \u00b7 ' + c.hiwClasses[n - 1];
   });
@@ -4035,6 +4056,23 @@ function renderFaq(c) {
     });
     for (var k = 0; k < dots.length; k++) dots[k].classList.toggle('on', k === best);
   }, { passive: true });
+})();
+/* How it works: tap a phase to open it (phones) */
+(function () {
+  var phone = window.matchMedia('(max-width: 560px)');
+  document.querySelectorAll('#sec-como .hiw-card').forEach(function (c) {
+    var step = c.parentElement;
+    function toggle() {
+      if (!phone.matches) return;
+      var open = step.classList.toggle('open');
+      c.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    c.setAttribute('role', 'button');
+    c.setAttribute('tabindex', '0');
+    c.setAttribute('aria-expanded', 'false');
+    c.addEventListener('click', toggle);
+    c.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+  });
 })();
 </script>
 </body>
