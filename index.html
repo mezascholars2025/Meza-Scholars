@@ -1797,6 +1797,20 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
   .foot-cols .foot-link { font-size: 13px; min-height: 0; }
   .foot-legal-links a { color: rgba(255,255,255,0.85); text-decoration: underline; }
   @media (max-width: 380px) { .foot-cols { grid-template-columns: 1fr; } }
+
+  /* Team: swipeable carousel on phones (desktop and tablet keep the grid) */
+  .team-dots { display: none; }
+  @media (max-width: 560px) {
+    #sec-equipo .team-grid { display: flex !important; gap: 12px; max-width: none; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding: 4px 2px 6px; }
+    #sec-equipo .team-grid::-webkit-scrollbar { display: none; }
+    #sec-equipo .team-member { flex: 0 0 84%; scroll-snap-align: start; flex-direction: column; align-items: center; text-align: center; gap: 0; }
+    #sec-equipo .team-photo { width: 88px; height: 88px; margin-bottom: 10px; }
+    #sec-equipo .team-member .team-body { width: 100%; }
+    #sec-equipo .team-stats { justify-content: center; }
+    .team-dots { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
+    .team-dot { width: 8px; height: 8px; border-radius: 99px; background: #C9D6EE; border: 0; padding: 0; cursor: pointer; transition: width .2s, background .2s; }
+    .team-dot.on { width: 22px; background: #2A5298; }
+  }
 </style>
 </head>
 <body>
@@ -2265,6 +2279,7 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
           </div>
         </div>
       </div>
+      <div class="team-dots" aria-hidden="true"></div>
     </div>
 
     <!-- 4. FULL FOUNDER STORY -->
@@ -3993,6 +4008,33 @@ function renderFaq(c) {
       if (visible) { started = true; run(); }
     }, { rootMargin: '0px 0px 60px 0px' }).observe(box);
   } else { visible = started = true; run(); }
+})();
+</script>
+<script>
+/* Team carousel dots (phones) */
+(function () {
+  var g = document.querySelector('#sec-equipo .team-grid');
+  var d = document.querySelector('#sec-equipo .team-dots');
+  if (!g || !d) return;
+  var cards = g.querySelectorAll('.team-member');
+  var base = function () { return cards[0].offsetLeft; };
+  cards.forEach(function (c, i) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'team-dot' + (i ? '' : ' on');
+    b.tabIndex = -1;
+    b.addEventListener('click', function () { g.scrollTo({ left: c.offsetLeft - base(), behavior: 'smooth' }); });
+    d.appendChild(b);
+  });
+  var dots = d.children;
+  g.addEventListener('scroll', function () {
+    var best = 0, min = Infinity;
+    cards.forEach(function (c, i) {
+      var dist = Math.abs(c.offsetLeft - base() - g.scrollLeft);
+      if (dist < min) { min = dist; best = i; }
+    });
+    for (var k = 0; k < dots.length; k++) dots[k].classList.toggle('on', k === best);
+  }, { passive: true });
 })();
 </script>
 </body>
