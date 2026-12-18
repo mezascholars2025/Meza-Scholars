@@ -1738,6 +1738,17 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
     .app-row .app-phone { width: 96px !important; bottom: -66px; }
     .app-row .app-phone[data-screen="progress"] { left: 110px !important; }
   }
+  /* Parent app, mid-width screens (card is only ~550px wide): give the text room, phones on the right edge */
+  @media (min-width: 700px) and (max-width: 899px) {
+    .app-parents { object-position: 22% 40%; }
+    .app-row .app-band { background: linear-gradient(90deg, #1E3D73 0%, rgba(30,61,115,0.94) 40%, rgba(30,61,115,0.5) 54%, rgba(30,61,115,0) 66%) !important; }
+    .app-row .app-copy { max-width: 56% !important; padding: 28px 0 0 30px !important; }
+    .app-row .app-title { font-size: 20px; }
+    .app-row .app-sub { font-size: 14px; }
+    .app-row .app-stage { left: 30px; right: auto; width: 180px; height: 100px; }
+    .app-row .app-phone { width: 80px !important; bottom: -74px; }
+    .app-row .app-phone[data-screen="progress"] { left: 92px !important; }
+  }
   /* Laptops: bigger "Book my call" buttons */
   @media (min-width: 900px) {
     .cta-link { font-size: 17px !important; padding: 17px 34px !important; border-radius: 10px; }
