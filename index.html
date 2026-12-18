@@ -1208,7 +1208,7 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
   #sec-resultados .proof-band { grid-template-columns: 1fr 1fr; }
   .pav { position: relative; width: 52px; height: 52px; border-radius: 50%; overflow: hidden; flex-shrink: 0; border: 2px solid #FFD24A; background: #EDF2FC; }
   .pav img { position: absolute; max-width: none; display: block; }
-  .pav-josh img { width: 210%; left: -15%; top: -34%; }
+  .pav-josh img { width: 100%; height: 100%; left: 0; top: 0; object-fit: cover; }
   .pav-sam img { width: 350%; left: -116%; top: -34%; }
   .pav-mono { display: flex; align-items: center; justify-content: center; font-weight: 800; color: #2A5298; font-size: 18px; }
 
@@ -1749,6 +1749,8 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
     .app-row .app-phone { width: 80px !important; bottom: -74px; }
     .app-row .app-phone[data-screen="progress"] { left: 92px !important; }
   }
+  /* English hero photo (Joshua's graduation): keep both faces in frame */
+  .hero-photo-en { object-position: 48% 42% !important; }
   /* Laptops: bigger "Book my call" buttons */
   @media (min-width: 900px) {
     .cta-link { font-size: 17px !important; padding: 17px 34px !important; border-radius: 10px; }
@@ -1904,7 +1906,7 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
          Leave it empty and the page just shows the photo, like before.
          ============================================================= -->
     <div class="hero-visual">
-    <img src="hero-en.jpg" alt="Graduates throwing their caps in the air" class="hero-photo-en" onload="this.classList.add('loaded')" onerror="this.remove()">
+    <img src="joshua-hero.jpg" alt="Meza Scholars student Joshua V. and a classmate at their high school graduation" class="hero-photo-en" onload="this.classList.add('loaded')" onerror="this.remove()">
     <div class="hero-media" id="hero-media" data-youtube="https://youtu.be/wjyyWMHzyJc">
       <img src="https://i.ytimg.com/vi/wjyyWMHzyJc/maxresdefault.jpg" alt="Video: cómo funciona Bright Futures" data-alt-es="Video: cómo funciona Bright Futures" data-alt-en="Video: how Bright Futures works" class="hero-photo" id="hero-photo" onload="if (this.naturalWidth &lt;= 120 &amp;&amp; this.src.indexOf('maxres') &gt; -1) this.src='https://i.ytimg.com/vi/wjyyWMHzyJc/hqdefault.jpg';" onerror="if (this.src.indexOf('hqdefault') === -1) { this.src='https://i.ytimg.com/vi/wjyyWMHzyJc/hqdefault.jpg'; } else { this.style.display='none'; this.parentNode.classList.add('no-thumb'); }">
       <button type="button" class="hero-play" id="hero-play" aria-label="Ver video" data-aria-es="Ver video" data-aria-en="Watch video">
@@ -2240,7 +2242,7 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
           <a class="rx-gnote" href="https://share.google/BMRveje0wVGbqIEv4" target="_blank" rel="noopener" data-orig="en"><svg class="rx-gnote-g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.2C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.5c-.5-1.4-.8-2.9-.8-4.5s.3-3.1.8-4.5l-7.9-6.2C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.7l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.2-13.5-10l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg><span class="rx-gnote-t">Reseña de Google</span></a>
         </article>
         <article class="rx-card rx-featured-card">
-          <div class="rx-head"><span class="pav pav-josh"><img src="joshua-graduation.png" alt="Joshua V. en su graduación de la secundaria" data-alt-es="Joshua V. en su graduación de la secundaria" data-alt-en="Joshua V. at his high school graduation" class="pav-img" id="proof-photo-joshua"></span><div class="rx-who"><span class="rx-name" id="t-proof-n1">Joshua V.</span><span class="rx-stars" aria-label="5/5">★★★★★</span></div><svg class="rx-g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.2C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.5c-.5-1.4-.8-2.9-.8-4.5s.3-3.1.8-4.5l-7.9-6.2C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.7l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.2-13.5-10l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg></div>
+          <div class="rx-head"><span class="pav pav-josh"><img src="joshua-profile.jpg" alt="Joshua V. en su graduación de la secundaria" data-alt-es="Joshua V. en su graduación de la secundaria" data-alt-en="Joshua V. at his high school graduation" class="pav-img" id="proof-photo-joshua"></span><div class="rx-who"><span class="rx-name" id="t-proof-n1">Joshua V.</span><span class="rx-stars" aria-label="5/5">★★★★★</span></div><svg class="rx-g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.2C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.5c-.5-1.4-.8-2.9-.8-4.5s.3-3.1.8-4.5l-7.9-6.2C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.7l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.2-13.5-10l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg></div>
           <div class="rx-scores"><div class="rx-before"><span class="rx-lbl rx-lbl-before">Antes</span><span class="rx-from">1110</span></div><svg class="rx-arrow" width="30" height="18" viewBox="0 0 34 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10h28M22 3l8 7-8 7"/></svg><div class="rx-after"><span class="rx-lbl rx-lbl-after">Después</span><span class="rx-to">1240</span></div></div>
           <div class="rx-foot"><span class="rx-gain">+130 <small>pts</small></span><span class="rx-award">+$19K Bright Futures</span></div>
           <p class="rx-quote" id="t-proof-q1">"Antes de las tutorías, no estaba seguro de poder alcanzar el puntaje que necesitaba para Bright Futures. Profundizamos en los temas que más me costaban en vez de ir con prisa. Subí de 1110 a 1240 — <strong>50 puntos por encima del umbral que necesitaba</strong>."</p>
