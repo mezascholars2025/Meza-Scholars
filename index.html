@@ -1142,7 +1142,7 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
     .team-grid > .team-member:nth-child(3):last-child { grid-column: 1 / -1; justify-self: center; width: calc(50% - 7px); }
   }
   @media (min-width: 861px) {
-    .team-grid { grid-template-columns: repeat(3, 1fr); max-width: 1080px; }
+    .team-grid { grid-template-columns: repeat(4, 1fr); max-width: 1180px; }
   }
 
   @media (max-width: 480px) {
@@ -2298,6 +2298,18 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
             <div class="team-bio" id="t-team4-bio">Estudiante de segundo año de Ingeniería Mecánica en UCF que obtuvo <strong>más de $39,000 en becas</strong>. Trabaja en Limitless Solutions, una organización sin fines de lucro de UCF que ayuda a niños pequeños con discapacidades a recibir prótesis de alta calidad. Sacó 1430 en el SAT Digital.</div>
           </div>
         </div>
+        <div class="team-member">
+          <img src="david.jpg" alt="David" class="team-photo" onerror="this.style.display='none'">
+          <div class="team-body">
+            <div class="team-name">David</div>
+            <div class="team-role" id="t-team5-role">Coach de SAT y Becas</div>
+            <div class="team-stats">
+              <div class="team-stat"><span class="team-stat-num">1510</span><span class="team-stat-lbl" id="t-team5-stat-sat">SAT</span></div>
+              <div class="team-stat"><span class="team-stat-num">$280K</span><span class="team-stat-lbl" id="t-team5-stat-sch">en becas</span></div>
+            </div>
+            <div class="team-bio" id="t-team5-bio">Ganó una <strong>beca completa (full ride) a Duke University</strong> con <strong>$280,000 en becas</strong>. Es Pratt Fellow en la Escuela de Ingeniería Pratt de Duke, un programa donde estudiantes universitarios hacen investigación junto a profesores. Sacó 1510 en el SAT y ahora ayuda a estudiantes que sueñan con su universidad ideal a ganar becas y dominar el SAT.</div>
+          </div>
+        </div>
       </div>
       <div class="team-dots" aria-hidden="true"></div>
     </div>
@@ -2790,6 +2802,10 @@ const copy = {
     team4Bio: "Mechanical Engineering sophomore at UCF who earned <strong>$39,000+ in scholarships</strong>. Works with Limitless Solutions, a UCF nonprofit that helps young kids with disabilities receive high-quality prosthetics. Scored 1430 on the Digital SAT.",
     team4StatUcf: "in scholarships",
     team4StatSat: "Digital SAT",
+    team5Role: "SAT & Scholarship Coach",
+    team5Bio: "Earned a <strong>full ride to Duke University</strong> with <strong>$280,000 in scholarships</strong>. He is a Pratt Fellow at Duke's Pratt School of Engineering, a program where undergraduates do research alongside faculty. Scored 1510 on the SAT and now helps students chasing their dream school win scholarships and ace the SAT.",
+    team5StatSch: "in scholarships",
+    team5StatSat: "SAT",
     teamStatSat: "Digital SAT \u00b7 2026",
     teamStatFam: "families served",
     pageTitle: "SAT Score Gap Calculator | Meza Scholars",
@@ -2999,6 +3015,10 @@ const copy = {
     team4Bio: "Estudiante de segundo año de Ingeniería Mecánica en UCF que obtuvo <strong>más de $39,000 en becas</strong>. Trabaja en Limitless Solutions, una organización sin fines de lucro de UCF que ayuda a niños pequeños con discapacidades a recibir prótesis de alta calidad. Sacó 1430 en el SAT Digital.",
     team4StatUcf: "en becas",
     team4StatSat: "SAT Digital",
+    team5Role: "Coach de SAT y Becas",
+    team5Bio: "Ganó una <strong>beca completa (full ride) a Duke University</strong> con <strong>$280,000 en becas</strong>. Es Pratt Fellow en la Escuela de Ingeniería Pratt de Duke, un programa donde estudiantes universitarios hacen investigación junto a profesores. Sacó 1510 en el SAT y ahora ayuda a estudiantes que sueñan con su universidad ideal a ganar becas y dominar el SAT.",
+    team5StatSch: "en becas",
+    team5StatSat: "SAT",
     teamStatSat: "SAT Digital \u00b7 2026",
     teamStatFam: "familias atendidas",
     pageTitle: "Calculadora de Brecha del SAT | Meza Scholars",
@@ -3217,6 +3237,10 @@ function setLang(l) {
   document.getElementById('t-team4-bio').innerHTML = c.team4Bio;
   document.getElementById('t-team4-stat-ucf').textContent = c.team4StatUcf;
   document.getElementById('t-team4-stat-sat').textContent = c.team4StatSat;
+  document.getElementById('t-team5-role').textContent = c.team5Role;
+  document.getElementById('t-team5-bio').innerHTML = c.team5Bio;
+  document.getElementById('t-team5-stat-sch').textContent = c.team5StatSch;
+  document.getElementById('t-team5-stat-sat').textContent = c.team5StatSat;
   updateAnnounce(l, c);
   document.getElementById('t-commit-title').textContent = c.commitTitle;
   document.getElementById('t-commit-body').innerHTML = c.commitBody;
