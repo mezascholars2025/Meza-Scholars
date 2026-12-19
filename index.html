@@ -1893,7 +1893,7 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
     <p class="hero-subhead" id="t-hero-subhead">Tutoría SAT en vivo por Zoom para estudiantes de Florida, enfocada en conseguir hasta <strong class="money">$25,000</strong> en becas.</p>
     <ul class="hero-checks" id="t-hero-checks"><li>Garantía del Puntaje Bright Futures</li><li>Clases en vivo con tutores que sacaron 1480+</li><li>Una nota de voz a los padres después de cada clase</li></ul>
     <div class="hero-ctas" id="hero-ctas">
-      <a href="https://calendly.com/mezascholars2025/freeconsult" target="_blank" class="cta-link cta-link-full hero-cta" id="t-cta-btn-hero" data-placement="hero">Reservar Mi Llamada Gratis de 15 Min →</a>
+      <a href="/book/" class="cta-link cta-link-full hero-cta" id="t-cta-btn-hero" data-placement="hero">Reservar Mi Llamada Gratis de 15 Min →</a>
       <a href="#sec-precios" class="btn-outline" id="t-hero-sub-link">Ver precios</a>
     </div>
     </div>
@@ -2216,7 +2216,7 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
       </div>
 
       <!-- PEAK-DESIRE CTA (right after the breakdown) -->
-      <a href="https://calendly.com/mezascholars2025/freeconsult" target="_blank" class="cta-link cta-link-full" id="t-cta-btn-top" data-placement="calculator">Reservar Mi Llamada Gratis de 15 Min →</a>
+      <a href="/book/" class="cta-link cta-link-full" id="t-cta-btn-top" data-placement="calculator">Reservar Mi Llamada Gratis de 15 Min →</a>
       <div class="cta-microcopy" id="t-cta-micro-top">Sin presión — te irás con un plan claro, trabajemos juntos o no.</div>
     </div>
 
@@ -2267,7 +2267,7 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
         <div class="gr-dots" id="gr-dots"></div>
       </div>
 
-      <div class="rx-cta"><a href="https://calendly.com/mezascholars2025/freeconsult" target="_blank" class="cta-link" id="t-rx-cta" data-placement="results">Reservar Mi Llamada Gratis de 15 Min →</a></div>
+      <div class="rx-cta"><a href="/book/" class="cta-link" id="t-rx-cta" data-placement="results">Reservar Mi Llamada Gratis de 15 Min →</a></div>
     </div>
 
     <!-- 3. TEAM -->
@@ -2472,7 +2472,7 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
       <div class="price-roi" id="t-pr-roi">Bright Futures paga hasta <strong>$25,000</strong>. El programa 1 a 1 cuesta menos del 6% de eso.</div>
       <div class="price-unsure">
         <p id="t-pr-unsure"><strong>¿No sabes cuál te conviene?</strong> Reserva una llamada gratis de 15 minutos. Revisamos el puntaje de tu hijo/a y te decimos cuál programa es el correcto, o si ninguno lo es.</p>
-        <a href="https://calendly.com/mezascholars2025/freeconsult" target="_blank" class="cta-link" id="t-pr-cta" data-placement="pricing">Reservar Mi Llamada Gratis de 15 Min →</a>
+        <a href="/book/" class="cta-link" id="t-pr-cta" data-placement="pricing">Reservar Mi Llamada Gratis de 15 Min →</a>
       </div>
     </div>
 
@@ -2509,7 +2509,7 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
         <li><span class="check">✓</span><span class="stack-text" id="t-stack-3">Plan de Acción de la Primera Semana — los primeros pasos exactos de tu hijo/a</span></li>
       </ul>
       <div class="guarantee-mini" id="t-guarantee-mini">Si tu hijo/a no alcanza su meta, sigo trabajando con él/ella sin costo adicional.</div>
-      <a href="https://calendly.com/mezascholars2025/freeconsult" target="_blank" class="cta-link" id="t-cta-btn" data-placement="offer">Reservar Mi Llamada Gratis de 15 Min →</a>
+      <a href="/book/" class="cta-link" id="t-cta-btn" data-placement="offer">Reservar Mi Llamada Gratis de 15 Min →</a>
       <a href="/?view=calc" class="btn-outline-light" id="t-cta-calc">Calcula qué tan lejos está tu hijo/a de Bright Futures</a>
       <a href="tel:+17542524418" class="cta-phone" id="t-cta-phone">¿Prefieres hablar? Llama al (754) 252-4418</a>
       <div class="cta-microcopy light" id="t-cta-micro">Llamada gratis de 15 minutos. Sin presión, solo un plan claro.</div>
@@ -2566,7 +2566,7 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
 </footer>
 
 <div class="sticky-cta" id="sticky-cta">
-  <a href="https://calendly.com/mezascholars2025/freeconsult" target="_blank" class="sticky-cta-btn" id="t-sticky-cta-btn" data-placement="sticky">Reservar Llamada Gratis →</a>
+  <a href="/book/" class="sticky-cta-btn" id="t-sticky-cta-btn" data-placement="sticky">Reservar Llamada Gratis →</a>
 </div>
 
 <script>
@@ -3896,60 +3896,37 @@ function renderFaq(c) {
 // Requires the Meta Pixel (fbq), already loaded at the top of the page.
 // ============================================================
 (function metaCalendlyBridge() {
-  function getParam(name) {
-    return new URLSearchParams(window.location.search).get(name);
+  // Every "Book my free call" button now opens our own booking page (/book/),
+  // which embeds the Calendly calendar in the site's design. The booking page
+  // turns fbclid / gclid / utm_* into Calendly UTMs and sends confirmed
+  // bookings to gracias.html (Schedule + Google Ads conversions), so here we
+  // only pass the ad params and language along and keep the mid-funnel event.
+  function bookHref() {
+    var p = new URLSearchParams(window.location.search);
+    p.delete('view');
+    p.set('lang', (typeof lang !== 'undefined' ? lang : 'es'));
+    return '/book/?' + p.toString();
   }
-  function getFbp() {
-    const m = document.cookie.match(/(?:^|;\s*)_fbp=([^;]+)/);
-    return m ? m[1] : null;
-  }
-  const fbclid = getParam('fbclid');
-  const gclid = getParam('gclid');   // Google Ads click id (auto-tagging)
-  const fbp = getFbp();
 
-  // Find every Calendly booking link on the page (all CTAs, current and future).
-  const calendlyLinks = document.querySelectorAll('a[href*="calendly.com/mezascholars2025"]');
+  // Every booking button on the page (all CTAs).
+  const calendlyLinks = document.querySelectorAll('a[href^="/book/"], a[href*="calendly.com/mezascholars2025"]');
 
   calendlyLinks.forEach(function (link) {
-    // Append the ad-click id + browser id as UTM params so the click survives
-    // the jump to calendly.com (Calendly reads UTMs, not fbclid directly).
-    try {
-      const url = new URL(link.href);
-      if (fbclid) url.searchParams.set('utm_source', 'facebook');
-      if (fbclid) url.searchParams.set('utm_medium', 'paid');
-      if (fbclid) url.searchParams.set('utm_content', fbclid);   // the ad-click id
-      // Google Ads click: label it so Calendly and gracias.html show "google"
-      if (gclid && !fbclid) {
-        url.searchParams.set('utm_source', 'google');
-        url.searchParams.set('utm_medium', 'cpc');
-        url.searchParams.set('utm_content', gclid);
-      }
-      if (fbp)    url.searchParams.set('utm_term', fbp);         // the browser id
-      link.href = url.toString();
-    } catch (e) {}
+    link.href = bookHref();
+    link.removeAttribute('target');   // same tab: no new window to lose
+    link.classList.add('book-link');
 
-    // Fire a custom event the instant a booking button is tapped, on your own
-    // domain, before the user leaves. Reliable mid-funnel signal + lets you
-    // measure click-to-book drop-off.
-    link.addEventListener('click', function () {
-      // Tell Calendly (and from there the thank-you page) which language the
-      // parent was reading, so gracias.html opens in the same language.
-      try {
-        const u = new URL(link.href);
-        const pageLang = (typeof lang !== 'undefined' ? lang : 'es');
-        u.searchParams.set('utm_campaign', 'lang_' + pageLang);
-        // English page -> English consult event; Spanish page -> Spanish one.
-        // Both use the same "Working hours" availability in Calendly.
-        if (/\/(freeconsult|meza-scholars-free-consultation-english)\/?$/.test(u.pathname)) {
-          u.pathname = pageLang === 'en'
-            ? '/mezascholars2025/meza-scholars-free-consultation-english'
-            : '/mezascholars2025/freeconsult';
-        }
-        link.href = u.toString();
-      } catch (e) {}
+    // Fire a custom event the instant a booking button is tapped.
+    // The Spanish campaign optimizes for this event, so it must keep firing.
+    link.addEventListener('click', function (e) {
+      link.href = bookHref();         // pick up a language switch made after load
       if (typeof fbq === 'function') {
         fbq('trackCustom', 'ClickedBookingLink', { placement: link.dataset.placement || 'other' });
       }
+      // Same-tab link: give the pixel a moment to send before the page changes.
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+      e.preventDefault();
+      setTimeout(function () { window.location.href = link.href; }, 200);
     });
   });
 })();
