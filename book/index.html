@@ -399,7 +399,9 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
     var ev = e.data.event;
     if (!calAlive) { calAlive = true; $('cal-slow').classList.remove('show'); }
 
-    if (ev === 'calendly.date_and_time_selected' && !sentTime) {
+    var isTest = false;
+    try { isTest = localStorage.getItem('ms_test') === '1'; } catch (err) {}
+    if (ev === 'calendly.date_and_time_selected' && !sentTime && !isTest) {
       sentTime = true;
       if (typeof fbq === 'function') fbq('trackCustom', 'SelectedTime', { lang: lang, source: utm.utm_source || 'direct' });
       if (typeof gtag === 'function') gtag('event', 'consult_time_selected', { lang: lang });

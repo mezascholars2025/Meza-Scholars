@@ -68,6 +68,11 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
   var already = false;
   try { already = sessionStorage.getItem(key) === '1'; } catch (e) {}
   if (already) return;
+  // Internal test bookings: a browser flagged with localStorage ms_test=1
+  // never sends Schedule / Google Ads conversions, so tests don't train the ads.
+  var isTest = false;
+  try { isTest = localStorage.getItem('ms_test') === '1'; } catch (e) {}
+  if (isTest) { try { console.log('[ms] test browser: booking tracking skipped'); } catch (e) {} return; }
 
   var src = params.get('utm_source') || 'direct';
   if (typeof fbq === 'function') {
