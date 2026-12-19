@@ -62,7 +62,9 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
 // ============================================================
 (function bookingConfirmed() {
   var params = new URLSearchParams(window.location.search);
-  var key = 'ms_booked_' + (params.get('event_start_time') || params.get('invitee_email') || 'x');
+  // invitee_uuid comes from both Calendly's redirect and the /book/ embed's own
+  // redirect, so a booking counts once even if both land here in the same tab.
+  var key = 'ms_booked_' + (params.get('invitee_uuid') || params.get('event_start_time') || params.get('invitee_email') || 'x');
   var already = false;
   try { already = sessionStorage.getItem(key) === '1'; } catch (e) {}
   if (already) return;

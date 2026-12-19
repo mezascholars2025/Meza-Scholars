@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+// ?lang=en: mark the page English right away so Spanish text never flashes.
+(function () {
+  try {
+    if ((new URLSearchParams(location.search).get('lang') || '').toLowerCase() === 'en') {
+      document.documentElement.lang = 'en';
+    }
+  } catch (e) {}
+})();
+</script>
+<title>Reserva tu llamada gratis | Meza Scholars</title>
+<meta name="description" content="Book a free 15-minute call with Meza Scholars. Find the exact SAT score your student needs for Bright Futures and leave with a clear plan. English or Spanish.">
+<link rel="canonical" href="https://calculator.mezascholars.com/book/">
+<link rel="icon" href="/favicon.ico">
+
+<!-- Meta Pixel Code (same pixel as index.html) -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1979333789636738');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+
+<!-- Microsoft Clarity -->
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "xzc3h481kq");
+</script>
+<!-- End Microsoft Clarity -->
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FTS5MKYBQE"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-FTS5MKYBQE');
+  gtag('config', 'AW-18621204821');
+</script>
+<!-- End Google tag -->
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #1E3D73;
+    --blue: #2A5298;
+    --ink: #15263F;
+    --muted: #5C6E92;
+    --line: #D5E1F6;
+    --tint: #F3F7FD;
+    --gold: #FFD24A;
+    --gold-dark: #C2941A;
+    --green: #16A34A;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #ffffff;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  a { color: var(--blue); }
+
+  /* ---- header (matches the main site) ---- */
+  .announce { display: block; background: var(--navy); color: #fff; text-decoration: none; font-size: 12px; font-weight: 600; text-align: center; padding: 7px 14px; }
+  .announce strong { color: var(--gold); font-weight: 800; }
+  .site-header { position: sticky; top: 0; z-index: 50; background: #fff; border-bottom: 1px solid var(--line); box-shadow: 0 1px 8px rgba(42,82,152,0.05); }
+  .site-header-inner { max-width: 1080px; margin: 0 auto; padding: 8px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .site-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; min-width: 0; }
+  .brand-logo { width: 42px; height: 42px; object-fit: contain; flex-shrink: 0; }
+  .brand-text { display: flex; flex-direction: column; gap: 1px; }
+  .brand-name { font-size: 15px; font-weight: 800; color: var(--blue); letter-spacing: 0.03em; text-transform: uppercase; line-height: 1.1; }
+  .brand-tagline { font-size: 10.5px; color: #8090AE; letter-spacing: 0.02em; }
+  .header-right { display: flex; align-items: center; gap: 10px; }
+  .lang-toggle { display: flex; background: #E9EFFA; border-radius: 99px; overflow: hidden; border: 1px solid var(--line); }
+  .lang-toggle button { border: 0; background: transparent; font: inherit; font-size: 12px; font-weight: 800; color: var(--muted); padding: 6px 11px; cursor: pointer; }
+  .lang-toggle button.active { background: var(--blue); color: #fff; }
+  .head-phone { display: inline-flex; align-items: center; gap: 6px; color: var(--blue); text-decoration: none; font-size: 13px; font-weight: 700; border: 1px solid var(--line); border-radius: 99px; padding: 6px 10px; }
+  @media (max-width: 520px) { .head-phone-num { display: none; } }
+
+  /* ---- intro band ---- */
+  .intro { background: var(--tint); border-bottom: 1px solid var(--line); }
+  .intro-inner { max-width: 1080px; margin: 0 auto; padding: 26px 16px 22px; display: grid; gap: 18px; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: var(--blue); text-decoration: none; }
+  .eyebrow .stars { color: #F5B301; letter-spacing: 1px; }
+  h1 { font-size: 28px; line-height: 1.2; font-weight: 800; color: var(--ink); letter-spacing: -0.01em; margin-top: 6px; }
+  h1 .accent { color: var(--blue); }
+  .sub { font-size: 15px; color: #33456B; margin-top: 8px; max-width: 560px; }
+  .checks { list-style: none; display: grid; gap: 8px; margin-top: 14px; }
+  .checks li { position: relative; padding-left: 28px; font-size: 14.5px; color: var(--ink); font-weight: 600; }
+  .checks li::before { content: ""; position: absolute; left: 0; top: 2px; width: 19px; height: 19px; border-radius: 50%; background: #E9F8EF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316A34A' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center/11px no-repeat; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .stat { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 8px; text-align: center; }
+  .stat-num { font-size: 22px; font-weight: 800; color: var(--navy); line-height: 1.1; }
+  .stat:nth-child(2) .stat-num { color: var(--green); }
+  .stat-lbl { font-size: 11.5px; color: var(--muted); font-weight: 600; margin-top: 3px; }
+  .stat-note { font-size: 11px; color: #8090AE; margin-top: 6px; }
+  @media (min-width: 900px) {
+    .intro-inner { grid-template-columns: 1.25fr 1fr; align-items: center; gap: 36px; padding: 34px 16px 30px; }
+    h1 { font-size: 34px; }
+  }
+
+  /* ---- calendar ---- */
+  .cal-wrap { max-width: 1080px; margin: 0 auto; padding: 20px 12px 8px; }
+  .cal-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 0 4px 10px; flex-wrap: wrap; }
+  .cal-title { font-size: 18px; font-weight: 800; color: var(--ink); }
+  .cal-hint { font-size: 12.5px; color: var(--muted); }
+  .cal-card { border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: 0 6px 24px rgba(30,61,115,0.07); background: #fff; }
+  #calendly-embed { min-width: 320px; height: 720px; }
+  .cal-loading { padding: 40px 16px; text-align: center; color: var(--muted); font-size: 14px; }
+  .cal-fallback { font-size: 12.5px; color: var(--muted); text-align: center; padding: 10px 8px 0; }
+
+  /* ---- trust ---- */
+  .trust { max-width: 1080px; margin: 0 auto; padding: 22px 16px 34px; display: grid; gap: 16px; }
+  .guar { display: flex; gap: 12px; align-items: flex-start; background: #FFF9E6; border: 1px solid #F3DFA2; border-radius: 14px; padding: 14px 16px; }
+  .guar svg { flex-shrink: 0; color: var(--gold-dark); margin-top: 2px; }
+  .guar strong { display: block; color: var(--ink); font-size: 14.5px; }
+  .guar span { font-size: 13px; color: #5B4A17; }
+  .logos-title { font-size: 12px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); text-align: center; }
+  .logos { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px 22px; margin-top: 10px; }
+  .logos img { height: 40px; width: auto; object-fit: contain; }
+  .help { text-align: center; font-size: 13.5px; color: #33456B; }
+  .help a { font-weight: 700; text-decoration: none; }
+  @media (min-width: 900px) { .trust { grid-template-columns: 1fr 1.4fr; align-items: center; } .help { grid-column: 1 / -1; } }
+
+  /* ---- footer ---- */
+  .site-footer { background: var(--navy); color: rgba(255,255,255,0.78); font-size: 12px; }
+  .site-footer-inner { max-width: 1080px; margin: 0 auto; padding: 22px 16px; display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: space-between; }
+  .site-footer a { color: rgba(255,255,255,0.85); }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <a class="announce" href="/" id="announce"><span id="t-announce">Próximo SAT: <strong>6 mar</strong> · Inscripciones abiertas: ciclo dic–feb</span></a>
+  <div class="site-header-inner">
+    <a class="site-brand" href="/" id="home-link">
+      <img src="/logo.png" alt="Meza Scholars" class="brand-logo" onerror="this.style.display='none'">
+      <div class="brand-text">
+        <span class="brand-name">Meza Scholars</span>
+        <span class="brand-tagline" id="t-tagline">Tutoría SAT · Florida</span>
+      </div>
+    </a>
+    <div class="header-right">
+      <div class="lang-toggle" role="group" aria-label="Idioma / Language">
+        <button type="button" data-lang="en">EN</button>
+        <button type="button" data-lang="es">ES</button>
+      </div>
+      <a href="tel:+17542524418" class="head-phone" id="head-phone" aria-label="Llamar al (754) 252-4418"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span class="head-phone-num">(754) 252-4418</span></a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="intro">
+    <div class="intro-inner">
+      <div>
+        <a class="eyebrow" href="https://share.google/BMRveje0wVGbqIEv4" target="_blank" rel="noopener"><span class="stars">★★★★★</span> <span id="t-rating">5.0 en Google</span></a>
+        <h1 id="t-h1">Reserva tu llamada <span class="accent">gratis de 15 minutos</span></h1>
+        <p class="sub" id="t-sub">Sin presión: te irás con un plan claro para el SAT de tu hijo/a, trabajemos juntos o no.</p>
+        <ul class="checks" id="t-checks">
+          <li>El puntaje exacto que necesita para su universidad soñada y Bright Futures</li>
+          <li>Un plan claro para llegar a ese puntaje</li>
+          <li>Respuestas sobre nuestros programas, precios y garantía</li>
+        </ul>
+      </div>
+      <div>
+        <div class="stats">
+          <div class="stat"><div class="stat-num">+180</div><div class="stat-lbl" id="t-stat1">Puntos promedio</div></div>
+          <div class="stat"><div class="stat-num">$24K</div><div class="stat-lbl" id="t-stat2">Beca promedio</div></div>
+          <div class="stat"><div class="stat-num">Top 1%</div><div class="stat-lbl" id="t-stat3">Tutores</div></div>
+        </div>
+        <p class="stat-note" id="t-stat-note">+180: aumento promedio de todos los estudiantes de Meza Scholars.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cal-wrap" aria-labelledby="t-cal-title">
+    <div class="cal-head">
+      <h2 class="cal-title" id="t-cal-title">Elige un día y una hora</h2>
+      <span class="cal-hint" id="t-cal-hint">Llamada por Zoom · Recibirás la confirmación por correo</span>
+    </div>
+    <div class="cal-card">
+      <div id="calendly-embed"><div class="cal-loading" id="t-loading">Cargando el calendario…</div></div>
+    </div>
+    <p class="cal-fallback" id="t-fallback">¿El calendario no carga? <a id="fallback-link" href="https://calendly.com/mezascholars2025/freeconsult" target="_blank" rel="noopener">Ábrelo aquí</a> o llámanos al <a href="tel:+17542524418">(754) 252-4418</a>.</p>
+  </section>
+
+  <section class="trust">
+    <div class="guar">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+      <div>
+        <strong id="t-guar-title">Garantía del Puntaje Bright Futures</strong>
+        <span id="t-guar-text">En el programa 1 a 1 de 10 semanas: si tu hijo/a no alcanza su meta, seguimos trabajando con él/ella sin costo adicional. <a href="/#sec-garantia" id="guar-link">Aplican condiciones</a>.</span>
+      </div>
+    </div>
+    <div>
+      <p class="logos-title" id="t-logos-title">Nuestros estudiantes han sido admitidos en</p>
+      <div class="logos">
+        <img src="/logos/uf-mark.png?v=1" alt="University of Florida">
+        <img src="/logos/harvard-mark.png" alt="Harvard University">
+        <img src="/logos/jhu-shield.png" alt="Johns Hopkins University">
+        <img src="/logos/fsu-mark.png?v=1" alt="Florida State University">
+        <img src="/logos/ucf-mark.png?v=1" alt="University of Central Florida">
+        <img src="/logos/miami-mark.png?v=1" alt="University of Miami">
+      </div>
+    </div>
+    <p class="help" id="t-help">¿Preguntas antes de reservar? Llámanos o escríbenos al <a href="tel:+17542524418">(754) 252-4418</a>.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <span>© 2026 Meza Scholars LLC · Florida</span>
+    <span><a href="/privacy.html" id="t-privacy">Privacidad</a> · <a href="/terms.html" id="t-terms">Términos</a></span>
+  </div>
+</footer>
+
+<script>
+// ============================================================
+// BOOKING PAGE: language, embedded Calendly, tracking
+// - Shows the English or Spanish consult calendar to match ?lang=.
+// - Carries ad attribution (fbclid / gclid / utm_*) into Calendly as UTMs,
+//   the same way the main site's booking links do.
+// - Fires "SelectedTime" when a parent picks a time, and on a confirmed
+//   booking sends them to gracias.html, which fires the Schedule (Meta)
+//   and Google Ads conversions. Calendly's own redirect still works too.
+// ============================================================
+(function () {
+  var params = new URLSearchParams(location.search);
+  var lang = (params.get('lang') || '').toLowerCase() === 'en' ? 'en' : 'es';
+
+  var T = {
+    es: {
+      title: 'Reserva tu llamada gratis | Meza Scholars',
+      announce: 'Próximo SAT: <strong>6 mar</strong> · Inscripciones abiertas: ciclo dic–feb',
+      tagline: 'Tutoría SAT · Florida',
+      rating: '5.0 en Google',
+      h1: 'Reserva tu llamada <span class="accent">gratis de 15 minutos</span>',
+      sub: 'Sin presión: te irás con un plan claro para el SAT de tu hijo/a, trabajemos juntos o no.',
+      checks: ['El puntaje exacto que necesita para su universidad soñada y Bright Futures', 'Un plan claro para llegar a ese puntaje', 'Respuestas sobre nuestros programas, precios y garantía'],
+      stat1: 'Puntos promedio', stat2: 'Beca promedio', stat3: 'Tutores',
+      statNote: '+180: aumento promedio de todos los estudiantes de Meza Scholars.',
+      calTitle: 'Elige un día y una hora',
+      calHint: 'Llamada por Zoom · Recibirás la confirmación por correo',
+      loading: 'Cargando el calendario…',
+      fallback: '¿El calendario no carga? <a id="fallback-link" href="#" target="_blank" rel="noopener">Ábrelo aquí</a> o llámanos al <a href="tel:+17542524418">(754) 252-4418</a>.',
+      guarTitle: 'Garantía del Puntaje Bright Futures',
+      guarText: 'En el programa 1 a 1 de 10 semanas: si tu hijo/a no alcanza su meta, seguimos trabajando con él/ella sin costo adicional. <a href="/#sec-garantia" id="guar-link">Aplican condiciones</a>.',
+      logosTitle: 'Nuestros estudiantes han sido admitidos en',
+      help: '¿Preguntas antes de reservar? Llámanos o escríbenos al <a href="tel:+17542524418">(754) 252-4418</a>.',
+      phoneAria: 'Llamar al (754) 252-4418',
+      privacy: 'Privacidad', terms: 'Términos'
+    },
+    en: {
+      title: 'Book your free call | Meza Scholars',
+      announce: 'Next SAT: <strong>Mar 6</strong> · Now enrolling: Dec–Feb cohort',
+      tagline: 'SAT Tutoring · Florida',
+      rating: '5.0 Google rating',
+      h1: 'Book your free <span class="accent">15-minute call</span>',
+      sub: 'No pressure: you\u2019ll leave with a clear plan for your student\u2019s SAT score, whether or not we work together.',
+      checks: ['The exact score your student needs for their dream school and Bright Futures', 'A clear plan to reach that score', 'Answers about our programs, pricing and guarantee'],
+      stat1: 'Avg point gain', stat2: 'Avg scholarship', stat3: 'Tutors',
+      statNote: '+180: average point increase across all Meza Scholars students.',
+      calTitle: 'Pick a day and time',
+      calHint: 'Zoom call · You\u2019ll get a confirmation by email',
+      loading: 'Loading the calendar…',
+      fallback: 'Calendar not loading? <a id="fallback-link" href="#" target="_blank" rel="noopener">Open it here</a> or call us at <a href="tel:+17542524418">(754) 252-4418</a>.',
+      guarTitle: 'Bright Futures Score Guarantee',
+      guarText: 'On the 10-week 1-on-1 program: if your student doesn\u2019t reach their goal, we keep working with them at no extra cost. <a href="/#sec-garantia" id="guar-link">Conditions apply</a>.',
+      logosTitle: 'Our students have been admitted to',
+      help: 'Questions before you book? Call or text us at <a href="tel:+17542524418">(754) 252-4418</a>.',
+      phoneAria: 'Call (754) 252-4418',
+      privacy: 'Privacy', terms: 'Terms'
+    }
+  };
+  var c = T[lang];
+
+  // ---- apply language ----
+  function $(id) { return document.getElementById(id); }
+  document.documentElement.lang = lang;
+  document.title = c.title;
+  $('t-announce').innerHTML = c.announce;
+  $('t-tagline').textContent = c.tagline;
+  $('t-rating').textContent = c.rating;
+  $('t-h1').innerHTML = c.h1;
+  $('t-sub').textContent = c.sub;
+  $('t-checks').innerHTML = c.checks.map(function (x) { return '<li>' + x + '</li>'; }).join('');
+  $('t-stat1').textContent = c.stat1; $('t-stat2').textContent = c.stat2; $('t-stat3').textContent = c.stat3;
+  $('t-stat-note').textContent = c.statNote;
+  $('t-cal-title').textContent = c.calTitle;
+  $('t-cal-hint').textContent = c.calHint;
+  $('t-loading').textContent = c.loading;
+  $('t-fallback').innerHTML = c.fallback;
+  $('t-guar-title').textContent = c.guarTitle;
+  $('t-guar-text').innerHTML = c.guarText;
+  $('t-logos-title').textContent = c.logosTitle;
+  $('t-help').innerHTML = c.help;
+  $('head-phone').setAttribute('aria-label', c.phoneAria);
+  $('t-privacy').textContent = c.privacy; $('t-terms').textContent = c.terms;
+
+  // Language buttons reload the page in the other language, keeping ad params.
+  document.querySelectorAll('.lang-toggle button').forEach(function (b) {
+    if (b.dataset.lang === lang) b.classList.add('active');
+    b.addEventListener('click', function () {
+      if (b.dataset.lang === lang) return;
+      var p = new URLSearchParams(location.search);
+      p.set('lang', b.dataset.lang);
+      location.search = p.toString();
+    });
+  });
+
+  // Links back to the home page keep the language and ad params.
+  var homeParams = new URLSearchParams(location.search);
+  homeParams.set('lang', lang);
+  var homeHref = '/?' + homeParams.toString();
+  $('home-link').href = homeHref;
+  $('announce').href = homeHref + '#sec-precios';
+  var gl = $('guar-link'); if (gl) gl.href = homeHref + '#sec-garantia';
+
+  // ---- attribution, same rules as the main site's booking links ----
+  function cookie(name) {
+    var m = document.cookie.match(new RegExp('(?:^|;\\s*)' + name + '=([^;]+)'));
+    return m ? m[1] : null;
+  }
+  var fbclid = params.get('fbclid');
+  var gclid = params.get('gclid');
+  var utm = {
+    utm_source: params.get('utm_source') || '',
+    utm_medium: params.get('utm_medium') || '',
+    utm_content: params.get('utm_content') || '',
+    utm_term: params.get('utm_term') || ''
+  };
+  if (fbclid) { utm.utm_source = 'facebook'; utm.utm_medium = 'paid'; utm.utm_content = fbclid; }
+  else if (gclid) { utm.utm_source = 'google'; utm.utm_medium = 'cpc'; utm.utm_content = gclid; }
+  var fbp = cookie('_fbp');
+  if (fbp && !utm.utm_term) utm.utm_term = fbp;
+  utm.utm_campaign = 'lang_' + lang;
+
+  var slug = lang === 'en' ? 'meza-scholars-free-consultation-english' : 'freeconsult';
+  var calUrl = new URL('https://calendly.com/mezascholars2025/' + slug);
+  calUrl.searchParams.set('hide_gdpr_banner', '1');
+  calUrl.searchParams.set('primary_color', '2a5298');
+  Object.keys(utm).forEach(function (k) { if (utm[k]) calUrl.searchParams.set(k, utm[k]); });
+
+  // Fallback link opens the same calendar directly.
+  var fb = $('fallback-link'); if (fb) fb.href = calUrl.toString();
+
+  // ---- load Calendly's embed script, then the inline calendar ----
+  var css = document.createElement('link');
+  css.rel = 'stylesheet'; css.href = 'https://assets.calendly.com/assets/external/widget.css';
+  document.head.appendChild(css);
+  var s = document.createElement('script');
+  s.src = 'https://assets.calendly.com/assets/external/widget.js';
+  s.async = true;
+  s.onload = function () {
+    var box = $('calendly-embed');
+    box.innerHTML = '';
+    Calendly.initInlineWidget({ url: calUrl.toString(), parentElement: box, resize: true });
+  };
+  document.body.appendChild(s);
+
+  // ---- tracking: Calendly tells this page what happens inside the calendar ----
+  var sentTime = false, sentBooked = false;
+  window.addEventListener('message', function (e) {
+    if (e.origin !== 'https://calendly.com' || !e.data || typeof e.data.event !== 'string') return;
+    var ev = e.data.event;
+
+    if (ev === 'calendly.date_and_time_selected' && !sentTime) {
+      sentTime = true;
+      if (typeof fbq === 'function') fbq('trackCustom', 'SelectedTime', { lang: lang, source: utm.utm_source || 'direct' });
+      if (typeof gtag === 'function') gtag('event', 'consult_time_selected', { lang: lang });
+      if (typeof clarity === 'function') clarity('set', 'time_selected', 'yes');
+    }
+
+    if (ev === 'calendly.event_scheduled' && !sentBooked) {
+      sentBooked = true;
+      // Send the parent to the thank-you page, which fires the booking
+      // conversions. Calendly may redirect there itself first; either way
+      // the conversion fires once on gracias.html.
+      var p = e.data.payload || {};
+      var g = new URLSearchParams();
+      Object.keys(utm).forEach(function (k) { if (utm[k]) g.set(k, utm[k]); });
+      try { if (p.event && p.event.uri) g.set('event_uri', p.event.uri.split('/').pop()); } catch (err) {}
+      try { if (p.invitee && p.invitee.uri) g.set('invitee_uuid', p.invitee.uri.split('/').pop()); } catch (err) {}
+      g.set('via', 'embed');
+      setTimeout(function () { location.href = '/gracias.html?' + g.toString(); }, 1200);
+    }
+  });
+})();
+</script>
+</body>
+</html>
