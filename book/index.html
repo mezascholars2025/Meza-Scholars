@@ -128,6 +128,9 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
   #calendly-embed { min-width: 320px; min-height: 690px; }
   #calendly-embed iframe { min-height: 690px; }
   .cal-loading { padding: 40px 16px; text-align: center; color: var(--muted); font-size: 14px; }
+  .cal-slow { display: none; text-align: center; padding: 10px 8px 4px; }
+  .cal-slow.show { display: block; }
+  .cal-slow a { display: inline-block; background: var(--gold); color: var(--navy); font-weight: 800; font-size: 15px; padding: 13px 22px; border-radius: 8px; text-decoration: none; }
   .cal-fallback { font-size: 12.5px; color: var(--muted); text-align: center; padding: 10px 8px 0; }
 
   /* ---- trust ---- */
@@ -203,6 +206,7 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
     <div class="cal-card">
       <div id="calendly-embed"><div class="cal-loading" id="t-loading">Cargando el calendario…</div></div>
     </div>
+    <div class="cal-slow" id="cal-slow"><a id="slow-link" href="https://calendly.com/mezascholars2025/freeconsult" target="_blank" rel="noopener">Abrir el calendario →</a></div>
     <p class="cal-fallback" id="t-fallback">¿El calendario no carga? <a id="fallback-link" href="https://calendly.com/mezascholars2025/freeconsult" target="_blank" rel="noopener">Ábrelo aquí</a> o llámanos al <a href="tel:+17542524418">(754) 252-4418</a>.</p>
   </section>
 
@@ -264,6 +268,7 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
       calTitle: 'Elige un día y una hora',
       calHint: 'Llamada por Zoom · Recibirás la confirmación por correo',
       loading: 'Cargando el calendario…',
+      slow: 'Abrir el calendario →',
       fallback: '¿El calendario no carga? <a id="fallback-link" href="#" target="_blank" rel="noopener">Ábrelo aquí</a> o llámanos al <a href="tel:+17542524418">(754) 252-4418</a>.',
       guarTitle: 'Garantía del Puntaje Bright Futures',
       guarText: 'En el programa 1 a 1 de 10 semanas: si tu hijo/a no alcanza su meta, seguimos trabajando con él/ella sin costo adicional. <a href="/#sec-garantia" id="guar-link">Aplican condiciones</a>.',
@@ -285,6 +290,7 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
       calTitle: 'Pick a day and time',
       calHint: 'Zoom call · You\u2019ll get a confirmation by email',
       loading: 'Loading the calendar…',
+      slow: 'Open the calendar →',
       fallback: 'Calendar not loading? <a id="fallback-link" href="#" target="_blank" rel="noopener">Open it here</a> or call us at <a href="tel:+17542524418">(754) 252-4418</a>.',
       guarTitle: 'Bright Futures Score Guarantee',
       guarText: 'On the 10-week 1-on-1 program: if your student doesn\u2019t reach their goal, we keep working with them at no extra cost. <a href="/#sec-garantia" id="guar-link">Conditions apply</a>.',
@@ -366,6 +372,11 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
 
   // Fallback link opens the same calendar directly.
   var fb = $('fallback-link'); if (fb) fb.href = calUrl.toString();
+  var sl = $('slow-link'); sl.href = calUrl.toString(); sl.textContent = c.slow;
+  // If the calendar hasn't answered within 8 seconds (slow connection or a
+  // blocker), show a big button that opens the same calendar directly.
+  var calAlive = false;
+  setTimeout(function () { if (!calAlive) $('cal-slow').classList.add('show'); }, 8000);
 
   // ---- load Calendly's embed script, then the inline calendar ----
   var css = document.createElement('link');
@@ -386,6 +397,7 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
   window.addEventListener('message', function (e) {
     if (e.origin !== 'https://calendly.com' || !e.data || typeof e.data.event !== 'string') return;
     var ev = e.data.event;
+    if (!calAlive) { calAlive = true; $('cal-slow').classList.remove('show'); }
 
     if (ev === 'calendly.date_and_time_selected' && !sentTime) {
       sentTime = true;
