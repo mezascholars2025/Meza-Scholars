@@ -4,6 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>
+// ?mstest=1 marks this phone/browser as an internal tester (bookings won't be
+// sent to Meta or Google Ads); ?mstest=0 removes the mark.
+(function () { try { var m = new URLSearchParams(location.search).get('mstest');
+  if (m === '1') localStorage.setItem('ms_test', '1'); if (m === '0') localStorage.removeItem('ms_test'); } catch (e) {} })();
+
 // ?lang=en: mark the page English right away so Spanish text never flashes.
 (function () {
   try {
