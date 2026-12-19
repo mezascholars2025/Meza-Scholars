@@ -358,6 +358,7 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
   var slug = lang === 'en' ? 'meza-scholars-free-consultation-english' : 'freeconsult';
   var calUrl = new URL('https://calendly.com/mezascholars2025/' + slug);
   calUrl.searchParams.set('hide_gdpr_banner', '1');
+  calUrl.searchParams.set('hide_event_type_details', '1'); // this page already explains the call
   calUrl.searchParams.set('primary_color', '2a5298');
   Object.keys(utm).forEach(function (k) { if (utm[k]) calUrl.searchParams.set(k, utm[k]); });
 
