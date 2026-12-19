@@ -250,7 +250,8 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
 // BOOKING PAGE: language, embedded Calendly, tracking
 // - Shows the English or Spanish consult calendar to match ?lang=.
 // - Carries ad attribution (fbclid / gclid / utm_*) into Calendly as UTMs,
-//   the same way the main site's booking links do.
+//   the same way the main site's booking links do. For Meta ads,
+//   utm_content = ad name and utm_term = placement.
 // - Fires "SelectedTime" when a parent picks a time, and on a confirmed
 //   booking sends them to gracias.html, which fires the Schedule (Meta)
 //   and Google Ads conversions. Calendly's own redirect still works too.
@@ -362,8 +363,12 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
     utm_content: params.get('utm_content') || '',
     utm_term: params.get('utm_term') || ''
   };
-  if (fbclid) { utm.utm_source = 'facebook'; utm.utm_medium = 'paid'; utm.utm_content = fbclid; }
-  else if (gclid) { utm.utm_source = 'google'; utm.utm_medium = 'cpc'; utm.utm_content = gclid; }
+  // Ad-level detail (Dec 2026): Meta ads send utm_content={{ad.name}} and
+  // utm_term={{placement}} in their URL parameters, so each Calendly booking
+  // shows which ad and placement (Feed, Stories, Reels...) it came from.
+  // The click id / _fbp cookie are only fallbacks when those aren't sent.
+  if (fbclid) { utm.utm_source = 'facebook'; utm.utm_medium = 'paid'; if (!utm.utm_content) utm.utm_content = fbclid; }
+  else if (gclid) { utm.utm_source = 'google'; utm.utm_medium = 'cpc'; if (!utm.utm_content) utm.utm_content = gclid; }
   var fbp = cookie('_fbp');
   if (fbp && !utm.utm_term) utm.utm_term = fbp;
   utm.utm_campaign = 'lang_' + lang;
