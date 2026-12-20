@@ -1275,7 +1275,7 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
   @media (min-width: 900px) {
     .hero-band-inner { padding: 44px 24px 36px !important; }
     .hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; }
-    body.lang-en .hero-grid { grid-template-columns: 1fr; max-width: 760px; margin: 0 auto; }
+    body .hero-grid { grid-template-columns: 1fr; max-width: 760px; margin: 0 auto; }
     .hero-headline { font-size: 34px !important; }
     .hero-ctas { flex-direction: row; }
     .hero-ctas > * { flex: 1; }
@@ -1347,8 +1347,8 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
   @media (min-width: 900px) { #sec-equipo .team-member { padding: 22px 18px; } }
   /* English hero photo slot (shows once tutoring.jpg is added to the site) */
   .hero-photo-en { display: none; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 18px; border: 4px solid #ffffff; box-shadow: 0 8px 24px rgba(42,82,152,0.18); margin-bottom: 18px; }
-  body.lang-en .hero-photo-en.loaded { display: block; }
-  @media (min-width: 900px) { body.lang-en .hero-grid:has(.hero-photo-en.loaded) { grid-template-columns: 1.05fr 1fr; max-width: none; } }
+  body .hero-photo-en.loaded { display: block; }
+  @media (min-width: 900px) { body .hero-grid:has(.hero-photo-en.loaded) { grid-template-columns: 1.05fr 1fr; max-width: none; } }
 
 
   .head-phone { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 40px; min-width: 40px; border: 1px solid #D5E1F6; border-radius: 10px; color: #2A5298; text-decoration: none; font-weight: 700; font-size: 13px; background: #ffffff; }
@@ -1461,16 +1461,16 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
 
   /* Hero photo blends into the hero (no floating box) */
   @media (max-width: 899px) {
-    body.lang-en .hero-band-inner { padding-bottom: 0 !important; }
-    body.lang-en .hero-visual { margin: 0 -16px !important; }
+    body .hero-band-inner { padding-bottom: 0 !important; }
+    body .hero-visual { margin: 0 -16px !important; }
     .hero-photo-en { aspect-ratio: 5 / 4 !important; border-radius: 140px 0 0 0 !important; box-shadow: none !important; border: none !important; margin: 0 !important; display: none; }
-    body.lang-en .hero-photo-en.loaded { display: block !important; }
+    body .hero-photo-en.loaded { display: block !important; }
   }
   @media (min-width: 900px) {
-    body.lang-en .hero-band-inner { padding-top: 0 !important; padding-bottom: 0 !important; padding-right: 0 !important; max-width: none !important; }
-    body.lang-en .hero-grid:has(.hero-photo-en.loaded) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; gap: 56px !important; align-items: stretch !important; max-width: none !important; padding-left: max(24px, calc((100vw - 1080px) / 2)); }
-    body.lang-en .hero-grid:has(.hero-photo-en.loaded) .hero-text { padding: 64px 0 64px; align-self: center; }
-    body.lang-en .hero-visual { margin: 0 !important; display: flex; }
+    body .hero-band-inner { padding-top: 0 !important; padding-bottom: 0 !important; padding-right: 0 !important; max-width: none !important; }
+    body .hero-grid:has(.hero-photo-en.loaded) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; gap: 56px !important; align-items: stretch !important; max-width: none !important; padding-left: max(24px, calc((100vw - 1080px) / 2)); }
+    body .hero-grid:has(.hero-photo-en.loaded) .hero-text { padding: 64px 0 64px; align-self: center; }
+    body .hero-visual { margin: 0 !important; display: flex; }
     .hero-photo-en { width: 100%; height: 100% !important; min-height: 500px; aspect-ratio: auto !important; border-radius: 0 0 0 200px !important; box-shadow: none !important; border: none !important; margin: 0 !important; }
   }
 
@@ -1523,30 +1523,18 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
   }
 
 
-  /* ===== Spanish hero video blends into the hero (same style as the English photo) ===== */
-  body:not(.lang-en) #hero-cap { display: none !important; }
-  body:not(.lang-en) .hero-media { overflow: hidden; background: #15263F; }
-  body:not(.lang-en) .hero-media .hero-photo { border: none !important; border-radius: 0 !important; box-shadow: none !important; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; object-position: center 30%; }
-  body:not(.lang-en) .hero-media.no-thumb { border: none !important; box-shadow: none !important; }
-  body:not(.lang-en) .hero-video-frame { border: none !important; border-radius: 0 !important; box-shadow: none !important; }
-  body:not(.lang-en) .hero-play-tag { bottom: 18px; }
-  @media (max-width: 899px) {
-    body:not(.lang-en) .hero-band-inner { padding-bottom: 0 !important; }
-    body:not(.lang-en) .hero-visual { margin: 0 -16px !important; }
-    body:not(.lang-en) .hero-media { aspect-ratio: 16 / 10; border-radius: 140px 0 0 0 !important; }
-    body:not(.lang-en) .hero-media.no-thumb { aspect-ratio: 16 / 10; border-radius: 140px 0 0 0 !important; }
-    body:not(.lang-en) .hero-media.playing { aspect-ratio: 16 / 9; border-radius: 0 !important; }
-  }
-  @media (min-width: 900px) {
-    body:not(.lang-en) .hero-band-inner { padding-top: 0 !important; padding-bottom: 0 !important; padding-right: 0 !important; max-width: none !important; }
-    body:not(.lang-en) .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; gap: 56px !important; align-items: stretch !important; max-width: none !important; padding-left: max(24px, calc((100vw - 1080px) / 2)); }
-    body:not(.lang-en) .hero-grid .hero-text { padding: 64px 0; align-self: center; }
-    body:not(.lang-en) .hero-visual { margin: 0 !important; display: flex; align-items: center; }
-    body:not(.lang-en) .hero-media { width: 100%; height: 100%; min-height: 500px; border-radius: 0 0 0 200px !important; }
-    body:not(.lang-en) .hero-media.no-thumb { aspect-ratio: auto; border-radius: 0 0 0 200px !important; }
-    body:not(.lang-en) .hero-media.playing { height: auto; min-height: 0; aspect-ratio: 16 / 9; border-radius: 24px 0 0 24px !important; }
-    body:not(.lang-en) .hero-play { width: 92px; height: 92px; }
-  }
+  /* ===== Hero: Joshua's graduation photo in both languages; caption hidden ===== */
+  #hero-cap { display: none !important; }
+
+  /* ===== "Más información": Spanish intro video (moved out of the hero) ===== */
+  body.lang-en #sec-info, body.lang-en #t-nav-info { display: none !important; }
+  #sec-info .info-video { max-width: 720px; margin: 0 auto; }
+  #sec-info .hero-media { overflow: hidden; background: #15263F; border-radius: 18px; aspect-ratio: 16 / 9; box-shadow: 0 8px 24px rgba(42,82,152,0.18); }
+  #sec-info .hero-media .hero-photo { border: none !important; border-radius: 0 !important; box-shadow: none !important; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; object-position: center 30%; }
+  #sec-info .hero-media.no-thumb { border: none !important; aspect-ratio: 16 / 9; border-radius: 18px; }
+  #sec-info .hero-video-frame { border: none !important; border-radius: 0 !important; box-shadow: none !important; }
+  #sec-info .hero-play-tag { bottom: 18px; }
+  @media (min-width: 900px) { #sec-info .hero-play { width: 92px; height: 92px; } }
 
 
   /* How it works: a photo on each phase, 4 phases */
@@ -1876,6 +1864,7 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
       <a href="#sec-precios" class="nav-pill" id="t-nav-price">Precios</a>
       <a href="#sec-equipo" class="nav-pill" id="t-nav-team">Equipo</a>
       <a href="#sec-resultados" class="nav-pill" id="t-nav-results">Resultados</a>
+      <a href="#sec-info" class="nav-pill" id="t-nav-info">Más info</a>
             <a href="#sec-reservar" class="nav-pill nav-cta" id="t-nav-book">Reservar</a>
     </div>
   </nav>
@@ -1899,21 +1888,17 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
     </div>
 
     <!-- =============================================================
-         INTRO VIDEO: the thumbnail below is the video's own YouTube image
+         HERO PHOTO: Joshua's graduation photo (both languages).
+         The intro video now lives in the "Más información" section
+         (#sec-info, further down). Its notes:
+         INTRO VIDEO: the thumbnail is the video's own YouTube image
          (change the ID in both image links if you change the video).
          Paste your YouTube link between the quotes in
          data-youtube="..." below (any YouTube link format works).
          Leave it empty and the page just shows the photo, like before.
          ============================================================= -->
     <div class="hero-visual">
-    <img src="joshua-hero.jpg" alt="Meza Scholars student Joshua V. and a classmate at their high school graduation" class="hero-photo-en" onload="this.classList.add('loaded')" onerror="this.remove()">
-    <div class="hero-media" id="hero-media" data-youtube="https://youtu.be/wjyyWMHzyJc">
-      <img src="https://i.ytimg.com/vi/wjyyWMHzyJc/maxresdefault.jpg" alt="Video: cómo funciona Bright Futures" data-alt-es="Video: cómo funciona Bright Futures" data-alt-en="Video: how Bright Futures works" class="hero-photo" id="hero-photo" onload="if (this.naturalWidth &lt;= 120 &amp;&amp; this.src.indexOf('maxres') &gt; -1) this.src='https://i.ytimg.com/vi/wjyyWMHzyJc/hqdefault.jpg';" onerror="if (this.src.indexOf('hqdefault') === -1) { this.src='https://i.ytimg.com/vi/wjyyWMHzyJc/hqdefault.jpg'; } else { this.style.display='none'; this.parentNode.classList.add('no-thumb'); }">
-      <button type="button" class="hero-play" id="hero-play" aria-label="Ver video" data-aria-es="Ver video" data-aria-en="Watch video">
-        <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="#15263F"/></svg>
-      </button>
-      <span class="hero-play-tag" id="t-hero-play-tag">&#9654; Ver video &middot; 5 min</span>
-    </div>
+    <img src="joshua-hero.jpg" alt="Joshua V., estudiante de Meza Scholars, con un compañero en su graduación de la secundaria" class="hero-photo-en" onload="this.classList.add('loaded')" onerror="this.remove()">
     <div class="hero-photo-caption" id="hero-cap"><span id="t-hero-caption">Familias de Miami-Dade y Broward</span></div>
     </div>
 
@@ -2484,6 +2469,21 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
         <table class="cmp" id="t-cmp-table"></table>
       </div>
       <p class="cmp-note" id="t-cmp-note">Kaplan Standard SAT Tutoring (20 horas), Princeton Review SAT Comprehensive Tutoring (18 horas) y PrepScholar Full Tutoring Prep (18 horas), precio de lista en sus sitios web, verificado en dic. 2026; las promociones pueden bajarlo. Tutores con puntajes altos: Kaplan Premium SAT Tutoring y Princeton Review SAT 1500+ Tutoring. Kaplan, The Princeton Review y PrepScholar son marcas de sus dueños y no están afiliadas con Meza Scholars.</p>
+    </div>
+
+    <!-- 4b2. MORE INFO: Spanish intro video (moved from the hero; hidden in English) -->
+    <div class="section-gap panel band band-cream" id="sec-info">
+      <div class="section-eyebrow" id="t-info-eyebrow">Más información</div>
+      <h2 class="faq-title" id="t-info-title">Cómo funciona Bright Futures, en 5 minutos</h2>
+      <div class="info-video">
+        <div class="hero-media" id="hero-media" data-youtube="https://youtu.be/wjyyWMHzyJc">
+          <img src="https://i.ytimg.com/vi/wjyyWMHzyJc/maxresdefault.jpg" alt="Video: cómo funciona Bright Futures" data-alt-es="Video: cómo funciona Bright Futures" data-alt-en="Video: how Bright Futures works" class="hero-photo" id="hero-photo" onload="if (this.naturalWidth &lt;= 120 &amp;&amp; this.src.indexOf('maxres') &gt; -1) this.src='https://i.ytimg.com/vi/wjyyWMHzyJc/hqdefault.jpg';" onerror="if (this.src.indexOf('hqdefault') === -1) { this.src='https://i.ytimg.com/vi/wjyyWMHzyJc/hqdefault.jpg'; } else { this.style.display='none'; this.parentNode.classList.add('no-thumb'); }">
+          <button type="button" class="hero-play" id="hero-play" aria-label="Ver video" data-aria-es="Ver video" data-aria-en="Watch video">
+            <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="#15263F"/></svg>
+          </button>
+          <span class="hero-play-tag" id="t-hero-play-tag">&#9654; Ver video &middot; 5 min</span>
+        </div>
+      </div>
     </div>
 
     <!-- 4c. FAQ -->
