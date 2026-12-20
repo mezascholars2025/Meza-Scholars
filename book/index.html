@@ -109,8 +109,6 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
   h1 { font-size: 28px; line-height: 1.2; font-weight: 800; color: var(--ink); letter-spacing: -0.01em; margin-top: 6px; }
   h1 .accent { color: var(--blue); }
   .sub { font-size: 15px; color: #33456B; margin-top: 8px; max-width: 560px; }
-  .price-from { margin-top: 6px; font-size: 14px; font-weight: 700; color: var(--navy); }
-  .price-from strong { font-weight: 800; }
   .checks { list-style: none; display: grid; gap: 8px; margin-top: 14px; }
   .checks li { position: relative; padding-left: 28px; font-size: 14.5px; color: var(--ink); font-weight: 600; }
   .checks li::before { content: ""; position: absolute; left: 0; top: 2px; width: 19px; height: 19px; border-radius: 50%; background: #E9F8EF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316A34A' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center/11px no-repeat; }
@@ -206,8 +204,7 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
       <div>
         <a class="eyebrow" href="https://share.google/BMRveje0wVGbqIEv4" target="_blank" rel="noopener"><span class="stars">★★★★★</span> <span id="t-rating">5.0 en Google</span></a>
         <h1 id="t-h1">Reserva tu llamada <span class="accent">gratis de 15 minutos</span></h1>
-        <p class="sub" id="t-sub">Encontremos el programa ideal para tu hijo/a y el puntaje exacto que necesita para Bright Futures. Para familias listas para invertir en una preparación seria.</p>
-        <p class="price-from" id="t-price">Programas desde <strong>$800</strong></p>
+        <p class="sub" id="t-sub">Encontremos el programa ideal para tu hijo/a y el puntaje exacto que necesita para Bright Futures. Para familias listas para invertir en una preparación seria. Programas desde $800.</p>
         <ul class="checks" id="t-checks">
           <li>El puntaje exacto que necesita para su universidad soñada y Bright Futures</li>
           <li>Un plan claro para llegar a ese puntaje</li>
@@ -293,11 +290,10 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
       tagline: 'Tutoría SAT · Florida',
       rating: '5.0 en Google',
       h1: 'Reserva tu llamada <span class="accent">gratis de 15 minutos</span>',
-      sub: 'Encontremos el programa ideal para tu hijo/a y el puntaje exacto que necesita para Bright Futures. Para familias listas para invertir en una preparación seria.',
+      sub: 'Encontremos el programa ideal para tu hijo/a y el puntaje exacto que necesita para Bright Futures. Para familias listas para invertir en una preparación seria. Programas desde $800.',
       checks: ['El puntaje exacto que necesita para su universidad soñada y Bright Futures', 'Un plan claro para llegar a ese puntaje', 'Respuestas sobre nuestros programas, precios y garantía'],
       stat1: 'Puntos promedio', stat2: 'Beca promedio', stat3: 'Tutores',
       statNote: '+180: aumento promedio de todos los estudiantes de Meza Scholars.',
-      price: 'Programas desde <strong>$800</strong>',
       calTitle: 'Elige un día y una hora',
       afterTitle: 'En la llamada de 15 minutos:',
       calHint: 'Llamada por Zoom · Recibirás la confirmación por correo',
@@ -317,11 +313,10 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
       tagline: 'SAT Tutoring · Florida',
       rating: '5.0 Google rating',
       h1: 'Book your free <span class="accent">15-minute call</span>',
-      sub: 'Let\u2019s find the right program for your student and the exact score they need for Bright Futures. For families ready to invest in serious SAT prep.',
+      sub: 'Let\u2019s find the right program for your student and the exact score they need for Bright Futures. For families ready to invest in serious SAT prep. Programs from $800.',
       checks: ['The exact score your student needs for their dream school and Bright Futures', 'A clear plan to reach that score', 'Answers about our programs, pricing and guarantee'],
       stat1: 'Avg point gain', stat2: 'Avg scholarship', stat3: 'Tutors',
       statNote: '+180: average point increase across all Meza Scholars students.',
-      price: 'Programs from <strong>$800</strong>',
       calTitle: 'Pick a day and time',
       afterTitle: 'On the 15-minute call:',
       calHint: 'Zoom call · You\u2019ll get a confirmation by email',
@@ -347,7 +342,6 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
   $('t-rating').textContent = c.rating;
   $('t-h1').innerHTML = c.h1;
   $('t-sub').textContent = c.sub;
-  $('t-price').innerHTML = c.price;
   $('t-checks').innerHTML = c.checks.map(function (x) { return '<li>' + x + '</li>'; }).join('');
   $('t-stat1').textContent = c.stat1; $('t-stat2').textContent = c.stat2; $('t-stat3').textContent = c.stat3;
   $('t-stat-note').textContent = c.statNote;
