@@ -105,6 +105,8 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
   .intro { background: var(--tint); border-bottom: 1px solid var(--line); }
   .intro-inner { max-width: 1080px; margin: 0 auto; padding: 26px 16px 22px; display: grid; gap: 18px; }
   .eyebrow { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: var(--blue); text-decoration: none; }
+  .eyebrow-row { font-size: 13px; }
+  .fam { font-size: 13px; font-weight: 600; color: var(--muted); }
   .eyebrow .stars { color: #F5B301; letter-spacing: 1px; }
   h1 { font-size: 28px; line-height: 1.2; font-weight: 800; color: var(--ink); letter-spacing: -0.01em; margin-top: 6px; }
   h1 .accent { color: var(--blue); }
@@ -202,7 +204,7 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
   <section class="intro">
     <div class="intro-inner">
       <div>
-        <a class="eyebrow" href="https://share.google/BMRveje0wVGbqIEv4" target="_blank" rel="noopener"><span class="stars">★★★★★</span> <span id="t-rating">5.0 en Google</span></a>
+        <div class="eyebrow-row"><a class="eyebrow" href="https://share.google/BMRveje0wVGbqIEv4" target="_blank" rel="noopener"><span class="stars">★★★★★</span> <span id="t-rating">5.0 en Google</span></a><span class="fam" id="t-fam"> · más de 40 familias ayudadas</span></div>
         <h1 id="t-h1">Reserva tu llamada <span class="accent">gratis de 15 minutos</span></h1>
         <p class="sub" id="t-sub">Encontremos el programa ideal para tu hijo/a y el puntaje exacto que necesita para Bright Futures. Para familias listas para invertir y recibir de 20 a 25 veces más en becas. Programas desde $800.</p>
         <ul class="checks" id="t-checks">
@@ -289,6 +291,7 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
       announce: 'Próximo SAT: <strong>6 mar</strong> · Inscripciones abiertas: ciclo dic–feb',
       tagline: 'Tutoría SAT · Florida',
       rating: '5.0 en Google',
+      fam: ' · más de 40 familias ayudadas',
       h1: 'Reserva tu llamada <span class="accent">gratis de 15 minutos</span>',
       sub: 'Encontremos el programa ideal para tu hijo/a y el puntaje exacto que necesita para Bright Futures. Para familias listas para invertir y recibir de 20 a 25 veces más en becas. Programas desde $800.',
       checks: ['El puntaje exacto que necesita para su universidad soñada y Bright Futures', 'Un plan claro para llegar a ese puntaje', 'Respuestas sobre nuestros programas, precios y garantía'],
@@ -312,6 +315,7 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
       announce: 'Next SAT: <strong>Mar 6</strong> · Now enrolling: Dec–Feb cohort',
       tagline: 'SAT Tutoring · Florida',
       rating: '5.0 Google rating',
+      fam: ' · 40+ families helped',
       h1: 'Book your free <span class="accent">15-minute call</span>',
       sub: 'Let\u2019s find the right program for your student and the exact score they need for Bright Futures. For families ready to invest and get 20\u201325x more back in scholarships. Programs from $800.',
       checks: ['The exact score your student needs for their dream school and Bright Futures', 'A clear plan to reach that score', 'Answers about our programs, pricing and guarantee'],
@@ -340,6 +344,7 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
   $('t-announce').innerHTML = c.announce;
   $('t-tagline').textContent = c.tagline;
   $('t-rating').textContent = c.rating;
+  $('t-fam').textContent = c.fam;
   $('t-h1').innerHTML = c.h1;
   $('t-sub').textContent = c.sub;
   $('t-checks').innerHTML = c.checks.map(function (x) { return '<li>' + x + '</li>'; }).join('');
