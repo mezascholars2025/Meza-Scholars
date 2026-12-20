@@ -138,6 +138,25 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
   .cal-slow a { display: inline-block; background: var(--gold); color: var(--navy); font-weight: 800; font-size: 15px; padding: 13px 22px; border-radius: 8px; text-decoration: none; }
   .cal-fallback { font-size: 12.5px; color: var(--muted); text-align: center; padding: 10px 8px 0; }
 
+
+  /* ---- phone: calendar right under the headline (Dec 2026) ----
+     The checklist and stats move below the calendar on phones, so parents
+     who already decided see the dates without scrolling. Desktop unchanged. */
+  .after-cal { display: none; }
+  @media (max-width: 899px) {
+    .intro-inner { padding: 14px 16px 12px; gap: 0; }
+    .eyebrow { font-size: 12px; }
+    h1 { font-size: 22px; margin-top: 2px; }
+    .sub { font-size: 13.5px; margin-top: 4px; }
+    .cal-wrap { padding-top: 12px; }
+    .cal-head { padding-bottom: 8px; }
+    .cal-title { font-size: 16px; }
+    .after-cal { display: block; max-width: 1080px; margin: 0 auto; padding: 18px 16px 0; }
+    .after-cal-title { font-size: 15px; font-weight: 800; color: var(--ink); }
+    .after-cal .checks { margin-top: 10px; }
+    .after-cal .stats-box { margin-top: 14px; }
+  }
+
   /* ---- trust ---- */
   .trust { max-width: 1080px; margin: 0 auto; padding: 22px 16px 34px; display: grid; gap: 16px; }
   .guar { display: flex; gap: 12px; align-items: flex-start; background: #FFF9E6; border: 1px solid #F3DFA2; border-radius: 14px; padding: 14px 16px; }
@@ -185,14 +204,14 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
       <div>
         <a class="eyebrow" href="https://share.google/BMRveje0wVGbqIEv4" target="_blank" rel="noopener"><span class="stars">★★★★★</span> <span id="t-rating">5.0 en Google</span></a>
         <h1 id="t-h1">Reserva tu llamada <span class="accent">gratis de 15 minutos</span></h1>
-        <p class="sub" id="t-sub">Sin presión: te irás con un plan claro para el SAT de tu hijo/a, trabajemos juntos o no.</p>
+        <p class="sub" id="t-sub">Encontremos el programa ideal para tu hijo/a y el puntaje exacto que necesita para Bright Futures. Para familias listas para invertir en una preparación seria.</p>
         <ul class="checks" id="t-checks">
           <li>El puntaje exacto que necesita para su universidad soñada y Bright Futures</li>
           <li>Un plan claro para llegar a ese puntaje</li>
           <li>Respuestas sobre nuestros programas, precios y garantía</li>
         </ul>
       </div>
-      <div>
+      <div class="stats-box" id="stats-box">
         <div class="stats">
           <div class="stat"><div class="stat-num">+180</div><div class="stat-lbl" id="t-stat1">Puntos promedio</div></div>
           <div class="stat"><div class="stat-num">$24K</div><div class="stat-lbl" id="t-stat2">Beca promedio</div></div>
@@ -213,6 +232,10 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
     </div>
     <div class="cal-slow" id="cal-slow"><a id="slow-link" href="https://calendly.com/mezascholars2025/freeconsult" target="_blank" rel="noopener">Abrir el calendario →</a></div>
     <p class="cal-fallback" id="t-fallback">¿El calendario no carga? <a id="fallback-link" href="https://calendly.com/mezascholars2025/freeconsult" target="_blank" rel="noopener">Ábrelo aquí</a> o llámanos al <a href="tel:+17542524418">(754) 252-4418</a>.</p>
+  </section>
+
+  <section class="after-cal" id="after-cal" aria-labelledby="t-after-title">
+    <h2 class="after-cal-title" id="t-after-title">En la llamada de 15 minutos:</h2>
   </section>
 
   <section class="trust">
@@ -267,11 +290,12 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
       tagline: 'Tutoría SAT · Florida',
       rating: '5.0 en Google',
       h1: 'Reserva tu llamada <span class="accent">gratis de 15 minutos</span>',
-      sub: 'Sin presión: te irás con un plan claro para el SAT de tu hijo/a, trabajemos juntos o no.',
+      sub: 'Encontremos el programa ideal para tu hijo/a y el puntaje exacto que necesita para Bright Futures. Para familias listas para invertir en una preparación seria.',
       checks: ['El puntaje exacto que necesita para su universidad soñada y Bright Futures', 'Un plan claro para llegar a ese puntaje', 'Respuestas sobre nuestros programas, precios y garantía'],
       stat1: 'Puntos promedio', stat2: 'Beca promedio', stat3: 'Tutores',
       statNote: '+180: aumento promedio de todos los estudiantes de Meza Scholars.',
       calTitle: 'Elige un día y una hora',
+      afterTitle: 'En la llamada de 15 minutos:',
       calHint: 'Llamada por Zoom · Recibirás la confirmación por correo',
       loading: 'Cargando el calendario…',
       slow: 'Abrir el calendario →',
@@ -289,11 +313,12 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
       tagline: 'SAT Tutoring · Florida',
       rating: '5.0 Google rating',
       h1: 'Book your free <span class="accent">15-minute call</span>',
-      sub: 'No pressure: you\u2019ll leave with a clear plan for your student\u2019s SAT score, whether or not we work together.',
+      sub: 'Let\u2019s find the right program for your student and the exact score they need for Bright Futures. For families ready to invest in serious SAT prep.',
       checks: ['The exact score your student needs for their dream school and Bright Futures', 'A clear plan to reach that score', 'Answers about our programs, pricing and guarantee'],
       stat1: 'Avg point gain', stat2: 'Avg scholarship', stat3: 'Tutors',
       statNote: '+180: average point increase across all Meza Scholars students.',
       calTitle: 'Pick a day and time',
+      afterTitle: 'On the 15-minute call:',
       calHint: 'Zoom call · You\u2019ll get a confirmation by email',
       loading: 'Loading the calendar…',
       slow: 'Open the calendar →',
@@ -322,6 +347,21 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
   $('t-stat-note').textContent = c.statNote;
   $('t-cal-title').textContent = c.calTitle;
   $('t-cal-hint').textContent = c.calHint;
+  $('t-after-title').textContent = c.afterTitle;
+
+  // Phones: move the checklist and stats below the calendar; put them back
+  // in the intro on wider screens.
+  (function () {
+    var mq = window.matchMedia('(max-width: 899px)');
+    var checks = $('t-checks'), stats = $('stats-box');
+    var homeChecks = checks.parentNode, homeStats = stats.parentNode;
+    function place() {
+      if (mq.matches) { $('after-cal').appendChild(checks); $('after-cal').appendChild(stats); }
+      else { homeChecks.appendChild(checks); homeStats.appendChild(stats); }
+    }
+    place();
+    if (mq.addEventListener) mq.addEventListener('change', place); else if (mq.addListener) mq.addListener(place);
+  })();
   $('t-loading').textContent = c.loading;
   $('t-fallback').innerHTML = c.fallback;
   $('t-guar-title').textContent = c.guarTitle;
