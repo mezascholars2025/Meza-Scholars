@@ -225,6 +225,17 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
     <span class="en">To get the most out of the call:</span>
   </h2>
   <ol>
+    <!-- Free-week bookings only (?offer=freeweek) -->
+    <li class="fw" hidden>
+      <strong class="es">Confirme su llamada</strong>
+      <strong class="en">Confirm your call</strong>
+      <span class="es">Toque el botón y envíe el mensaje. Si no la confirma en los días siguientes, la cancelaremos y le reembolsaremos el depósito para darle ese espacio a otra familia.</span>
+      <span class="en">Tap the button and send the text. If you don't confirm in the days that follow, we'll cancel it and refund your deposit so another family can have that time.</span>
+      <a class="btn btn-primary" id="fw-confirm" style="margin-top:12px" href="sms:+17542524418">
+        <span class="es">Confirmar por mensaje</span>
+        <span class="en">Text us to confirm</span>
+      </a>
+    </li>
     <li>
       <strong class="es">Revise su correo</strong>
       <strong class="en">Check your email</strong>
@@ -243,7 +254,25 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
       <span class="es">Así todos escuchan el mismo plan, hacen sus preguntas y quedan en la misma página sobre las metas para Bright Futures.</span>
       <span class="en">That way everyone hears the same plan, gets their questions answered and is on the same page about the Bright Futures goals.</span>
     </li>
+    <li class="fw" hidden>
+      <strong class="es">Así será la semana, si califica</strong>
+      <strong class="en">What the week looks like, if you qualify</strong>
+      <span class="es">3 horas de clases por Zoom con David, con cámara encendida: matemáticas lunes o martes, lectura miércoles o jueves. Hay tarea después de cada clase y usted recibe una nota de voz sobre cómo le fue.</span>
+      <span class="en">3 hours of Zoom classes with David, camera on: math Monday or Tuesday, reading Wednesday or Thursday. There's homework after each class, and you get a voice message about how it went.</span>
+    </li>
   </ol>
+
+  <!-- Free week: the parent's signed agreement, from this device -->
+  <div id="fw-copy" hidden data-clarity-mask="true" style="margin:22px 0;text-align:left">
+    <button type="button" class="btn btn-secondary" id="fw-copy-dl" style="width:100%;cursor:pointer;font-family:inherit;background:transparent">
+      <span class="es">Descargar mi copia firmada</span>
+      <span class="en">Download my signed copy</span>
+    </button>
+    <details style="margin-top:10px;font-size:14px">
+      <summary style="cursor:pointer;padding:6px 0;color:var(--navy);font-weight:700"><span class="es">Ver mi acuerdo firmado</span><span class="en">View my signed agreement</span></summary>
+      <div id="fw-copy-text" style="line-height:1.5"></div>
+    </details>
+  </div>
 
   <p class="note">
     <span class="es">¿Necesita cambiar la hora? Use el enlace de su correo de confirmación para reprogramar. Preferimos moverla a que se pierda la llamada.</span>
@@ -264,6 +293,7 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
 
 <p class="foot">© Meza Scholars LLC · <a href="mailto:mezascholars2025@gmail.com">mezascholars2025@gmail.com</a></p>
 
+<script src="/free-week/signed-copy.js"></script>
 <script>
 (function () {
   var params = new URLSearchParams(window.location.search);
@@ -286,6 +316,7 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
     showWhen(l);
     var back = document.getElementById('back-link');
     if (back) back.href = l === 'en' ? '/?lang=en' : '/';
+    document.getElementById('fw-confirm').href = 'sms:+17542524418?&body=' + encodeURIComponent(l === 'en' ? "Hi, I'm confirming my free week call. My name is " : 'Hola, confirmo mi llamada de la semana gratis. Mi nombre es ');
   }
   document.querySelectorAll('.lang button').forEach(function (b) {
     b.addEventListener('click', function () { setLang(b.getAttribute('data-set')); });
@@ -307,6 +338,20 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
       el.textContent = (l === 'en' ? 'Your call: ' : 'Su llamada: ') + text;
       el.style.display = 'block';
     } catch (e) {}
+  }
+
+  // Free-week page: 30-minute call plus the "confirm your call" step.
+  if (params.get('offer') === 'freeweek') {
+    document.querySelectorAll('.fw').forEach(function (e) { e.hidden = false; });
+    document.getElementById('back-link').style.display = 'none';
+    var signed = window.SignedCopy && SignedCopy.load();
+    if (signed) {
+      SignedCopy.show(signed, document.getElementById('fw-copy-text'));
+      document.getElementById('fw-copy-dl').addEventListener('click', function () { SignedCopy.download(signed); });
+      document.getElementById('fw-copy').hidden = false;
+    }
+    document.querySelector('.sub .es').textContent = 'Llamada gratis de 30 minutos con Meza Scholars por Zoom, para ver si califica para la semana gratis.';
+    document.querySelector('.sub .en').textContent = 'Free 30-minute call with Meza Scholars on Zoom, to see if you qualify for the free week.';
   }
 
   setLang(lang);
