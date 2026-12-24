@@ -140,18 +140,19 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
 
 
   /* ---- phone: calendar right under the headline (Dec 2026) ----
-     The checklist and stats move below the calendar on phones, so parents
-     who already decided see the dates without scrolling. Desktop unchanged. */
+     The intro paragraph, "Zoom call" line, checklist and stats move below the
+     calendar on phones, so open days show without scrolling. Desktop unchanged. */
   .after-cal { display: none; }
   @media (max-width: 899px) {
     .intro-inner { padding: 14px 16px 12px; gap: 0; }
     .eyebrow { font-size: 12px; }
     h1 { font-size: 22px; margin-top: 2px; }
-    .sub { font-size: 13.5px; margin-top: 4px; }
     .cal-wrap { padding-top: 12px; }
     .cal-head { padding-bottom: 8px; }
     .cal-title { font-size: 16px; }
     .after-cal { display: block; max-width: 1080px; margin: 0 auto; padding: 18px 16px 0; }
+    .cal-wrap > .cal-hint { display: block; text-align: center; padding: 10px 8px 0; }
+    .after-cal .sub { font-size: 14px; margin: 0 0 14px; max-width: none; }
     .after-cal-title { font-size: 15px; font-weight: 800; color: var(--ink); }
     .after-cal .checks { margin-top: 10px; }
     .after-cal .stats-box { margin-top: 14px; }
@@ -349,15 +350,24 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
   $('t-cal-hint').textContent = c.calHint;
   $('t-after-title').textContent = c.afterTitle;
 
-  // Phones: move the checklist and stats below the calendar; put them back
-  // in the intro on wider screens.
+  // Phones: move the intro paragraph, "Zoom call" line, checklist and stats
+  // below the calendar; put them back in place on wider screens.
   (function () {
     var mq = window.matchMedia('(max-width: 899px)');
     var checks = $('t-checks'), stats = $('stats-box');
-    var homeChecks = checks.parentNode, homeStats = stats.parentNode;
+    var sub = $('t-sub'), hint = $('t-cal-hint');
+    var homeChecks = checks.parentNode, homeStats = stats.parentNode, homeHint = hint.parentNode;
+    var after = $('after-cal'), slow = $('cal-slow');
     function place() {
-      if (mq.matches) { $('after-cal').appendChild(checks); $('after-cal').appendChild(stats); }
-      else { homeChecks.appendChild(checks); homeStats.appendChild(stats); }
+      if (mq.matches) {
+        slow.parentNode.insertBefore(hint, slow);
+        after.insertBefore(sub, after.firstChild);
+        after.appendChild(checks); after.appendChild(stats);
+      } else {
+        homeHint.appendChild(hint);
+        homeChecks.appendChild(sub); homeChecks.appendChild(checks);
+        homeStats.appendChild(stats);
+      }
     }
     place();
     if (mq.addEventListener) mq.addEventListener('change', place); else if (mq.addListener) mq.addListener(place);
