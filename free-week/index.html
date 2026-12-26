@@ -266,7 +266,8 @@ footer .in{padding-block:22px;display:grid;gap:8px}footer a{color:#fff}
 // LEADS: where contact details go before a time is picked, so families who stop
 //   at the calendar aren't lost. Today it's the calculator's Google Sheet script.
 // ============================================================
-const PREVIEW = false;
+// PREVIEW: practice mode, only with ?preview=1 in the address. Every screen works, but nothing is booked, charged or sent.
+const PREVIEW = new URLSearchParams(location.search).get('preview') === '1';
 // DEPOSIT: Stripe Payment Link for the refundable deposit. While blank, nobody can pay or book.
 //   In Stripe, set the link to save the card for future use and, after payment, to redirect to:
 //   https://calculator.mezascholars.com/free-week/?deposit=paid&sid={CHECKOUT_SESSION_ID}
@@ -341,14 +342,14 @@ en: {
   dA:'I\u2019m the student\u2019s parent or legal guardian, and I agree to the Free Week Agreement above.', dE:'Please check the box to accept the agreement.', dB:'Pay the $20 deposit',
   dF:'Sebastian Meza, founder', dF2:'Any problem with your deposit? Call me: ', sgC:'We\u2019ll email you a signed copy.',
   dS:'Stripe protects your card, and we never see the full number. The charge shows as MEZA SCHOLARS. We won\u2019t charge your card again unless you enroll and approve it.', dOff:'Online deposits aren\u2019t open yet. Please call us at (754) 252-4418.',
-  dDemo:'Preview: on your website, Stripe\u2019s secure payment page opens here. No card is charged.', dDemoB:'Continue as if the deposit was paid',
+  dDemo:'Practice mode: Stripe\u2019s secure payment page opens here. No card is charged.', dDemoB:'Continue as if the deposit was paid',
   sayN:'Juan Carlos Hurtado Angarita, Google review', say:'Definitely a worthwhile investment in her education and future.',
   sgI:'Your initials (this is your signature)', sgN:'Parent or guardian\u2019s full name', sgE:'Type your initials to sign.', sgNE:'Type the parent or guardian\u2019s full name.', copyB:'Download my signed copy',
   okB:'Text us to confirm', okT:'Hi, I\u2019m confirming my free week call. My name is ',
   calH:'Pick a time for your first call', calD:'Choose a day from <b>{a}</b> to <b>{b}</b>, the week before classes start. At the end, a $20 refundable deposit confirms everything.', paidH:'Deposit received. You\u2019re booked.', paidP:'Taking you to your schedule…', paidA:'Continue', calP:'It\u2019s 30 minutes on Zoom. We\u2019ll go over your answers, tell you if your student qualifies, and get them ready for the week. Everyone who helps decide should join.',
   confH:'Please confirm your call.', confP:'We\u2019ll contact you after you book. If you don\u2019t confirm in the days that follow, we\u2019ll cancel the call and refund your deposit so another family can have that time.',
   loading:'Loading the calendar\u2026', slow:'Calendar not loading? Refresh the page, or call (754) 252-4418 and we\u2019ll book it for you.',
-  demo:'Preview: on your website, the Calendly calendar appears here.', demoB:'Continue as if a time was picked',
+  prac:'Practice mode: nothing is booked, charged or sent', demo:'Practice mode: this is the real calendar, so don\u2019t book in it. Look around, then tap:', demoB:'Continue as if I booked',
   doneH:'Your call is booked. Now confirm it.',
   resH:'Student success stories', pts:'points',
   inSch:'in scholarships',
@@ -409,14 +410,14 @@ es: {
   dA:'Soy el padre, la madre o el tutor legal del estudiante y acepto el Acuerdo de la Semana Gratis de arriba.', dE:'Marca la casilla para aceptar el acuerdo.', dB:'Pagar el depósito de $20',
   dF:'Sebastian Meza, fundador', dF2:'¿Algún problema con tu depósito? Llámame: ', sgC:'Te enviaremos una copia firmada por correo.',
   dS:'Stripe protege tu tarjeta y nosotros nunca vemos el número completo. El cargo aparece como MEZA SCHOLARS. No volveremos a cobrar tu tarjeta a menos que te inscribas y lo apruebes.', dOff:'Los depósitos en línea todavía no están abiertos. Llámanos al (754) 252-4418.',
-  dDemo:'Vista previa: en tu sitio web, aquí se abre la página de pago segura de Stripe. No se cobra ninguna tarjeta.', dDemoB:'Continuar como si se hubiera pagado',
+  dDemo:'Modo de práctica: aquí se abre la página de pago segura de Stripe. No se cobra ninguna tarjeta.', dDemoB:'Continuar como si se hubiera pagado',
   sayN:'Juan Carlos Hurtado Angarita, reseña de Google traducida del inglés', say:'Sin duda, una inversión que vale la pena para su educación y su futuro.',
   sgI:'Tus iniciales (son tu firma)', sgN:'Nombre completo del padre, madre o tutor', sgE:'Escribe tus iniciales para firmar.', sgNE:'Escribe el nombre completo del padre, madre o tutor.', copyB:'Descargar mi copia firmada',
   okB:'Confirmar por mensaje', okT:'Hola, confirmo mi llamada de la semana gratis. Mi nombre es ',
   calH:'Elige la hora de tu primera llamada', calD:'Elige un día del <b>{a}</b> al <b>{b}</b>, la semana antes de las clases. Al final, un depósito reembolsable de $20 confirma todo.', paidH:'Depósito recibido. Tu semana está reservada.', paidP:'Te llevamos a tu horario…', paidA:'Continuar', calP:'Son 30 minutos por Zoom. Revisaremos tus respuestas, te diremos si tu hijo/a califica y lo prepararemos para la semana. Deben conectarse todos los que ayudan a decidir.',
   confH:'Por favor, confirma tu llamada.', confP:'Te contactaremos después de que reserves. Si no confirmas en los días siguientes, cancelaremos la llamada y te reembolsaremos el depósito para darle ese espacio a otra familia.',
   loading:'Cargando el calendario\u2026', slow:'¿El calendario no carga? Actualiza la página o llama al (754) 252-4418 y te la reservamos.',
-  demo:'Vista previa: en tu sitio web, aquí aparece el calendario de Calendly.', demoB:'Continuar como si se hubiera elegido una hora',
+  prac:'Modo de práctica: no se reserva, cobra ni envía nada', demo:'Modo de práctica: este es el calendario real, así que no reserves en él. Míralo y luego toca:', demoB:'Continuar como si hubiera reservado',
   doneH:'Tu llamada está reservada. Ahora confírmala.',
   resH:'Historias de éxito de nuestros estudiantes', pts:'puntos',
   inSch:'en becas',
@@ -454,14 +455,14 @@ es: {
 // ---------- language ----------
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
-let store = {}; try { store = JSON.parse(sessionStorage.getItem('fw') || '{}'); } catch (e) {}
+let store = {}; try { if (!PREVIEW) store = JSON.parse(sessionStorage.getItem('fw') || '{}'); } catch (e) {}
 let lang = (params.get('lang') || store.lang || (navigator.language || 'en').slice(0, 2)).toLowerCase() === 'es' ? 'es' : 'en';
 let step = store.step || 0, ans = store.ans || {}, me = {}, err = '';
 me = store.me || {};
 const lead = store.lead || 'fw-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);   // matches the payment to the answers
 let paid = store.paid || '', booking = store.booking || '', results = store.results || '', sched = store.sched || {};   // booking: the thank-you page address for the time they picked
 // Kept only in this browser tab, so nothing is lost while the parent is on Stripe's page; cleared after booking.
-const save = () => { try { sessionStorage.setItem('fw', JSON.stringify({ lang, step, ans, me, lead, paid, booking, results, sched, utm })); } catch (e) {} };
+const save = () => { if (PREVIEW) return; try { sessionStorage.setItem('fw', JSON.stringify({ lang, step, ans, me, lead, paid, booking, results, sched, utm })); } catch (e) {} };
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const fill = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k]);
 const upcoming = () => { const now = new Date(); now.setHours(0,0,0,0); return SAT_DATES.map(d => new Date(d + 'T00:00:00')).filter(d => d >= now); };
@@ -505,7 +506,7 @@ function text() {
   document.title = lang === 'es' ? 'Semana SAT gratis | Meza Scholars' : 'Free SAT week | Meza Scholars';
   document.querySelectorAll('[data-t]').forEach(e => e.textContent = c[e.dataset.t]);
   document.querySelectorAll('[data-h]').forEach(e => e.innerHTML = c[e.dataset.h]);
-  document.querySelector('.ann').textContent = nx ? fill(c.ann, { d: fmt(nx) }) : 'Meza Scholars';
+  document.querySelector('.ann').textContent = PREVIEW ? c.prac : nx ? fill(c.ann, { d: fmt(nx) }) : 'Meza Scholars';
   document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
   const usd = v => '$' + v.toLocaleString('en-US');
  
@@ -626,7 +627,7 @@ $('quiz').addEventListener('click', e => {
   if (b.id === 'back' && step === 14) { const G = groups(), n = G.indexOf(sched.at); if (n > 0) { sched.at = G[n - 1]; return go(14); } return go(9); }
   if (b.id === 'back') return go(step === 11 ? 14 : step === 9 || step === 8 ? 7 : step - 1);
   if (b.id === 'pay') return pay();
-  if (b.id === 'paidB') { paid = 'preview'; return go(12); }
+  if (b.id === 'paidB') { paid = 'preview'; go(13); setTimeout(() => { location.href = thanks(); }, 1500); return; }
   if (b.id === 'demoB') { if (step === 11) booking = 'preview'; else results = 'preview'; return go(due()); }
   if (b.dataset.k) {
     const k = b.dataset.k, G = groups(), nx = G[G.indexOf(k) + 1]; sched[k] = k === 'week' ? b.dataset.v : +b.dataset.v;
@@ -677,26 +678,26 @@ function pay() {                      // after a time is picked: agreement, then
   const at = new Date().toISOString();
   if (window.SignedCopy) SignedCopy.store({ lang, name: sign.name, initials: sign.initials, at, version: AGREEMENT, ref: lead, intro: c.ag.intro, items: terms(c) });
   $('perr').textContent = '';
+  try { localStorage.setItem('fw_schedule', JSON.stringify({ en: lines('en'), es: lines('es') })); } catch (e) {}
   if (PREVIEW) { $('stripe').innerHTML = `<div class="demo" style="margin-top:14px;border-radius:8px">${c.dDemo}<br><button type="button" class="cta" id="paidB">${c.dDemoB}</button></div>`; return; }
   if (!DEPOSIT.link) { $('perr').textContent = c.dOff; return; }
   if (!test) fetch(LEADS, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({
     source: 'Free week agreement', lead_id: lead, agreed_at: at, signed_by: sign.name, initials: sign.initials, agreement_version: AGREEMENT, deposit: DEPOSIT.amount, class_week: sched.week, math_class: slot('math', sched.math, 'en'), reading_class: slot('read', sched.read, 'en'), practice_test: slot('exam', sched.exam, 'en'), schedule: lines('en').map(x => x.join(': ')).join(' | '), name: me.name, email: me.email, phone: me.phone, language: lang === 'en' ? 'English' : 'Spanish' }) }).catch(() => {});
-  try { localStorage.setItem('fw_schedule', JSON.stringify({ en: lines('en'), es: lines('es') })); } catch (e) {}
   track('DepositStarted'); save();
   const u = new URL(DEPOSIT.link); u.searchParams.set('client_reference_id', lead); u.searchParams.set('locale', lang === 'es' ? 'es-419' : 'en'); if (me.email) u.searchParams.set('prefilled_email', me.email);
   location.href = u.toString();
 }
 function calendar() {                 // first call on step 11, results call on step 15
   const c = T[lang], last = step === 15; track(last ? 'SawResultsCalendar' : 'ClickedBookingLink');
-  if (PREVIEW) { $('cal').innerHTML = `<div class="demo">${c.demo}<br><button type="button" class="cta" id="demoB" style="width:auto">${c.demoB}</button></div>`; return; }
   const u = new URL('https://calendly.com/mezascholars2025/' + (last ? RESULTS[lang] : CALENDAR[lang] || FALLBACK_CAL[lang]));
   const open = iso(last ? plus(monday(), 6) : callFrom()); u.searchParams.set('month', open.slice(0, 7)); if (last) u.searchParams.set('date', open);
   u.searchParams.set('hide_gdpr_banner', '1'); u.searchParams.set('hide_event_type_details', '1'); u.searchParams.set('primary_color', '2a5298');
   Object.keys(utm).forEach(k => utm[k] && u.searchParams.set(k, utm[k])); u.searchParams.set('utm_campaign', 'lang_' + lang);
+  if (PREVIEW) $('cal').insertAdjacentHTML('beforebegin', `<div class="demo" style="border-radius:8px">${c.demo}<br><button type="button" class="cta" id="demoB">${c.demoB}</button></div>`);
   $('cal').innerHTML = `<p class="demo">${c.loading}</p>`; $('slow').textContent = c.slow;
   const prefill = me.name ? { name: me.name, email: me.email } : {};
   // Each free-week event has one question; it gets the phone number and every answer.
-  if (CALENDAR[lang]) prefill.customAnswers = { a1: [me.phone, ...lines(lang).slice(0, 3).map(x => x.join(': ')), ...(last ? [] : Object.values(answers(lang))), 'Ref: ' + lead].filter(Boolean).join(' | ') };
+  if (PREVIEW) { delete prefill.name; delete prefill.email; } else if (CALENDAR[lang]) prefill.customAnswers = { a1: [me.phone, ...lines(lang).slice(0, 3).map(x => x.join(': ')), ...(last ? [] : Object.values(answers(lang))), 'Ref: ' + lead].filter(Boolean).join(' | ') };
   const start = () => { const b = $('cal'); if (!b) return; b.innerHTML = ''; Calendly.initInlineWidget({ url: u.toString(), parentElement: b, prefill, resize: true }); };
   if (window.Calendly) return start();
   document.head.insertAdjacentHTML('beforeend', '<link rel="stylesheet" href="https://assets.calendly.com/assets/external/widget.css">');
@@ -718,6 +719,7 @@ addEventListener('message', e => {
 });
 // The thank-you page fires the booking conversions, so they count only calls with a paid deposit.
 function thanks() {
+  if (PREVIEW) return '/gracias.html?preview=1&offer=freeweek&utm_campaign=lang_' + lang;
   let q = booking; try { q = q || localStorage.getItem('fw_booking') || ''; } catch (e) {}
   return '/gracias.html?' + (q || 'offer=freeweek&utm_campaign=lang_' + lang);
 }
