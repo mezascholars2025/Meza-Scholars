@@ -266,8 +266,8 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
       <strong class="en">Save your schedule, if you qualify</strong>
       <span class="es" id="fw-es">Dos clases por Zoom con David, un examen de práctica y una llamada de resultados el domingo.</span>
       <span class="en" id="fw-en">Two Zoom classes with David, a practice test, and a results call on Sunday.</span>
-      <span class="es">Su hijo/a debe asistir a las dos clases y al examen de práctica con la cámara encendida, y completar 180 minutos de tarea asignada antes de la llamada de resultados para recuperar el depósito. Le enviaremos los enlaces antes de que empiece la semana.</span>
-      <span class="en">To get the deposit back, your student needs to attend both classes and the practice test with their camera on, and complete 180 minutes of assigned homework before the results call. We'll send you the links before the week starts.</span>
+      <span class="es">Su hijo/a debe asistir a las dos clases y al examen de práctica con la cámara encendida, y completar 180 minutos de tarea asignada antes de la llamada de resultados para recuperar el depósito. <span data-mail="0">Le enviaremos los enlaces antes de que empiece la semana.</span><span data-mail="1" hidden><b>Revise su correo: en unos minutos recibirá su horario, todos los enlaces de Zoom y el enlace para la cuenta de su hijo/a. Si no lo ve, revise spam.</b></span></span>
+      <span class="en">To get the deposit back, your student needs to attend both classes and the practice test with their camera on, and complete 180 minutes of assigned homework before the results call. <span data-mail="0">We'll send you the links before the week starts.</span><span data-mail="1" hidden><b>Check your email: in a few minutes you'll get your schedule, every Zoom link, and the link to your student's account. If you don't see it, look in spam.</b></span></span>
     </li>
   </ol>
 
@@ -353,6 +353,7 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
   if (params.get('offer') === 'freeweek') {
     document.querySelectorAll('.fw').forEach(function (e) { e.hidden = false; });
     document.getElementById('back-link').style.display = 'none';
+    try { if (localStorage.getItem('fw_mail') === '1') document.querySelectorAll('[data-mail]').forEach(function (e) { e.hidden = e.dataset.mail === '0'; }); } catch (e) {}
     try {   // the class and practice test times they chose on this device
       var plan = JSON.parse(localStorage.getItem('fw_schedule') || 'null');
       if (plan) ['es', 'en'].forEach(function (l) {
