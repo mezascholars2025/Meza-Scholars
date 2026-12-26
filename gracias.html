@@ -7,6 +7,12 @@
 <title>¡Llamada reservada! | Meza Scholars</title>
 <link rel="icon" href="favicon.ico">
 
+<!-- Free week: if Calendly sends a parent here before the $20 deposit is paid, go back to the deposit step -->
+<script>
+var fwUnpaid = false;
+try { var fw = JSON.parse(sessionStorage.getItem('fw') || '{}'); if (fw.booking && !fw.paid) { fwUnpaid = true; location.replace('/free-week/?lang=' + (fw.lang === 'es' ? 'es' : 'en')); } } catch (e) {}
+</script>
+
 <!-- Meta Pixel Code (same pixel as index.html) -->
 <script>
 !function(f,b,e,v,n,t,s)
@@ -61,6 +67,7 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
 // not fire it twice.
 // ============================================================
 (function bookingConfirmed() {
+  if (fwUnpaid) return;   // free-week call without its deposit: not a booking yet
   var params = new URLSearchParams(window.location.search);
   // invitee_uuid comes from both Calendly's redirect and the /book/ embed's own
   // redirect, so a booking counts once even if both land here in the same tab.
