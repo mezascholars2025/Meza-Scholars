@@ -136,7 +136,7 @@ header{position:sticky;top:0;z-index:9;background:#fff;border-bottom:1px solid v
 .conf{border:2px solid var(--gold);border-radius:10px;padding:13px 14px;font-size:15px;margin-top:14px}
 .cal{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:14px;min-height:120px}
 .cal iframe{min-height:690px}
-.gt{font-size:17px;color:var(--navy);margin-top:22px}.gt+.opts{margin-top:8px}.opt[data-k]::first-letter{text-transform:uppercase}.opt .tm{font-weight:400;font-size:15px}
+.opt[data-k]::first-letter{text-transform:uppercase}.opt .tm{font-weight:400;font-size:15px}
 .demo{padding:28px 18px;text-align:center;background:var(--tint);font-size:15px}
 @media(max-width:879px){.quiz{padding:16px}}
 @media(min-width:880px){.hero .in{grid-template-columns:1fr 1fr;gap:40px;align-items:stretch}.lead{text-align:left;padding-block:62px;align-self:center}.lead .cta{display:inline-block;padding-inline:44px}.ph{height:auto;min-height:440px;position:relative;margin:0 calc((100vw - min(100vw,1080px))/-2 - 16px) 0 0;border-radius:0 0 0 210px}.ph img{position:absolute;inset:0;object-position:42% 50%}.quiz{padding:26px}}
@@ -335,7 +335,7 @@ en: {
   gateH:'The free week isn\u2019t the right fit yet', gateP:'We save it for students who can attend every class and families who could start the program if it goes well. When the timing is better, come back and book. For now, our free Bright Futures calculator shows how many points your student needs.', gateA:'Use the free calculator',
   sN:'Step {n} of 5', cH:'How do we reach you?', cP:'We need all three to hold your call.', cN:'Your free call is a full consultation on your student\u2019s SAT situation, a $50 value.', role:'I am the', roles:['Parent or guardian','Student'], studentNote:'A parent or guardian needs to complete the next step and join the call.',
   name:'First and last name (required)', email:'Email (required)', phone:'Phone number (required)', phoneS:'We\u2019ll call this number to confirm your booking.', consent:'Meza Scholars may also text or WhatsApp me about my call and the free week (optional). Message and data rates may apply. I can reply STOP at any time.',
-  cBtn:'Choose our times', sH:'Choose your student\u2019s times', sP:'Your student needs to attend both classes and the practice test, with their camera on. All times are Eastern.', sW:'Which week?', sWk:'Week of {d}', sWc:'First call by {e}', sM:'Math class', sR:'Reading class', sX:'Practice test', sE:'Please choose one time in each group.', sB:'Next: pick our first call', sF:'Results call', sFt:'Sunday, {d}, the time you picked', sT:'Your schedule', rH:'Pick a time for your results call', rD:'Choose a time on <b>{d}</b>. We\u2019ll go over the practice test and what comes next. If the test is that morning from 10 to 12, choose 1:00 PM or later.', rP:'30 minutes on Zoom, with your student and everyone who helps decide.', bad:{name:'Please enter your first and last name.',email:'Please enter a valid email.',phone:'Please enter a 10-digit phone number. We can\u2019t book the call without it.'}, pv:'By continuing you agree to our <a href="/privacy.html">Privacy Policy</a>.',
+  cBtn:'Choose our times', sP:'Your student needs to attend both classes and the practice test, with their camera on. All times are Eastern.', sW:'Which week works for your student?', sQ:{math:'Pick a day for the math class', read:'Pick a day for the reading class', exam:'Pick a time for the practice test'}, sWk:'Week of {d}', sWc:'First call by {e}', sM:'Math class', sR:'Reading class', sX:'Practice test', sF:'Results call', sFt:'Sunday, {d}, the time you picked', sT:'Your schedule', rH:'Pick a time for your results call', rD:'Choose a time on <b>{d}</b>. We\u2019ll go over the practice test and what comes next. If the test is that morning from 10 to 12, choose 1:00 PM or later.', rP:'30 minutes on Zoom, with your student and everyone who helps decide.', bad:{name:'Please enter your first and last name.',email:'Please enter a valid email.',phone:'Please enter a 10-digit phone number. We can\u2019t book the call without it.'}, pv:'By continuing you agree to our <a href="/privacy.html">Privacy Policy</a>.',
   dH:'Last step: confirm your week with a $20 refundable deposit', dNow:'You picked your times. They aren\u2019t confirmed until the deposit is paid.', dW:'You get your $20 back when:', dP:'If you enroll, it comes off the price instead.',
   dL:['your student attends both classes and the practice test, and you join the results call','your student doesn\u2019t qualify, or we can\u2019t hold the consultation','you cancel at least 24 hours before the consultation'], dK:'We keep it only if you miss a call, class or practice test without notice, or cancel after the consultation.',
   dA:'I\u2019m the student\u2019s parent or legal guardian, and I agree to the Free Week Agreement above.', dE:'Please check the box to accept the agreement.', dB:'Pay the $20 deposit',
@@ -403,7 +403,7 @@ es: {
   gateH:'La semana gratis todavía no es lo indicado', gateP:'La reservamos para estudiantes que pueden asistir a todas las clases y familias que podrían empezar el programa si sale bien. Cuando sea mejor momento, vuelve y reserva. Por ahora, nuestra calculadora gratis de Bright Futures te muestra cuántos puntos necesita tu hijo/a.', gateA:'Usar la calculadora gratis',
   sN:'Paso {n} de 5', cH:'¿Cómo te contactamos?', cP:'Necesitamos los tres datos para reservar tu llamada.', cN:'Tu llamada gratis es una consulta completa sobre la situación de tu hijo/a con el SAT, con un valor de $50.', role:'Soy', roles:['Padre, madre o tutor legal','Estudiante'], studentNote:'Tu padre, madre o tutor legal debe completar el siguiente paso y conectarse a la llamada.',
   name:'Nombre y apellido (obligatorio)', email:'Correo electrónico (obligatorio)', phone:'Número de teléfono (obligatorio)', phoneS:'Te llamaremos a este número para confirmar tu reserva.', consent:'Meza Scholars también puede enviarme mensajes de texto o escribirme por WhatsApp sobre mi llamada y la semana gratis (opcional). Pueden aplicar tarifas de mensajes y datos. Puedo responder STOP cuando quiera.',
-  cBtn:'Elegir nuestros horarios', sH:'Elige los horarios de tu hijo/a', sP:'Tu hijo/a debe asistir a las dos clases y al examen de práctica, con la cámara encendida. Todos los horarios son en hora del este.', sW:'¿Qué semana?', sWk:'Semana del {d}', sWc:'Primera llamada a más tardar el {e}', sM:'Clase de matemáticas', sR:'Clase de lectura', sX:'Examen de práctica', sE:'Elige un horario en cada grupo.', sB:'Siguiente: elegir la primera llamada', sF:'Llamada de resultados', sFt:'domingo, {d}, a la hora que elegiste', sT:'Tu horario', rH:'Elige la hora de tu llamada de resultados', rD:'Elige una hora el <b>{d}</b>. Revisaremos el examen de práctica y los próximos pasos. Si el examen es esa mañana de 10 a 12, elige la 1:00 PM o más tarde.', rP:'30 minutos por Zoom, con tu hijo/a y todos los que ayudan a decidir.', bad:{name:'Escribe tu nombre y apellido.',email:'Escribe un correo válido.',phone:'Escribe un teléfono de 10 dígitos. No podemos reservar la llamada sin él.'}, pv:'Al continuar aceptas nuestra <a href="/privacy.html">Política de Privacidad</a>.',
+  cBtn:'Elegir nuestros horarios', sP:'Tu hijo/a debe asistir a las dos clases y al examen de práctica, con la cámara encendida. Todos los horarios son en hora del este.', sW:'¿Qué semana le conviene a tu hijo/a?', sQ:{math:'Elige el día de la clase de matemáticas', read:'Elige el día de la clase de lectura', exam:'Elige la hora del examen de práctica'}, sWk:'Semana del {d}', sWc:'Primera llamada a más tardar el {e}', sM:'Clase de matemáticas', sR:'Clase de lectura', sX:'Examen de práctica', sF:'Llamada de resultados', sFt:'domingo, {d}, a la hora que elegiste', sT:'Tu horario', rH:'Elige la hora de tu llamada de resultados', rD:'Elige una hora el <b>{d}</b>. Revisaremos el examen de práctica y los próximos pasos. Si el examen es esa mañana de 10 a 12, elige la 1:00 PM o más tarde.', rP:'30 minutos por Zoom, con tu hijo/a y todos los que ayudan a decidir.', bad:{name:'Escribe tu nombre y apellido.',email:'Escribe un correo válido.',phone:'Escribe un teléfono de 10 dígitos. No podemos reservar la llamada sin él.'}, pv:'Al continuar aceptas nuestra <a href="/privacy.html">Política de Privacidad</a>.',
   dH:'Último paso: confirma tu semana con un depósito reembolsable de $20', dNow:'Ya elegiste tus horarios. No quedan confirmados hasta que pagues el depósito.', dW:'Te devolvemos tus $20 cuando:', dP:'Si te inscribes, se descuentan del precio.',
   dL:['tu hijo/a asiste a las dos clases y al examen de práctica, y te conectas a la llamada de resultados','tu hijo/a no califica, o no podemos realizar la consulta','cancelas al menos 24 horas antes de la consulta'], dK:'Solo nos quedamos con él si faltan a una llamada, clase o examen de práctica sin avisar, o si cancelas después de la consulta.',
   dA:'Soy el padre, la madre o el tutor legal del estudiante y acepto el Acuerdo de la Semana Gratis de arriba.', dE:'Marca la casilla para aceptar el acuerdo.', dB:'Pagar el depósito de $20',
@@ -542,6 +542,7 @@ const callTo = () => { const a = plus(monday(), -1), b = plus(today(), CONSULT_D
 const slot = (k, i, l) => long(plus(monday(), TIMES[k][i][0]), l) + ', ' + TIMES[k][i][1];
 const picked = () => sched.week && ['math', 'read', 'exam'].every(k => sched[k] >= 0);
 const lines = l => { const c = T[l]; return [[c.sM, slot('math', sched.math, l)], [c.sR, slot('read', sched.read, l)], [c.sX, slot('exam', sched.exam, l)], [c.sF, fill(c.sFt, { d: plus(monday(), 6).toLocaleDateString(l === 'es' ? 'es-US' : 'en-US', { month: 'long', day: 'numeric' }) })]]; };
+const groups = () => (weeks().length > 1 ? ['week'] : []).concat('math', 'read', 'exam');   // one screen each
 const due = () => !picked() ? 14 : !booking ? 11 : !results ? 15 : 10;   // the next thing this parent still has to do
 
 const terms = c => (picked() ? [[c.sT, '<ul>' + lines(lang).map(x => `<li>${x[0]}: ${x[1]}</li>`).join('') + '</ul>']] : []).concat(c.ag.items);
@@ -597,13 +598,11 @@ function draw(focus) {
     calendar();
   } else if (step === 14) {
     const W = weeks(); if (!W.some(m => iso(m) === sched.week)) sched.week = iso(W[0]);
-    ['math', 'read'].forEach(k => { if (sched[k] === undefined && ans[k] < 2) sched[k] = ans[k]; });   // start from the day they gave in the quiz
-    const group = (k, title, list) => `<h3 class="gt" id="g-${k}">${title}</h3><div class="opts${k === 'week' ? '' : ' two'}" role="group" aria-labelledby="g-${k}">${list.map(o => `<button type="button" class="opt" data-k="${k}" data-v="${o[0]}" aria-pressed="${String(sched[k]) === String(o[0])}">${o[1]}</button>`).join('')}</div>`;
-    const day = k => TIMES[k].map((x, i) => [i, `${long(plus(monday(), x[0]))}<br><span class="tm">${x[1]}</span>`]);
-    box.innerHTML = head(at(2), 84) + `<h2 id="qh" tabindex="-1">${c.sH}</h2><p style="margin-top:8px">${c.sP}</p>` +
-      group('week', c.sW, W.map(m => { const e = plus(m, -1); return [iso(m), `${fill(c.sWk, { d: fmt(m) })}<br><span class="tm">${fill(c.sWc, { e: long(e) })}</span>`]; })) +
-      group('math', c.sM, day('math')) + group('read', c.sR, day('read')) + group('exam', c.sX, day('exam')) +
-      `<p class="err" role="alert" id="serr"></p><button type="button" class="cta" id="snx">${c.sB}</button>`;
+    const G = groups(), k = G.includes(sched.at) ? sched.at : G[0]; sched.at = k;
+    const on = v => sched[k] === undefined ? ans[k] === v : sched[k] === v;   // until they pick, mark the day from the quiz
+    const list = k === 'week' ? W.map(m => [iso(m), fill(c.sWk, { d: fmt(m) }), fill(c.sWc, { e: long(plus(m, -1)) })]) : TIMES[k].map((x, i) => [i, long(plus(monday(), x[0])), x[1]]);
+    box.innerHTML = head(at(2), 81 + 6 * (G.indexOf(k) + 1) / G.length) + `<h2 id="qh" tabindex="-1">${k === 'week' ? c.sW : c.sQ[k]}</h2>` +
+      `<div class="opts" role="group" aria-labelledby="qh">${list.map(o => `<button type="button" class="opt" data-k="${k}" data-v="${o[0]}" aria-pressed="${on(o[0])}">${o[1]}<br><span class="tm">${o[2]}</span></button>`).join('')}</div><p class="sm" style="margin-top:14px">${c.sP}</p>`;
   } else if (step === 15) {
     box.innerHTML = head(at(4), 93) + `<h2 id="qh" tabindex="-1">${c.rH}</h2><p style="margin:8px 0 12px">${fill(c.rD, { d: long(plus(monday(), 6)) })}</p><div class="cal" id="cal"></div><p class="sm" id="slow"></p><p style="margin-top:16px">${c.rP}</p>`;
     calendar();
@@ -624,16 +623,15 @@ function answer(k, v) {
 $('quiz').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   const q = T.en.q[step];
-  if (b.id === 'back') return go(step === 11 ? 14 : step === 14 ? 9 : step === 9 || step === 8 ? 7 : step - 1);
+  if (b.id === 'back' && step === 14) { const G = groups(), n = G.indexOf(sched.at); if (n > 0) { sched.at = G[n - 1]; return go(14); } return go(9); }
+  if (b.id === 'back') return go(step === 11 ? 14 : step === 9 || step === 8 ? 7 : step - 1);
   if (b.id === 'pay') return pay();
   if (b.id === 'paidB') { paid = 'preview'; return go(12); }
   if (b.id === 'demoB') { if (step === 11) booking = 'preview'; else results = 'preview'; return go(due()); }
-  if (b.id === 'snx') { if (!picked()) { $('serr').textContent = T[lang].sE; return; } track('PickedClasses'); return go(due()); }
   if (b.dataset.k) {
-    const k = b.dataset.k, v = b.dataset.v; sched[k] = k === 'week' ? v : +v; save();
-    if (k === 'week') { draw(); document.querySelector(`[data-v="${v}"]`).focus({ preventScroll: true }); }
-    else { b.parentElement.querySelectorAll('button').forEach(o => o.setAttribute('aria-pressed', o === b)); $('serr').textContent = ''; }
-    return;
+    const k = b.dataset.k, G = groups(), nx = G[G.indexOf(k) + 1]; sched[k] = k === 'week' ? b.dataset.v : +b.dataset.v;
+    if (nx) { sched.at = nx; return go(14); }
+    track('PickedClasses'); return go(due());
   }
   if (b.id === 'copyB') return window.SignedCopy && SignedCopy.download(SignedCopy.load());
   if (b.id === 'snext') return typed();
