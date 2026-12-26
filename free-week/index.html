@@ -243,7 +243,7 @@ footer .in{padding-block:22px;display:grid;gap:8px}footer a{color:#fff}
 .quiz ul.tick{list-style:none;padding:0;margin-top:12px;display:grid;gap:6px;font-size:15px}
 .quiz ul.tick li{padding-left:22px;position:relative}.quiz ul.tick li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:800}
 .quiz .back{background:#EAF6EE;border-radius:10px;padding:14px 16px;margin-top:14px;font-size:15px}.quiz .back>b{font-size:17px}.quiz .back p{margin-top:10px}
-.quiz .own{display:flex;gap:12px;align-items:center;margin-top:18px;font-size:15px;line-height:1.4}.quiz .own img{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:50% 20%;flex:none}.quiz .own p{margin:0}
+.quiz .own{display:flex;gap:12px;align-items:center;margin-top:18px;font-size:15px;line-height:1.4}.quiz .own img{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:50% 0;flex:none}.quiz .own p{margin:0}
 .quiz .say{border-top:1px solid var(--line);margin-top:18px;padding-top:14px;font-size:15px}.quiz .say small{display:block;font-size:13px;color:var(--muted);margin-top:3px}
 @media(min-width:880px){.val .in{grid-template-columns:1.3fr 1fr;grid-template-rows:auto auto;gap:22px 64px;align-items:center}.vs{grid-row:1/3}.val .in>div{grid-column:2;grid-row:1}.cta.big{grid-column:2;grid-row:2}}
 </style>
@@ -578,7 +578,7 @@ function draw(focus) {
       <details class="agd"><summary>${c.agR}</summary><div class="ag" tabindex="0" role="region" aria-label="${c.agS}">${agreement(c)}</div></details>
       <p style="margin-top:12px;font-size:15px">${c.dA}</p>
       <label>${c.sgI}<input id="ini" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" data-clarity-mask="true" style="display:block;width:130px;margin-top:6px;text-transform:uppercase;font-weight:700;letter-spacing:.08em" value="${esc(sign.initials)}"></label>${EMAIL_COPY ? `<p class="sm" style="margin-top:4px">${c.sgC}</p>` : ''}<p class="err" role="alert" id="perr"></p>
-      <div class="own"><img src="${pic('sebastian.jpg')}" alt=""><p><b>${c.dF}</b><br>${c.dF2}<a href="tel:+17542524418">(754)&nbsp;252-4418</a></p></div>
+      <div class="own"><img src="${pic('sebastian-team.jpg')}" alt=""><p><b>${c.dF}</b><br>${c.dF2}<a href="tel:+17542524418">(754)&nbsp;252-4418</a></p></div>
       <button type="button" class="cta" id="pay">${c.dB}</button><p class="sm">${c.dS}</p><div id="stripe"></div><p class="say"><span class="stars" aria-hidden="true">★★★★★</span> “${c.say}”<small>${c.sayN}</small></p>`;
   } else if (step === 11) {
     box.innerHTML = head(at(3), 89) + `<h2 id="qh" tabindex="-1">${c.calH}</h2><p style="margin:8px 0 12px">${fill(c.calD, { a: long(callFrom()), b: long(callTo()) })}</p><div class="cal" id="cal"></div><p class="sm" id="slow"></p>`;
