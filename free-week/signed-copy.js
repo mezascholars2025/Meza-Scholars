@@ -3,8 +3,8 @@
 var SignedCopy = (function () {
   var KEY = 'fw_agreement', memory = null;
   var W = {
-    en: { title: 'Free Week Agreement', by: 'Signed by', ini: 'Initials', at: 'Signed on', ver: 'Agreement version', ref: 'Reference', how: 'Signed electronically at calculator.mezascholars.com by checking the acceptance box and typing initials.', page: 'Page', file: 'Meza-Scholars-Free-Week-Agreement.pdf' },
-    es: { title: 'Acuerdo de la Semana Gratis', by: 'Firmado por', ini: 'Iniciales', at: 'Fecha de firma', ver: 'Versión del acuerdo', ref: 'Referencia', how: 'Firmado electrónicamente en calculator.mezascholars.com al marcar la casilla de aceptación y escribir las iniciales.', page: 'Página', file: 'Meza-Scholars-Acuerdo-Semana-Gratis.pdf' }
+    en: { title: 'Free Week Agreement', by: 'Signed by', ini: 'Initials', at: 'Signed on', ver: 'Agreement version', ref: 'Reference', how: 'Signed electronically at calculator.mezascholars.com by typing initials.', page: 'Page', file: 'Meza-Scholars-Free-Week-Agreement.pdf' },
+    es: { title: 'Acuerdo de la Semana Gratis', by: 'Firmado por', ini: 'Iniciales', at: 'Fecha de firma', ver: 'Versión del acuerdo', ref: 'Referencia', how: 'Firmado electrónicamente en calculator.mezascholars.com al escribir las iniciales.', page: 'Página', file: 'Meza-Scholars-Acuerdo-Semana-Gratis.pdf' }
   };
   function store(sig) { memory = sig; try { localStorage.setItem(KEY, JSON.stringify(sig)); } catch (e) {} }
   function load() { if (memory) return memory; try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } }

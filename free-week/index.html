@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <title>Free SAT week | Meza Scholars</title>
-<meta name="claude:search" content="Landing page for undecided parents to try the Meza Scholars SAT Program free for a week before enrolling. Six questions, contact details, a refundable $20 deposit with an agreement, then a 30-minute call. English and Spanish. Also called the free week, trial sign-up page or lead funnel.">
+<meta name="claude:search" content="Landing page for undecided parents to try the Meza Scholars SAT Program free for a week before enrolling. Four questions, contact details, a refundable $20 deposit with an agreement, then a 30-minute call. English and Spanish. Also called the free week, trial sign-up page or lead funnel.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Not sure yet? Try the Meza Scholars SAT Program for a week before you enroll. Free, with a $20 deposit refunded when you finish. English or Spanish.">
 <meta name="robots" content="noindex">
@@ -137,6 +137,7 @@ header{position:sticky;top:0;z-index:9;background:#fff;border-bottom:1px solid v
 .cal{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:14px;min-height:120px}
 .cal iframe{min-height:690px}
 .opt[data-k]::first-letter{text-transform:uppercase}.opt .tm{font-weight:400;font-size:15px}
+.agd{margin-top:14px}.agd summary{color:var(--blue);font-weight:700;font-size:15px;cursor:pointer;padding:6px 0}.agd .ag{margin-top:6px!important}
 .demo{padding:28px 18px;text-align:center;background:var(--tint);font-size:15px}
 @media(max-width:879px){.quiz{padding:16px}}
 @media(min-width:880px){.hero .in{grid-template-columns:1fr 1fr;gap:40px;align-items:stretch}.lead{text-align:left;padding-block:62px;align-self:center}.lead .cta{display:inline-block;padding-inline:44px}.ph{height:auto;min-height:440px;position:relative;margin:0 calc((100vw - min(100vw,1080px))/-2 - 16px) 0 0;border-radius:0 0 0 210px}.ph img{position:absolute;inset:0;object-position:42% 50%}.quiz{padding:26px}}
@@ -277,7 +278,7 @@ const DEPOSIT = { amount: 20, link: 'https://buy.stripe.com/cNi00lgnicwU4OpgN477
 //   -> agreement and $20 on Stripe -> /gracias.html.
 //   Calendly books the time before the $20 is paid. To spot unpaid calls, match the "Ref: fw-..." in the
 //   Calendly answers with the same code in Stripe (client_reference_id) and in the lead sheet (lead_id).
-const AGREEMENT = '2026-12-26c';   // version parents accept; change it whenever the agreement text changes
+const AGREEMENT = '2026-12-26d';   // version parents accept; change it whenever the agreement text changes
 const CALENDAR = { en: 'free-week-consultation-30-min', es: 'consulta-semana-gratis-30-min' };
 const RESULTS = { en: 'free-week-results-call-30-min', es: 'resultados-semana-gratis-30-min' };   // Sundays 12-9 PM
 // FREE WEEK TIMES. Day = days after that week's Monday. The first call is the week before; the results call is that Sunday.
@@ -322,29 +323,27 @@ en: {
   full:'That\u2019s what we estimate from a <b>1-week trial</b>. Students in the full Meza Scholars SAT Program average <b>+180 SAT points</b> and <b class="money">$24,000</b> in scholarships.',
   valH:'What your family gets', valT:'FREE',
   val:[['A consultation on your student\u2019s SAT situation',50],['3 hours of SAT classes with David',210],['An end-of-week results call',50]],
-  quizH:'See if your student qualifies', quizS:'6 quick questions', of:'Question {n} of {t}', back:'Back',
+  quizH:'See if your student qualifies', quizS:'4 quick questions', of:'Question {n} of {t}', back:'Back',
   q:[
     {k:'grade',q:'What grade is your student in?',o:['9th grade','10th grade','11th grade','12th grade'],two:1},
     {k:'score',q:'What was their last SAT or PSAT score?',ph:'For example, 1150',next:'Next',o:['Hasn\u2019t taken it yet','Not sure'],bad:'Enter a score from 400 to 1600, or pick an option below.'},
     {k:'test',q:'When will they take the SAT next?',o:['{d} or later','Not registered yet']},
-    {k:'hard',q:'What has been hardest about raising the score?',o:['Math','Reading and Writing','Running out of time on the test','Getting started or staying consistent']},
-    {k:'worry',q:'If the score stays where it is, what worries you most?',note:'Bright Futures covers 75% or 100% of tuition at Florida public universities. The SAT score is one of the requirements.',o:['Missing Bright Futures','Paying more for college','Not getting into their first-choice school','I\u2019m not worried yet']},
     {k:'after',q:'The full program is $800 in a small group or $1,400 1-on-1. If the free week goes well, could your family start right after?',o:['Yes','Yes, with 4 payments','Not right now']}
   ],
   gateH:'The free week isn\u2019t the right fit yet', gateP:'We save it for students who can attend every class and families who could start the program if it goes well. When the timing is better, come back and book. For now, our free Bright Futures calculator shows how many points your student needs.', gateA:'Use the free calculator',
   sN:'Step {n} of 5', cH:'How do we reach you?', cP:'We need all three to hold your call.', cN:'Your free call is a full consultation on your student\u2019s SAT situation, a $50 value.', role:'I am the', roles:['Parent or guardian','Student'], studentNote:'A parent or guardian needs to complete the next step and join the call.',
-  name:'First and last name (required)', email:'Email (required)', phone:'Phone number (required)', phoneS:'We\u2019ll call this number to confirm your booking.', consent:'Meza Scholars may also text or WhatsApp me about my call and the free week (optional). Message and data rates may apply. I can reply STOP at any time.',
-  cBtn:'Choose our times', sP:'Your student needs to attend both classes and the practice test, with their camera on, and complete 180 minutes of assigned homework that week. All times are Eastern.', sW:'Which week works for your student?', sQ:{math:'Pick a day for the math class', read:'Pick a day for the reading class', exam:'Pick a time for the practice test'}, sWk:'Week of {d}', sWc:'First call by {e}', sM:'Math class', sR:'Reading class', sX:'Practice test', sF:'Results call', sFt:'Sunday, {d}, the time you picked', sT:'Your schedule', rH:'Pick a time for your results call', rD:'Choose a time on <b>{d}</b>. We\u2019ll go over the practice test and what comes next. If the test is that morning from 10 to 12, choose 1:00 PM or later.', rP:'30 minutes on Zoom, with your student and everyone who helps decide.', bad:{name:'Please enter your first and last name.',email:'Please enter a valid email.',phone:'Please enter a 10-digit phone number. We can\u2019t book the call without it.'}, pv:'By continuing you agree to our <a href="/privacy.html">Privacy Policy</a>.',
-  dH:'Last step: confirm your week with a $20 refundable deposit', dNow:'You picked your times. They aren\u2019t confirmed until the deposit is paid.', dW:'You get your $20 back when:', dP:'If you enroll, it comes off the price instead.',
-  dL:['your student attends both classes and the practice test, completes 180 minutes of assigned homework, and you join the results call','your student doesn\u2019t qualify, or we can\u2019t hold the consultation','you cancel at least 24 hours before the consultation'], dHw:'<b>Why the homework matters:</b> the growth we estimate for this week assumes your student completes all 180 minutes.', dK:'We keep it only if you miss a call, class or practice test without notice, if the 180 minutes of homework aren\u2019t done, or if you cancel after the consultation.',
-  dA:'I\u2019m the student\u2019s parent or legal guardian, and I agree to the Free Week Agreement above.', dE:'Please check the box to accept the agreement.', dB:'Pay the $20 deposit',
+  name:'Parent\u2019s first and last name', email:'Email', phone:'Phone number', phoneS:'We\u2019ll call this number to confirm your booking.', consent:'Meza Scholars may also text or WhatsApp me about my call and the free week (optional). Message and data rates may apply. I can reply STOP at any time.',
+  cBtn:'Choose class times', sP:'Your student takes one math class, one reading class and a practice test, with their camera on, and does 180 minutes of homework. Times are Eastern.', sW:'Which week works for your student?', sQ:{math:'Pick a day for the math class', read:'Pick a day for the reading class', exam:'Pick a time for the practice test'}, sWk:'Week of {d}', sWc:'First call by {e}', sM:'Math class', sR:'Reading class', sX:'Practice test', sF:'Results call', sFt:'Sunday, {d}, the time you picked', sT:'Your schedule', rH:'Pick your results call', rD:'<b>{d}</b>, 30 minutes on Zoom with your student and everyone who helps decide.', rP:'30 minutes on Zoom, with your student and everyone who helps decide.', bad:{name:'Please enter your first and last name.',email:'Please enter a valid email.',phone:'Please enter a 10-digit phone number. We can\u2019t book the call without it.'}, pv:'By continuing you agree to our <a href="/privacy.html">Privacy Policy</a>.',
+  dH:'Last step: $20 refundable deposit', dNow:'This confirms all the times you picked.', dW:'You get it back when your student:', dP:'We also refund it if your student doesn\u2019t qualify, or if you cancel at least 24 hours before the first call. If you enroll, it comes off the price. Otherwise, we keep it.',
+  dL:['attends both classes and the practice test', 'completes 180 minutes of assigned homework, which the growth we estimate depends on', 'joins you on the results call'], agR:'Read the Free Week Agreement', rL:'Choose 1:00 PM or later, since the practice test ends at noon.',
+  dA:'I\u2019m the student\u2019s parent or legal guardian, and I agree to the Free Week Agreement.', dE:'Please check the box to accept the agreement.', dB:'Pay the $20 deposit',
   dF:'Sebastian Meza, founder', dF2:'Any problem with your deposit? Call me: ', sgC:'We\u2019ll email you a signed copy.',
-  dS:'Stripe protects your card, and we never see the full number. The charge shows as MEZA SCHOLARS. We won\u2019t charge your card again unless you enroll and approve it.', dOff:'Online deposits aren\u2019t open yet. Please call us at (754) 252-4418.',
+  dS:'Secure payment by Stripe. We won\u2019t charge your card again unless you enroll and approve it.', dOff:'Online deposits aren\u2019t open yet. Please call us at (754) 252-4418.',
   dDemo:'Practice mode: Stripe\u2019s secure payment page opens here. No card is charged.', dDemoB:'Continue as if the deposit was paid',
   sayN:'Juan Carlos Hurtado Angarita, Google review', say:'Definitely a worthwhile investment in her education and future.',
-  sgI:'Your initials (this is your signature)', sgN:'Parent or guardian\u2019s full name', sgE:'Type your initials to sign.', sgNE:'Type the parent or guardian\u2019s full name.', copyB:'Download my signed copy',
+  sgI:'Type your initials to sign', sgN:'Parent or guardian\u2019s full name', sgE:'Type your initials to sign.', sgNE:'Type the parent or guardian\u2019s full name.', copyB:'Download my signed copy',
   okB:'Text us to confirm', okT:'Hi, I\u2019m confirming my free week call. My name is ',
-  calH:'Pick a time for your first call', calD:'Choose a day from <b>{a}</b> to <b>{b}</b>, the week before classes start. At the end, a $20 refundable deposit confirms everything.', paidH:'Deposit received. You\u2019re booked.', paidP:'Taking you to your schedule…', paidA:'Continue', calP:'It\u2019s 30 minutes on Zoom. We\u2019ll go over your answers, tell you if your student qualifies, and get them ready for the week. Everyone who helps decide should join.',
+  calH:'Pick your first call', calD:'Choose a day from <b>{a}</b> to <b>{b}</b>. It\u2019s 30 minutes on Zoom with your student and everyone who helps decide. The $20 refundable deposit comes last.', paidH:'Deposit received. You\u2019re booked.', paidP:'Taking you to your schedule…', paidA:'Continue', calP:'It\u2019s 30 minutes on Zoom. We\u2019ll go over your answers, tell you if your student qualifies, and get them ready for the week. Everyone who helps decide should join.',
   confH:'Please confirm your call.', confP:'We\u2019ll contact you after you book. If you don\u2019t confirm in the days that follow, we\u2019ll cancel the call and refund your deposit so another family can have that time.',
   loading:'Loading the calendar\u2026', slow:'Calendar not loading? Refresh the page, or call (754) 252-4418 and we\u2019ll book it for you.',
   prac:'Practice mode: nothing is booked, charged or sent', demo:'Practice mode: this is the real calendar, so don\u2019t book in it. Look around, then tap:', demoB:'Continue as if I booked',
@@ -373,7 +372,7 @@ en: {
     ['9. Who can use it','One free week per student, for high school students. A parent or legal guardian who is at least 18 must accept this agreement.'],
     ['10. Recorded calls','We may record our calls to improve our service. We\u2019ll tell you at the start, and you can ask us not to.'],
     ['11. Law and contact','Florida law applies. If this agreement and our Terms of Service differ about the free week, this agreement applies. Questions: mezascholars2025@gmail.com or (754) 252-4418.'],
-    ['How you accept','You accept this agreement by checking the box, typing your initials as your signature, and paying the deposit. You can download a signed copy after you pay.']] },
+    ['How you accept','You accept this agreement by typing your initials as your signature and paying the deposit. You can download a signed copy after you pay.']] },
   faqH:'Common questions', faq:[['Why is there a deposit?','David holds class time for each student. A small deposit keeps those spots for families who plan to use them, and you get it back when you finish the week.'],['Is a 50-point increase guaranteed?','No. It\u2019s our estimate of the typical increase a student sees in the trial week. How much your student improves depends on their starting score, attendance and homework.'],['Who qualifies?','High school students with an SAT ahead of them who can attend both classes and the practice test that week, and whose families could start the full program if it goes well. We go over it with you on the call.'],['What happens after the free week?','We go over how it went on the results call. Then you decide. If you continue, your $20 comes off the price. If not, we refund it.'],['What if I need to move my call?','Use the reschedule link in your confirmation email at least 24 hours before. You can do that once at no cost.']],
   disc:'SAT® is a trademark of the College Board, which is not affiliated with Meza Scholars.', priv:'Privacy', terms:'Terms',
   n:{none:'No score yet is fine. We\u2019ll work out a starting point together on the call.',
@@ -388,29 +387,27 @@ es: {
   full:'Es lo que estimamos con una <b>prueba de 1 semana</b>. En el Programa SAT completo de Meza Scholars, los estudiantes suben en promedio <b>+180 puntos SAT</b> y ganan <b class="money">$24,000</b> en becas.',
   valH:'Lo que recibe tu familia', valT:'GRATIS',
   val:[['Una consulta sobre la situación de tu hijo/a con el SAT',50],['3 horas de clases SAT con David',210],['Una llamada de resultados al final de la semana',50]],
-  quizH:'Mira si tu hijo/a califica', quizS:'6 preguntas rápidas', of:'Pregunta {n} de {t}', back:'Atrás',
+  quizH:'Mira si tu hijo/a califica', quizS:'4 preguntas rápidas', of:'Pregunta {n} de {t}', back:'Atrás',
   q:[
     {k:'grade',q:'¿En qué grado está tu hijo/a?',o:['9º grado','10º grado','11º grado','12º grado'],two:1},
     {k:'score',q:'¿Cuál fue su último puntaje de SAT o PSAT?',ph:'Por ejemplo, 1150',next:'Seguir',o:['Todavía no lo ha tomado','No estoy seguro/a'],bad:'Escribe un puntaje de 400 a 1600 o elige una opción de abajo.'},
     {k:'test',q:'¿Cuándo tomará el próximo SAT?',o:['{d} o después','Todavía no está inscrito/a']},
-    {k:'hard',q:'¿Qué ha sido lo más difícil para subir el puntaje?',o:['Matemáticas','Lectura y escritura','No le alcanza el tiempo en el examen','Empezar o ser constante']},
-    {k:'worry',q:'Si el puntaje se queda donde está, ¿qué te preocupa más?',note:'Bright Futures cubre el 75% o el 100% de la matrícula en las universidades públicas de Florida. El puntaje del SAT es uno de los requisitos.',o:['Perder Bright Futures','Pagar más por la universidad','Que no entre a su universidad preferida','Todavía no me preocupa']},
     {k:'after',q:'El programa completo cuesta $800 en grupo pequeño o $1,400 en clases 1 a 1. Si la semana gratis sale bien, ¿podría tu familia empezar enseguida?',o:['Sí','Sí, con 4 pagos','Por ahora no']}
   ],
   gateH:'La semana gratis todavía no es lo indicado', gateP:'La reservamos para estudiantes que pueden asistir a todas las clases y familias que podrían empezar el programa si sale bien. Cuando sea mejor momento, vuelve y reserva. Por ahora, nuestra calculadora gratis de Bright Futures te muestra cuántos puntos necesita tu hijo/a.', gateA:'Usar la calculadora gratis',
   sN:'Paso {n} de 5', cH:'¿Cómo te contactamos?', cP:'Necesitamos los tres datos para reservar tu llamada.', cN:'Tu llamada gratis es una consulta completa sobre la situación de tu hijo/a con el SAT, con un valor de $50.', role:'Soy', roles:['Padre, madre o tutor legal','Estudiante'], studentNote:'Tu padre, madre o tutor legal debe completar el siguiente paso y conectarse a la llamada.',
-  name:'Nombre y apellido (obligatorio)', email:'Correo electrónico (obligatorio)', phone:'Número de teléfono (obligatorio)', phoneS:'Te llamaremos a este número para confirmar tu reserva.', consent:'Meza Scholars también puede enviarme mensajes de texto o escribirme por WhatsApp sobre mi llamada y la semana gratis (opcional). Pueden aplicar tarifas de mensajes y datos. Puedo responder STOP cuando quiera.',
-  cBtn:'Elegir nuestros horarios', sP:'Tu hijo/a debe asistir a las dos clases y al examen de práctica, con la cámara encendida, y completar 180 minutos de tarea asignada esa semana. Todos los horarios son en hora del este.', sW:'¿Qué semana le conviene a tu hijo/a?', sQ:{math:'Elige el día de la clase de matemáticas', read:'Elige el día de la clase de lectura', exam:'Elige la hora del examen de práctica'}, sWk:'Semana del {d}', sWc:'Primera llamada a más tardar el {e}', sM:'Clase de matemáticas', sR:'Clase de lectura', sX:'Examen de práctica', sF:'Llamada de resultados', sFt:'domingo, {d}, a la hora que elegiste', sT:'Tu horario', rH:'Elige la hora de tu llamada de resultados', rD:'Elige una hora el <b>{d}</b>. Revisaremos el examen de práctica y los próximos pasos. Si el examen es esa mañana de 10 a 12, elige la 1:00 PM o más tarde.', rP:'30 minutos por Zoom, con tu hijo/a y todos los que ayudan a decidir.', bad:{name:'Escribe tu nombre y apellido.',email:'Escribe un correo válido.',phone:'Escribe un teléfono de 10 dígitos. No podemos reservar la llamada sin él.'}, pv:'Al continuar aceptas nuestra <a href="/privacy.html">Política de Privacidad</a>.',
-  dH:'Último paso: confirma tu semana con un depósito reembolsable de $20', dNow:'Ya elegiste tus horarios. No quedan confirmados hasta que pagues el depósito.', dW:'Te devolvemos tus $20 cuando:', dP:'Si te inscribes, se descuentan del precio.',
-  dL:['tu hijo/a asiste a las dos clases y al examen de práctica, completa 180 minutos de tarea asignada, y te conectas a la llamada de resultados','tu hijo/a no califica, o no podemos realizar la consulta','cancelas al menos 24 horas antes de la consulta'], dHw:'<b>Por qué importa la tarea:</b> el aumento que estimamos para esta semana supone que tu hijo/a completa los 180 minutos.', dK:'Solo nos quedamos con él si faltan a una llamada, clase o examen de práctica sin avisar, si no se completan los 180 minutos de tarea, o si cancelas después de la consulta.',
-  dA:'Soy el padre, la madre o el tutor legal del estudiante y acepto el Acuerdo de la Semana Gratis de arriba.', dE:'Marca la casilla para aceptar el acuerdo.', dB:'Pagar el depósito de $20',
+  name:'Nombre y apellido del padre, madre o tutor', email:'Correo electrónico', phone:'Número de teléfono', phoneS:'Te llamaremos a este número para confirmar tu reserva.', consent:'Meza Scholars también puede enviarme mensajes de texto o escribirme por WhatsApp sobre mi llamada y la semana gratis (opcional). Pueden aplicar tarifas de mensajes y datos. Puedo responder STOP cuando quiera.',
+  cBtn:'Elegir horarios de clase', sP:'Tu hijo/a toma una clase de matemáticas, una de lectura y un examen de práctica, con la cámara encendida, y hace 180 minutos de tarea. Los horarios son en hora del este.', sW:'¿Qué semana le conviene a tu hijo/a?', sQ:{math:'Elige el día de la clase de matemáticas', read:'Elige el día de la clase de lectura', exam:'Elige la hora del examen de práctica'}, sWk:'Semana del {d}', sWc:'Primera llamada a más tardar el {e}', sM:'Clase de matemáticas', sR:'Clase de lectura', sX:'Examen de práctica', sF:'Llamada de resultados', sFt:'domingo, {d}, a la hora que elegiste', sT:'Tu horario', rH:'Elige tu llamada de resultados', rD:'<b>{d}</b>, 30 minutos por Zoom con tu hijo/a y todos los que ayudan a decidir.', rP:'30 minutos por Zoom, con tu hijo/a y todos los que ayudan a decidir.', bad:{name:'Escribe tu nombre y apellido.',email:'Escribe un correo válido.',phone:'Escribe un teléfono de 10 dígitos. No podemos reservar la llamada sin él.'}, pv:'Al continuar aceptas nuestra <a href="/privacy.html">Política de Privacidad</a>.',
+  dH:'Último paso: depósito reembolsable de $20', dNow:'Con esto confirmas todos los horarios que elegiste.', dW:'Te lo devolvemos cuando tu hijo/a:', dP:'También te lo devolvemos si tu hijo/a no califica o si cancelas al menos 24 horas antes de la primera llamada. Si te inscribes, se descuenta del precio. En otro caso, nos quedamos con él.',
+  dL:['asiste a las dos clases y al examen de práctica', 'completa 180 minutos de tarea asignada, de la que depende el aumento que estimamos', 'se conecta contigo a la llamada de resultados'], agR:'Leer el Acuerdo de la Semana Gratis', rL:'Elige la 1:00 PM o más tarde, porque el examen de práctica termina a mediodía.',
+  dA:'Soy el padre, la madre o el tutor legal del estudiante y acepto el Acuerdo de la Semana Gratis.', dE:'Marca la casilla para aceptar el acuerdo.', dB:'Pagar el depósito de $20',
   dF:'Sebastian Meza, fundador', dF2:'¿Algún problema con tu depósito? Llámame: ', sgC:'Te enviaremos una copia firmada por correo.',
-  dS:'Stripe protege tu tarjeta y nosotros nunca vemos el número completo. El cargo aparece como MEZA SCHOLARS. No volveremos a cobrar tu tarjeta a menos que te inscribas y lo apruebes.', dOff:'Los depósitos en línea todavía no están abiertos. Llámanos al (754) 252-4418.',
+  dS:'Pago seguro con Stripe. No volveremos a cobrar tu tarjeta a menos que te inscribas y lo apruebes.', dOff:'Los depósitos en línea todavía no están abiertos. Llámanos al (754) 252-4418.',
   dDemo:'Modo de práctica: aquí se abre la página de pago segura de Stripe. No se cobra ninguna tarjeta.', dDemoB:'Continuar como si se hubiera pagado',
   sayN:'Juan Carlos Hurtado Angarita, reseña de Google traducida del inglés', say:'Sin duda, una inversión que vale la pena para su educación y su futuro.',
-  sgI:'Tus iniciales (son tu firma)', sgN:'Nombre completo del padre, madre o tutor', sgE:'Escribe tus iniciales para firmar.', sgNE:'Escribe el nombre completo del padre, madre o tutor.', copyB:'Descargar mi copia firmada',
+  sgI:'Escribe tus iniciales para firmar', sgN:'Nombre completo del padre, madre o tutor', sgE:'Escribe tus iniciales para firmar.', sgNE:'Escribe el nombre completo del padre, madre o tutor.', copyB:'Descargar mi copia firmada',
   okB:'Confirmar por mensaje', okT:'Hola, confirmo mi llamada de la semana gratis. Mi nombre es ',
-  calH:'Elige la hora de tu primera llamada', calD:'Elige un día del <b>{a}</b> al <b>{b}</b>, la semana antes de las clases. Al final, un depósito reembolsable de $20 confirma todo.', paidH:'Depósito recibido. Tu semana está reservada.', paidP:'Te llevamos a tu horario…', paidA:'Continuar', calP:'Son 30 minutos por Zoom. Revisaremos tus respuestas, te diremos si tu hijo/a califica y lo prepararemos para la semana. Deben conectarse todos los que ayudan a decidir.',
+  calH:'Elige tu primera llamada', calD:'Elige un día del <b>{a}</b> al <b>{b}</b>. Son 30 minutos por Zoom con tu hijo/a y todos los que ayudan a decidir. El depósito reembolsable de $20 va al final.', paidH:'Depósito recibido. Tu semana está reservada.', paidP:'Te llevamos a tu horario…', paidA:'Continuar', calP:'Son 30 minutos por Zoom. Revisaremos tus respuestas, te diremos si tu hijo/a califica y lo prepararemos para la semana. Deben conectarse todos los que ayudan a decidir.',
   confH:'Por favor, confirma tu llamada.', confP:'Te contactaremos después de que reserves. Si no confirmas en los días siguientes, cancelaremos la llamada y te reembolsaremos el depósito para darle ese espacio a otra familia.',
   loading:'Cargando el calendario\u2026', slow:'¿El calendario no carga? Actualiza la página o llama al (754) 252-4418 y te la reservamos.',
   prac:'Modo de práctica: no se reserva, cobra ni envía nada', demo:'Modo de práctica: este es el calendario real, así que no reserves en él. Míralo y luego toca:', demoB:'Continuar como si hubiera reservado',
@@ -439,7 +436,7 @@ es: {
     ['9. Quién puede usarla','Una semana gratis por estudiante, para estudiantes de high school. Debe aceptar este acuerdo un padre, una madre o un tutor legal de al menos 18 años.'],
     ['10. Llamadas grabadas','Podemos grabar nuestras llamadas para mejorar el servicio. Te avisaremos al comenzar y puedes pedirnos que no lo hagamos.'],
     ['11. Ley y contacto','Se aplican las leyes de Florida. Si este acuerdo y nuestros Términos del Servicio difieren sobre la semana gratis, se aplica este acuerdo. Preguntas: mezascholars2025@gmail.com o (754) 252-4418.'],
-    ['Cómo lo aceptas','Aceptas este acuerdo al marcar la casilla, escribir tus iniciales como firma y pagar el depósito. Puedes descargar una copia firmada después de pagar.']] },
+    ['Cómo lo aceptas','Aceptas este acuerdo al escribir tus iniciales como firma y pagar el depósito. Puedes descargar una copia firmada después de pagar.']] },
   faqH:'Preguntas frecuentes', faq:[['¿Por qué hay un depósito?','David aparta horas de clase para cada estudiante. Un depósito pequeño guarda esos lugares para las familias que los van a usar, y te lo devolvemos al terminar la semana.'],['¿Está garantizado subir 50 puntos?','No. Es nuestra estimación del aumento típico de un estudiante en la semana de prueba. Cuánto mejore tu hijo/a depende de su puntaje inicial, su asistencia y su tarea.'],['¿Quién califica?','Estudiantes de high school que tienen un SAT por delante y pueden asistir a las dos clases y al examen de práctica de esa semana, con familias que podrían empezar el programa completo si sale bien. Lo revisamos contigo en la llamada.'],['¿Qué pasa después de la semana gratis?','Revisamos cómo le fue en la llamada de resultados. Después, tú decides. Si sigues, los $20 se descuentan del precio. Si no, te los reembolsamos.'],['¿Y si necesito cambiar mi llamada?','Usa el enlace para reprogramar en tu correo de confirmación al menos 24 horas antes. Puedes hacerlo una vez sin costo.']],
   disc:'SAT® es una marca registrada del College Board, que no está afiliado con Meza Scholars.', priv:'Privacidad', terms:'Términos',
   n:{none:'No tener puntaje todavía está bien. En la llamada definimos juntos el punto de partida.',
@@ -453,7 +450,7 @@ const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
 let store = {}; try { if (!PREVIEW) store = JSON.parse(sessionStorage.getItem('fw') || '{}'); } catch (e) {}
 let lang = (params.get('lang') || store.lang || (navigator.language || 'en').slice(0, 2)).toLowerCase() === 'es' ? 'es' : 'en';
-let step = store.step || 0; if (step === 6 || step === 7) step = 5;   // visits saved when the quiz had 8 questions
+let step = store.step || 0; if (step > 3 && step < 8) step = 3;   // visits saved when the quiz was longer
 let  ans = store.ans || {}, me = {}, err = '';
 me = store.me || {};
 const lead = store.lead || 'fw-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);   // matches the payment to the answers
@@ -524,23 +521,18 @@ const plus = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
 const today = () => { const p = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' }).split('-'); return new Date(+p[0], p[1] - 1, +p[2]); };   // Florida's date
 const monday = () => { const p = sched.week.split('-'); return new Date(+p[0], p[1] - 1, +p[2]); };
 const long = (d, l) => d.toLocaleDateString((l || lang) === 'es' ? 'es-US' : 'en-US', { weekday: 'long', month: 'long', day: 'numeric' });
-// Weeks on offer: the first call must fit in the week before, Monday to Sunday, within Calendly's booking window.
-function weeks() {
-  const t = today(), next = plus(t, (8 - t.getDay()) % 7 || 7), out = [];
-  for (let i = 0; i < 6 && out.length < 2; i++) {
-    const m = plus(next, 7 * i), from = i ? plus(m, -7) : t;
-    if (!i && t.getDay() === 0) continue;                       // Sunday: too late for classes that start tomorrow
-    if (i && plus(t, CONSULT_DAYS) < plus(from, 2)) break;      // fewer than 3 days to book the first call
-    if (!SKIP_WEEKS.includes(iso(m))) out.push(m);
-  }
-  return out.length ? out : [plus(next, 7)];
+// The free week on offer: next week, so the first call fits before it. From Saturday on, the week after that.
+function week() {
+  const t = today(), w = t.getDay(); let m = plus(t, w === 6 ? 9 : w === 0 ? 8 : 8 - w);
+  while (SKIP_WEEKS.includes(iso(m))) m = plus(m, 7);
+  return iso(m);
 }
 const callFrom = () => { const a = plus(monday(), -7), t = today(); return a > t ? a : t; };
 const callTo = () => { const a = plus(monday(), -1), b = plus(today(), CONSULT_DAYS); return a < b ? a : b; };
 const slot = (k, i, l) => long(plus(monday(), TIMES[k][i][0]), l) + ', ' + TIMES[k][i][1];
 const picked = () => sched.week && ['math', 'read', 'exam'].every(k => sched[k] >= 0);
 const lines = l => { const c = T[l]; return [[c.sM, slot('math', sched.math, l)], [c.sR, slot('read', sched.read, l)], [c.sX, slot('exam', sched.exam, l)], [c.sF, fill(c.sFt, { d: plus(monday(), 6).toLocaleDateString(l === 'es' ? 'es-US' : 'en-US', { month: 'long', day: 'numeric' }) })]]; };
-const groups = () => (weeks().length > 1 ? ['week'] : []).concat('math', 'read', 'exam');   // one screen each
+const groups = () => ['math', 'read', 'exam'];   // one screen each
 const due = () => !picked() ? 14 : !booking ? 11 : !results ? 15 : 10;   // the next thing this parent still has to do
 
 const terms = c => (picked() ? [[c.sT, '<ul>' + lines(lang).map(x => `<li>${x[0]}: ${x[1]}</li>`).join('') + '</ul>']] : []).concat(c.ag.items);
@@ -575,34 +567,31 @@ function draw(focus) {
   } else if (step === 8) {
     box.innerHTML = head(c.quizH, 92) + `<h2 id="qh" tabindex="-1">${c.gateH}</h2><p style="margin-top:12px">${c.gateP}</p><a class="cta" href="/calculator/?lang=${lang}">${c.gateA}</a>`;
   } else if (step === 9) {
-    box.innerHTML = head(at(1), 80) + `<h2 id="qh" tabindex="-1">${c.cH}</h2><p class="note" style="margin:10px 0 8px">${c.cN}</p><p class="sm" style="margin-top:4px">${c.cP}</p><form id="cf" novalidate data-clarity-mask="true">
-      <label>${c.role}<select id="role"><option value="parent">${c.roles[0]}</option><option value="student"${me.role === 'student' ? ' selected' : ''}>${c.roles[1]}</option></select></label>
-      <p class="sm" id="sn"${me.role === 'student' ? '' : ' hidden'}>${c.studentNote}</p>
+    box.innerHTML = head(at(1), 80) + `<h2 id="qh" tabindex="-1">${c.cH}</h2><form id="cf" novalidate data-clarity-mask="true">
       <label>${c.name}<input id="name" required autocomplete="name" value="${esc(me.name || '')}"></label>
       <label>${c.email}<input id="email" type="email" required autocomplete="email" value="${esc(me.email || '')}"></label>
       <label>${c.phone}<input id="phone" type="tel" required autocomplete="tel" aria-describedby="ps" value="${esc(me.phone || '')}"></label><p class="sm" id="ps" style="margin-top:4px">${c.phoneS}</p>
       <label class="chk"><input type="checkbox" id="ok"${me.ok ? ' checked' : ''}><span>${c.consent}</span></label>
       <p class="err" role="alert" id="ferr"></p><button class="cta">${c.cBtn}</button><p class="sm">${c.pv}</p></form>`;
   } else if (step === 10) {
-    box.innerHTML = head(at(5), 97) + `<h2 id="qh" tabindex="-1">${c.dH}</h2><p class="note" style="margin:10px 0 8px">${c.dNow}</p><div class="back"><b>${c.dW}</b><ul class="tick">${c.dL.map(i => `<li>${i}</li>`).join('')}</ul><p>${c.dHw}</p><p>${c.dP}</p></div><p class="sm">${c.dK}</p>
-      <div class="ag" tabindex="0" role="region" aria-label="${c.agS}">${agreement(c)}</div>
-      <label class="chk"><input type="checkbox" id="agree"><span>${c.dA}</span></label>
-      ${me.role === 'student' ? `<label>${c.sgN}<input id="signer" autocomplete="off" data-clarity-mask="true" value="${esc(sign.name)}"></label>` : ''}
+    box.innerHTML = head(at(5), 97) + `<h2 id="qh" tabindex="-1">${c.dH}</h2><p style="margin-top:8px">${c.dNow}</p><div class="back"><b>${c.dW}</b><ul class="tick">${c.dL.map(i => `<li>${i}</li>`).join('')}</ul></div><p class="sm">${c.dP}</p>
+      <details class="agd"><summary>${c.agR}</summary><div class="ag" tabindex="0" role="region" aria-label="${c.agS}">${agreement(c)}</div></details>
+      <p style="margin-top:12px;font-size:15px">${c.dA}</p>
       <label>${c.sgI}<input id="ini" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" data-clarity-mask="true" style="display:block;width:130px;margin-top:6px;text-transform:uppercase;font-weight:700;letter-spacing:.08em" value="${esc(sign.initials)}"></label>${EMAIL_COPY ? `<p class="sm" style="margin-top:4px">${c.sgC}</p>` : ''}<p class="err" role="alert" id="perr"></p>
       <div class="own"><img src="${pic('sebastian.jpg')}" alt=""><p><b>${c.dF}</b><br>${c.dF2}<a href="tel:+17542524418">(754)&nbsp;252-4418</a></p></div>
       <button type="button" class="cta" id="pay">${c.dB}</button><p class="sm">${c.dS}</p><div id="stripe"></div><p class="say"><span class="stars" aria-hidden="true">★★★★★</span> “${c.say}”<small>${c.sayN}</small></p>`;
   } else if (step === 11) {
-    box.innerHTML = head(at(3), 89) + `<h2 id="qh" tabindex="-1">${c.calH}</h2><p style="margin:8px 0 12px">${fill(c.calD, { a: long(callFrom()), b: long(callTo()) })}</p><div class="cal" id="cal"></div><p class="sm" id="slow"></p><p style="margin-top:16px">${c.calP}</p>`;
+    box.innerHTML = head(at(3), 89) + `<h2 id="qh" tabindex="-1">${c.calH}</h2><p style="margin:8px 0 12px">${fill(c.calD, { a: long(callFrom()), b: long(callTo()) })}</p><div class="cal" id="cal"></div><p class="sm" id="slow"></p>`;
     calendar();
   } else if (step === 14) {
-    const W = weeks(); if (!W.some(m => iso(m) === sched.week)) sched.week = iso(W[0]);
+    sched.week = week();
     const G = groups(), k = G.includes(sched.at) ? sched.at : G[0]; sched.at = k;
     const on = v => sched[k] === v;
-    const list = k === 'week' ? W.map(m => [iso(m), fill(c.sWk, { d: fmt(m) }), fill(c.sWc, { e: long(plus(m, -1)) })]) : TIMES[k].map((x, i) => [i, long(plus(monday(), x[0])), x[1]]);
-    box.innerHTML = head(at(2), 81 + 6 * (G.indexOf(k) + 1) / G.length) + `<h2 id="qh" tabindex="-1">${k === 'week' ? c.sW : c.sQ[k]}</h2>` +
-      `<div class="opts" role="group" aria-labelledby="qh">${list.map(o => `<button type="button" class="opt" data-k="${k}" data-v="${o[0]}" aria-pressed="${on(o[0])}">${o[1]}<br><span class="tm">${o[2]}</span></button>`).join('')}</div><p class="sm" style="margin-top:14px">${c.sP}</p>`;
+    const list = TIMES[k].map((x, i) => [i, long(plus(monday(), x[0])), x[1]]);
+    box.innerHTML = head(at(2), 81 + 6 * (G.indexOf(k) + 1) / G.length) + `<h2 id="qh" tabindex="-1">${c.sQ[k]}</h2>` +
+      `<div class="opts" role="group" aria-labelledby="qh">${list.map(o => `<button type="button" class="opt" data-k="${k}" data-v="${o[0]}" aria-pressed="${on(o[0])}">${o[1]}<br><span class="tm">${o[2]}</span></button>`).join('')}</div>${k === 'math' ? `<p class="sm" style="margin-top:14px">${c.sP}</p>` : ''}`;
   } else if (step === 15) {
-    box.innerHTML = head(at(4), 93) + `<h2 id="qh" tabindex="-1">${c.rH}</h2><p style="margin:8px 0 12px">${fill(c.rD, { d: long(plus(monday(), 6)) })}</p><div class="cal" id="cal"></div><p class="sm" id="slow"></p><p style="margin-top:16px">${c.rP}</p>`;
+    box.innerHTML = head(at(4), 93) + `<h2 id="qh" tabindex="-1">${c.rH}</h2><p style="margin:8px 0 12px">${fill(c.rD, { d: long(plus(monday(), 6)) })}${sched.exam === 3 ? ' ' + c.rL : ''}</p><div class="cal" id="cal"></div><p class="sm" id="slow"></p>`;
     calendar();
   } else if (step === 13) {
     box.innerHTML = `<div class="prog"><i style="width:100%"></i></div><h2 id="qh" tabindex="-1">${c.paidH}</h2><p style="margin-top:12px">${c.paidP}</p><a class="cta" href="${esc(thanks())}">${c.paidA}</a>`;
@@ -627,7 +616,7 @@ $('quiz').addEventListener('click', e => {
   if (b.id === 'paidB') { paid = 'preview'; go(13); setTimeout(() => { location.href = thanks(); }, 1500); return; }
   if (b.id === 'demoB') { if (step === 11) booking = 'preview'; else results = 'preview'; return go(due()); }
   if (b.dataset.k) {
-    const k = b.dataset.k, G = groups(), nx = G[G.indexOf(k) + 1]; sched[k] = k === 'week' ? b.dataset.v : +b.dataset.v;
+    const k = b.dataset.k, G = groups(), nx = G[G.indexOf(k) + 1]; sched[k] = +b.dataset.v;
     if (nx) { sched.at = nx; return go(14); }
     track('PickedClasses'); return go(due());
   }
@@ -641,8 +630,8 @@ function typed() {
   answer('score', Math.round(s / 10) * 10);
 }
 $('quiz').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'score') { e.preventDefault(); typed(); } });
-$('quiz').addEventListener('input', e => { if (['ini', 'signer', 'agree'].includes(e.target.id)) $('perr').textContent = ''; if (e.target.id === 'ini') sign.initials = e.target.value; if (e.target.id === 'signer') sign.name = e.target.value; if (e.target.closest('#cf')) { read(); $('ferr').textContent = ''; e.target.removeAttribute('aria-invalid'); $('sn').hidden = me.role !== 'student'; } });
-function read() { me = { role: $('role').value, name: $('name').value.trim(), email: $('email').value.trim(), phone: $('phone').value.trim(), ok: $('ok').checked }; }
+$('quiz').addEventListener('input', e => { if (['ini', 'signer', 'agree'].includes(e.target.id)) $('perr').textContent = ''; if (e.target.id === 'ini') sign.initials = e.target.value; if (e.target.id === 'signer') sign.name = e.target.value; if (e.target.closest('#cf')) { read(); $('ferr').textContent = ''; e.target.removeAttribute('aria-invalid'); } });
+function read() { me = { role: 'parent', name: $('name').value.trim(), email: $('email').value.trim(), phone: $('phone').value.trim(), ok: $('ok').checked }; }
 
 // ---------- contact details, then calendar ----------
 function answers(l) {
@@ -668,9 +657,7 @@ $('quiz').addEventListener('submit', e => {
 const sign = { name: '', initials: '' };
 function pay() {                      // after a time is picked: agreement, then Stripe
   const c = T[lang];
-  if (!$('agree').checked) { $('perr').textContent = c.dE; $('agree').focus(); return; }
-  sign.initials = $('ini').value.replace(/[^\p{L}]/gu, '').toUpperCase(); sign.name = $('signer') ? $('signer').value.trim() : me.name;
-  if (sign.name.length < 2) { $('perr').textContent = c.sgNE; $('signer').focus(); return; }
+  sign.initials = $('ini').value.replace(/[^\p{L}]/gu, '').toUpperCase(); sign.name = me.name;
   if (sign.initials.length < 2 || sign.initials.length > 5) { $('perr').textContent = c.sgE; $('ini').focus(); return; }
   const at = new Date().toISOString();
   if (window.SignedCopy) SignedCopy.store({ lang, name: sign.name, initials: sign.initials, at, version: AGREEMENT, ref: lead, intro: c.ag.intro, items: terms(c) });
