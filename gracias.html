@@ -262,10 +262,12 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
       <span class="en">That way everyone hears the same plan, gets their questions answered and is on the same page about the Bright Futures goals.</span>
     </li>
     <li class="fw" hidden>
-      <strong class="es">Así será la semana, si califica</strong>
-      <strong class="en">What the week looks like, if you qualify</strong>
-      <span class="es">3 horas de clases por Zoom con David, con cámara encendida: matemáticas lunes o martes, lectura miércoles o jueves. Hay tarea después de cada clase y usted recibe una nota de voz sobre cómo le fue.</span>
-      <span class="en">3 hours of Zoom classes with David, camera on: math Monday or Tuesday, reading Wednesday or Thursday. There's homework after each class, and you get a voice message about how it went.</span>
+      <strong class="es">Guarde su horario, si califica</strong>
+      <strong class="en">Save your schedule, if you qualify</strong>
+      <span class="es" id="fw-es">Dos clases por Zoom con David, un examen de práctica y una llamada de resultados el domingo.</span>
+      <span class="en" id="fw-en">Two Zoom classes with David, a practice test, and a results call on Sunday.</span>
+      <span class="es">Su hijo/a debe asistir a las dos clases y al examen de práctica con la cámara encendida. Le enviaremos los enlaces antes de que empiece la semana.</span>
+      <span class="en">Your student needs to attend both classes and the practice test with their camera on. We'll send you the links before the week starts.</span>
     </li>
   </ol>
 
@@ -351,6 +353,13 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
   if (params.get('offer') === 'freeweek') {
     document.querySelectorAll('.fw').forEach(function (e) { e.hidden = false; });
     document.getElementById('back-link').style.display = 'none';
+    try {   // the class and practice test times they chose on this device
+      var plan = JSON.parse(localStorage.getItem('fw_schedule') || 'null');
+      if (plan) ['es', 'en'].forEach(function (l) {
+        var box = document.getElementById('fw-' + l); box.textContent = '';
+        plan[l].forEach(function (x) { var d = document.createElement('div'), b = document.createElement('b'); b.textContent = x[0] + ': '; d.append(b, x[1]); d.style.margin = '4px 0'; box.append(d); });
+      });
+    } catch (e) {}
     var signed = window.SignedCopy && SignedCopy.load();
     if (signed) {
       SignedCopy.show(signed, document.getElementById('fw-copy-text'));
