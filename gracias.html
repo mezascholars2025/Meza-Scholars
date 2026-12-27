@@ -342,7 +342,7 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
       var text = d.toLocaleString(l === 'en' ? 'en-US' : 'es-US', {
         weekday: 'long', month: 'long', day: 'numeric',
         hour: 'numeric', minute: '2-digit',
-        timeZone: 'America/New_York', timeZoneName: 'short'
+        timeZone: params.get('offer') === 'freeweek' ? undefined : 'America/New_York', timeZoneName: 'short'   // free week: the family's own time zone
       });
       el.textContent = (l === 'en' ? 'Your call: ' : 'Su llamada: ') + text;
       el.style.display = 'block';
