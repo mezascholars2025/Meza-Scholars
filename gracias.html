@@ -195,6 +195,10 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
   }
   .btn-primary { background: var(--navy); color: #ffffff; }
   .btn-secondary { background: transparent; color: var(--navy); border: 2px solid var(--navy); }
+  .plan { background: var(--cream); border-radius: 12px; padding: 4px 16px 14px; margin-top: 18px; text-align: left; }
+  .plan .row { padding: 11px 0; border-bottom: 1px solid var(--cream-dark); font-size: 15px; line-height: 1.4; }
+  .plan .row b { display: block; color: var(--navy-dark); font-size: 16px; }
+  .plan p { font-size: 14px; color: #4A5878; margin-top: 12px; }
   .nowrap { white-space: nowrap; }
   .foot { margin-top: 24px; font-size: 13px; color: #6B7896; text-align: center; }
   .foot a { color: var(--navy); }
@@ -227,27 +231,26 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
   </p>
   <p class="when" id="when"></p>
 
+  <!-- Free-week bookings only (?offer=freeweek): the schedule they picked, first -->
+  <div class="fw plan" hidden>
+    <div class="es" id="fw-es">Dos clases por Zoom con David, un examen de práctica y una llamada de resultados el domingo.</div>
+    <div class="en" id="fw-en">Two Zoom classes with David, a practice test, and a results call on Sunday.</div>
+    <p class="es">Las clases y el examen quedan confirmados cuando veamos en la primera llamada que su hijo/a califica.</p>
+    <p class="en">The classes and the test go ahead once we confirm on the first call that your student qualifies.</p>
+  </div>
+
   <h2>
     <span class="es">Para aprovechar al máximo la llamada:</span>
     <span class="en">To get the most out of the call:</span>
   </h2>
   <ol>
-    <!-- Free-week bookings only (?offer=freeweek) -->
-    <li class="fw" hidden>
-      <strong class="es">Confirme su llamada</strong>
-      <strong class="en">Confirm your call</strong>
-      <span class="es">Toque el botón y envíe el mensaje. Si no la confirma en los días siguientes, la cancelaremos y le reembolsaremos el depósito para darle ese espacio a otra familia.</span>
-      <span class="en">Tap the button and send the text. If you don't confirm in the days that follow, we'll cancel it and refund your deposit so another family can have that time.</span>
-      <a class="btn btn-primary" id="fw-confirm" style="margin-top:12px" href="sms:+17542524418">
-        <span class="es">Confirmar por mensaje</span>
-        <span class="en">Text us to confirm</span>
-      </a>
-    </li>
     <li>
       <strong class="es">Revise su correo</strong>
       <strong class="en">Check your email</strong>
-      <span class="es">Le enviamos la confirmación con el enlace de Zoom. Agréguela a su calendario para no olvidarla.</span>
-      <span class="en">We sent your confirmation with the Zoom link. Add it to your calendar so you don't miss it.</span>
+      <span class="es" data-mail="0">Le enviamos la confirmación con el enlace de Zoom. Agréguela a su calendario para no olvidarla.</span>
+      <span class="es" data-mail="1" hidden>En unos minutos recibirá su horario, todos los enlaces de Zoom y el enlace para la cuenta de su hijo/a. Si no lo ve, revise spam.</span>
+      <span class="en" data-mail="0">We sent your confirmation with the Zoom link. Add it to your calendar so you don't miss it.</span>
+      <span class="en" data-mail="1" hidden>In a few minutes you'll get your schedule, every Zoom link, and the link to your student's account. If you don't see it, look in spam.</span>
     </li>
     <li>
       <strong class="es">Tenga a mano el último puntaje</strong>
@@ -261,13 +264,12 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
       <span class="es">Así todos escuchan el mismo plan, hacen sus preguntas y quedan en la misma página sobre las metas para Bright Futures.</span>
       <span class="en">That way everyone hears the same plan, gets their questions answered and is on the same page about the Bright Futures goals.</span>
     </li>
+    <!-- Free-week bookings only (?offer=freeweek) -->
     <li class="fw" hidden>
-      <strong class="es">Guarde su horario, si califica</strong>
-      <strong class="en">Save your schedule, if you qualify</strong>
-      <span class="es" id="fw-es">Dos clases por Zoom con David, un examen de práctica y una llamada de resultados el domingo.</span>
-      <span class="en" id="fw-en">Two Zoom classes with David, a practice test, and a results call on Sunday.</span>
-      <span class="es">Su hijo/a debe asistir a las dos clases y al examen de práctica con la cámara encendida, y completar 180 minutos de tarea asignada antes de la llamada de resultados para recuperar el depósito. <span data-mail="0">Le enviaremos los enlaces antes de que empiece la semana.</span><span data-mail="1" hidden><b>Revise su correo: en unos minutos recibirá su horario, todos los enlaces de Zoom y el enlace para la cuenta de su hijo/a. Si no lo ve, revise spam.</b></span></span>
-      <span class="en">To get the deposit back, your student needs to attend both classes and the practice test with their camera on, and complete 180 minutes of assigned homework before the results call. <span data-mail="0">We'll send you the links before the week starts.</span><span data-mail="1" hidden><b>Check your email: in a few minutes you'll get your schedule, every Zoom link, and the link to your student's account. If you don't see it, look in spam.</b></span></span>
+      <strong class="es">Recupere su depósito</strong>
+      <strong class="en">Get your $20 back</strong>
+      <span class="es">Su hijo/a debe asistir a las dos clases y al examen de práctica con la cámara encendida, y terminar los 180 minutos de tarea antes de la llamada de resultados. Conéctese con su hijo/a a esa llamada.</span>
+      <span class="en">Your student needs to attend both classes and the practice test with their camera on, and finish the 180 minutes of homework before the results call. Join that call together.</span>
     </li>
   </ol>
 
@@ -283,7 +285,11 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
     </details>
   </div>
 
-  <p class="note">
+  <p class="note fw" hidden>
+    <span class="es">¿Surgió algo? Llámenos o escríbanos lo antes posible. Meza Scholars puede hacer excepciones para reprogramar, a su criterio.</span>
+    <span class="en">Something came up? Call or text us as soon as you can. Rescheduling exceptions can be made at the discretion of Meza Scholars.</span>
+  </p>
+  <p class="note" id="move">
     <span class="es">¿Necesita cambiar la hora? Use el enlace de su correo de confirmación para reprogramar. Preferimos moverla a que se pierda la llamada.</span>
     <span class="en">Need a different time? Use the link in your confirmation email to reschedule. We'd rather move it than have you miss it.</span>
   </p>
@@ -325,7 +331,6 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
     showWhen(l);
     var back = document.getElementById('back-link');
     if (back) back.href = l === 'en' ? '/?lang=en' : '/';
-    document.getElementById('fw-confirm').href = 'sms:+17542524418?&body=' + encodeURIComponent(l === 'en' ? "Hi, I'm confirming my free week call. My name is " : 'Hola, confirmo mi llamada de la semana gratis. Mi nombre es ');
   }
   document.querySelectorAll('.lang button').forEach(function (b) {
     b.addEventListener('click', function () { setLang(b.getAttribute('data-set')); });
@@ -345,7 +350,7 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
         timeZone: params.get('offer') === 'freeweek' ? undefined : 'America/New_York', timeZoneName: 'short'   // free week: the family's own time zone
       });
       el.textContent = (l === 'en' ? 'Your call: ' : 'Su llamada: ') + text;
-      el.style.display = 'block';
+      el.style.display = el.hidden ? 'none' : 'block';
     } catch (e) {}
   }
 
@@ -353,12 +358,14 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
   if (params.get('offer') === 'freeweek') {
     document.querySelectorAll('.fw').forEach(function (e) { e.hidden = false; });
     document.getElementById('back-link').style.display = 'none';
+    document.getElementById('move').style.display = 'none';
     try { if (localStorage.getItem('fw_mail') === '1') document.querySelectorAll('[data-mail]').forEach(function (e) { e.hidden = e.dataset.mail === '0'; }); } catch (e) {}
     try {   // the class and practice test times they chose on this device
       var plan = JSON.parse(localStorage.getItem('fw_schedule') || 'null');
+      if (plan) document.getElementById('when').hidden = true;   // the first call is already in the list
       if (plan) ['es', 'en'].forEach(function (l) {
         var box = document.getElementById('fw-' + l); box.textContent = '';
-        plan[l].forEach(function (x) { var d = document.createElement('div'), b = document.createElement('b'); b.textContent = x[0] + ': '; d.append(b, x[1]); d.style.margin = '4px 0'; box.append(d); });
+        plan[l].forEach(function (x) { var d = document.createElement('div'), b = document.createElement('b'); b.textContent = x[0]; d.className = 'row'; d.append(b, x[1]); box.append(d); });
       });
     } catch (e) {}
     var signed = window.SignedCopy && SignedCopy.load();
@@ -367,8 +374,12 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
       document.getElementById('fw-copy-dl').addEventListener('click', function () { SignedCopy.download(signed); });
       document.getElementById('fw-copy').hidden = false;
     }
-    document.querySelector('.sub .es').textContent = 'Llamada gratis de 30 minutos con Meza Scholars por Zoom, para ver si califica para la semana gratis.';
-    document.querySelector('.sub .en').textContent = 'Free 30-minute call with Meza Scholars on Zoom, to see if you qualify for the free week.';
+    document.querySelector('.sub .es').textContent = 'Recibimos su depósito de $20. Este es su horario.';
+    document.querySelector('.sub .en').textContent = 'We received your $20 deposit. Here\'s your schedule.';
+    document.querySelector('h1 .es').textContent = '¡Listo! Su semana SAT gratis está reservada.';
+    document.querySelector('h1 .en').textContent = 'You\'re all set! Your free SAT week is booked.';
+    document.querySelector('h2 .es').textContent = 'Para prepararse:';
+    document.querySelector('h2 .en').textContent = 'To get ready:';
   }
 
   setLang(lang);
