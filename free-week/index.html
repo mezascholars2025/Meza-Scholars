@@ -137,7 +137,23 @@ header{position:sticky;top:0;z-index:9;background:#fff;border-bottom:1px solid v
 .cal{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:14px;min-height:120px}
 .cal iframe{min-height:690px}
 .opt[data-k]::first-letter{text-transform:uppercase}.opt .tm{font-weight:400;font-size:15px}
-.days,.hrs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.days .opt,.hrs .opt{text-align:center;padding:10px 4px;font-size:15px;line-height:1.25}.days .opt::first-letter{text-transform:uppercase}.days .opt[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}.hrs{border-top:1px solid #D9E3F5;padding-top:12px}
+.pick{display:grid;gap:10px;margin-top:18px}
+.slot{display:flex;align-items:center;gap:14px;width:100%;font-family:inherit;text-align:left;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px 12px 12px;cursor:pointer}
+.slot .dt{flex:none;width:52px;border-radius:9px;background:var(--tint);text-align:center;padding:7px 0 6px;line-height:1.1}
+.slot .dt small{display:block;font-size:12px;font-weight:600;color:var(--muted);text-transform:capitalize}.slot .dt b{font-size:21px;color:var(--navy)}
+.slot .tx{flex:1;font-size:17px;font-weight:700;line-height:1.3}.slot .tx::first-letter{text-transform:uppercase}.slot .tx small{display:block;font-size:15px;font-weight:400;color:var(--muted)}
+.slot svg{flex:none;color:#8FA6CF}
+.slot[aria-pressed=true]{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+.gh{font-size:16px;line-height:1.35;color:var(--ink);margin-top:20px}.gh::first-letter{text-transform:uppercase}
+.gl{font-size:14px;color:var(--muted);margin-top:14px}
+.tms{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}.tms.w2{grid-template-columns:1fr 1fr}
+.tm1{font-family:inherit;font-size:16px;font-weight:600;line-height:1.2;color:var(--navy);background:var(--tint);border:1px solid transparent;border-radius:9px;min-height:46px;padding:8px 2px;cursor:pointer;font-variant-numeric:tabular-nums}
+.tm1[aria-pressed=true]{background:var(--navy);color:#fff}
+.wk{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:2px;margin-top:18px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.wd{font-family:inherit;border:0;background:none;color:var(--muted);font-size:13px;line-height:1.2;padding:4px 0;cursor:pointer;text-transform:capitalize}
+.wd b{display:grid;place-items:center;width:min(42px,100%);aspect-ratio:1;margin:5px auto 0;border-radius:50%;font-size:17px;color:var(--navy);font-variant-numeric:tabular-nums}
+.wd[aria-pressed=true]{color:var(--navy);font-weight:700}.wd[aria-pressed=true] b{background:var(--navy);color:#fff}
+@media(hover:hover){.slot:hover{border-color:var(--blue)}.tm1:not([aria-pressed=true]):hover{background:#E3ECFB}.wd:not([aria-pressed=true]):hover b{background:var(--tint)}}
 .agd{margin-top:14px}.agd summary{color:var(--blue);font-weight:700;font-size:15px;cursor:pointer;padding:6px 0}.agd .ag{margin-top:6px!important}
 .demo{padding:28px 18px;text-align:center;background:var(--tint);font-size:15px}
 @media(max-width:879px){.quiz{padding:16px}}
@@ -349,7 +365,7 @@ en: {
   sayN:'Juan Carlos Hurtado Angarita, Google review', say:'Definitely a worthwhile investment in her education and future.',
   sgI:'Type your initials to sign', sgN:'Parent or guardian\u2019s full name', sgE:'Type your initials to sign.', sgNE:'Type the parent or guardian\u2019s full name.', copyB:'Download my signed copy',
   okB:'Text us to confirm', okT:'Hi, I\u2019m confirming my free week call. My name is ',
-  calN:'30 minutes on Zoom with your student and everyone who helps decide. Times are Eastern.', dayL:'Pick a day', finding:'Finding open times\u2026', wait:'One moment\u2026', noSave:'We couldn\u2019t save your times. Please try again, or call (754) 252-4418.', sC:'First call', calH:'Pick your first call', calD:'Choose a day from <b>{a}</b> to <b>{b}</b>. It\u2019s 30 minutes on Zoom with your student and everyone who helps decide. The $20 refundable deposit comes last.', paidH:'Deposit received. You\u2019re booked.', paidP:'Taking you to your schedule…', paidA:'Continue', calP:'It\u2019s 30 minutes on Zoom. We\u2019ll go over your answers, tell you if your student qualifies, and get them ready for the week. Everyone who helps decide should join.',
+  calN:'30 minutes on Zoom. Times are Eastern.', who:'Please join with your student and everyone who helps decide.', dayPart:['Morning','Afternoon','Evening'], dayL:'Pick a day', finding:'Finding open times\u2026', wait:'One moment\u2026', noSave:'We couldn\u2019t save your times. Please try again, or call (754) 252-4418.', sC:'First call', calH:'Pick your first call', calD:'Choose a day from <b>{a}</b> to <b>{b}</b>. It\u2019s 30 minutes on Zoom with your student and everyone who helps decide. The $20 refundable deposit comes last.', paidH:'Deposit received. You\u2019re booked.', paidP:'Taking you to your schedule…', paidA:'Continue', calP:'It\u2019s 30 minutes on Zoom. We\u2019ll go over your answers, tell you if your student qualifies, and get them ready for the week. Everyone who helps decide should join.',
   confH:'Please confirm your call.', confP:'We\u2019ll contact you after you book. If you don\u2019t confirm in the days that follow, we\u2019ll cancel the call and refund your deposit so another family can have that time.',
   loading:'Loading the calendar\u2026', slow:'Calendar not loading? Refresh the page, or call (754) 252-4418 and we\u2019ll book it for you.',
   prac:'Practice mode: nothing is booked, charged or sent', demo:'Practice mode: this is the real calendar, so don\u2019t book in it. Look around, then tap:', demoB:'Continue as if I booked',
@@ -413,7 +429,7 @@ es: {
   sayN:'Juan Carlos Hurtado Angarita, reseña de Google traducida del inglés', say:'Sin duda, una inversión que vale la pena para su educación y su futuro.',
   sgI:'Escribe tus iniciales para firmar', sgN:'Nombre completo del padre, madre o tutor', sgE:'Escribe tus iniciales para firmar.', sgNE:'Escribe el nombre completo del padre, madre o tutor.', copyB:'Descargar mi copia firmada',
   okB:'Confirmar por mensaje', okT:'Hola, confirmo mi llamada de la semana gratis. Mi nombre es ',
-  calN:'30 minutos por Zoom con tu hijo/a y todos los que ayudan a decidir. Los horarios son en hora del este.', dayL:'Elige un día', finding:'Buscando horarios\u2026', wait:'Un momento\u2026', noSave:'No pudimos guardar tus horarios. Inténtalo de nuevo o llama al (754) 252-4418.', sC:'Primera llamada', calH:'Elige tu primera llamada', calD:'Elige un día del <b>{a}</b> al <b>{b}</b>. Son 30 minutos por Zoom con tu hijo/a y todos los que ayudan a decidir. El depósito reembolsable de $20 va al final.', paidH:'Depósito recibido. Tu semana está reservada.', paidP:'Te llevamos a tu horario…', paidA:'Continuar', calP:'Son 30 minutos por Zoom. Revisaremos tus respuestas, te diremos si tu hijo/a califica y lo prepararemos para la semana. Deben conectarse todos los que ayudan a decidir.',
+  calN:'30 minutos por Zoom, en hora del este.', who:'Conéctate con tu hijo/a y todos los que ayudan a decidir.', dayPart:['Mañana','Tarde','Noche'], dayL:'Elige un día', finding:'Buscando horarios\u2026', wait:'Un momento\u2026', noSave:'No pudimos guardar tus horarios. Inténtalo de nuevo o llama al (754) 252-4418.', sC:'Primera llamada', calH:'Elige tu primera llamada', calD:'Elige un día del <b>{a}</b> al <b>{b}</b>. Son 30 minutos por Zoom con tu hijo/a y todos los que ayudan a decidir. El depósito reembolsable de $20 va al final.', paidH:'Depósito recibido. Tu semana está reservada.', paidP:'Te llevamos a tu horario…', paidA:'Continuar', calP:'Son 30 minutos por Zoom. Revisaremos tus respuestas, te diremos si tu hijo/a califica y lo prepararemos para la semana. Deben conectarse todos los que ayudan a decidir.',
   confH:'Por favor, confirma tu llamada.', confP:'Te contactaremos después de que reserves. Si no confirmas en los días siguientes, cancelaremos la llamada y te reembolsaremos el depósito para darle ese espacio a otra familia.',
   loading:'Cargando el calendario\u2026', slow:'¿El calendario no carga? Actualiza la página o llama al (754) 252-4418 y te la reservamos.',
   prac:'Modo de práctica: no se reserva, cobra ni envía nada', demo:'Modo de práctica: este es el calendario real, así que no reserves en él. Míralo y luego toca:', demoB:'Continuar como si hubiera reservado',
@@ -595,12 +611,14 @@ function draw(focus) {
     sched.week = week();
     const G = groups(), k = G.includes(sched.at) ? sched.at : G[0]; sched.at = k;
     const on = v => sched[k] === v;
-    const list = TIMES[k].map((x, i) => [i, long(plus(monday(), x[0])), x[1]]);
-    box.innerHTML = head(at(2), 81 + 6 * (G.indexOf(k) + 1) / G.length) + `<h2 id="qh" tabindex="-1">${c.sQ[k]}</h2>` +
-      `<div class="opts" role="group" aria-labelledby="qh">${list.map(o => `<button type="button" class="opt" data-k="${k}" data-v="${o[0]}" aria-pressed="${on(o[0])}">${o[1]}<br><span class="tm">${o[2]}</span></button>`).join('')}</div>${k === 'math' ? `<p class="sm" style="margin-top:14px">${c.sP}</p>` : ''}`;
+    const day = x => plus(monday(), x[0]), part = (d, o) => d.toLocaleDateString(lang === 'es' ? 'es-US' : 'en-US', o);
+    const list = k === 'exam'   // the practice test: two times under each day
+      ? [...new Set(TIMES[k].map(x => x[0]))].map(n => `<h3 class="gh" id="gh${n}">${long(day([n]))}</h3><div class="tms w2" role="group" aria-labelledby="gh${n}">` + TIMES[k].map((x, i) => x[0] === n ? `<button type="button" class="tm1" data-k="${k}" data-v="${i}" aria-pressed="${on(i)}">${x[1]}</button>` : '').join('') + '</div>').join('')
+      : `<div class="pick" role="group" aria-labelledby="qh">${TIMES[k].map((x, i) => `<button type="button" class="slot" data-k="${k}" data-v="${i}" aria-pressed="${on(i)}"><span class="dt"><small>${part(day(x), { month: 'short' })}</small><b>${day(x).getDate()}</b></span><span class="tx">${part(day(x), { weekday: 'long' })}<small>${x[1]}</small></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>`).join('')}</div>`;
+    box.innerHTML = head(at(2), 81 + 6 * (G.indexOf(k) + 1) / G.length) + `<h2 id="qh" tabindex="-1">${c.sQ[k]}</h2>` + list + (k === 'math' ? `<p class="sm" style="margin-top:16px">${c.sP}</p>` : '');
   } else if (step === 15) {
     const say = fill(c.rD, { d: long(plus(monday(), 6)) });
-    box.innerHTML = head(at(4), 93) + `<h2 id="qh" tabindex="-1">${c.rH}</h2><p id="calP" style="margin:8px 0 0">${say}</p><div id="cal"><p class="sm" style="margin-top:14px">${c.finding}</p></div><p class="sm" id="slow"></p>`;
+    box.innerHTML = head(at(4), 93) + `<h2 id="qh" tabindex="-1">${c.rH}</h2><p id="calP" style="margin:8px 0 0">${c.calN}</p><div id="cal"><p class="sm" style="margin-top:14px">${c.finding}</p></div><p class="sm" id="slow"></p>`;
     times('results', say + (sched.exam === 3 ? ' ' + c.rL : ''));
   } else if (step === 13) {
     box.innerHTML = `<div class="prog"><i style="width:100%"></i></div><h2 id="qh" tabindex="-1">${c.paidH}</h2><p style="margin-top:12px">${c.paidP}</p><a class="cta" href="${esc(thanks())}">${c.paidA}</a>`;
@@ -713,9 +731,13 @@ async function times(kind, calendlyText) {
   const loc = l === 'es' ? 'es-US' : 'en-US', part = (x, o) => new Date(x).toLocaleString(loc, { ...o, timeZone: 'America/New_York' });
   const days = {}; list.forEach(x => (days[part(x, { year: 'numeric', month: 'numeric', day: 'numeric' })] ||= []).push(x));
   const keys = Object.keys(days), was = kind === 'results' ? sched.res : sched.call;
+  const hour = x => +new Date(x).toLocaleString('en-US', { hour: 'numeric', hourCycle: 'h23', timeZone: 'America/New_York' });
   const show = k => {
-    $('cal').innerHTML = (keys.length > 1 ? `<div class="days" role="group" aria-label="${T[l].dayL}">${keys.map((d, i) => `<button type="button" class="opt" data-day="${i}" aria-pressed="${d === k}">${part(days[d][0], { weekday: 'short' })}<br>${part(days[d][0], { month: 'short', day: 'numeric' })}</button>`).join('')}</div>` : '') +
-      `<div class="hrs" role="group" aria-labelledby="qh">${days[k].map(x => `<button type="button" class="opt" data-call="${x}" aria-pressed="${x === was}">${part(x, { hour: 'numeric', minute: '2-digit' })}</button>`).join('')}</div>`;
+    const parts = [[], [], []]; days[k].forEach(x => parts[hour(x) < 12 ? 0 : hour(x) < (l === 'es' ? 18 : 17) ? 1 : 2].push(x));
+    $('cal').innerHTML = (keys.length > 1 ? `<div class="wk" role="group" aria-label="${T[l].dayL}">${keys.map((d, i) => `<button type="button" class="wd" data-day="${i}" aria-pressed="${d === k}" aria-label="${part(days[d][0], { weekday: 'long', month: 'long', day: 'numeric' })}">${part(days[d][0], { weekday: 'short' })}<b>${part(days[d][0], { day: 'numeric' })}</b></button>`).join('')}</div>` : '') +
+      `<h3 class="gh">${part(days[k][0], { weekday: 'long', month: 'long', day: 'numeric' })}</h3>` +
+      parts.map((p, n) => p.length ? `<p class="gl" id="gl${n}">${T[l].dayPart[n]}</p><div class="tms" role="group" aria-labelledby="gl${n}">${p.map(x => { const t = part(x, { hour: 'numeric', minute: '2-digit' }); return `<button type="button" class="tm1" data-call="${x}" aria-label="${t}" aria-pressed="${x === was}">${t.replace(/\s*[ap]\.?\s*m\.?$/i, '')}</button>`; }).join('')}</div>` : '').join('') +
+      `<p class="sm" style="margin-top:18px">${T[l].who}</p>`;
     $('cal').querySelectorAll('[data-day]').forEach(b => b.onclick = () => { show(keys[+b.dataset.day]); $('cal').querySelector('[data-day="' + b.dataset.day + '"]').focus(); });
   };
   show(keys.find(k => days[k].includes(was)) || keys[0]);
