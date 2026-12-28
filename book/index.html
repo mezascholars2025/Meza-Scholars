@@ -282,6 +282,7 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
 // ============================================================
 (function () {
   var params = new URLSearchParams(location.search);
+  try { sessionStorage.removeItem('fwcall'); } catch (e) {}   // a free-week visit earlier in this tab shouldn't change this thank-you page
   var lang = (params.get('lang') || '').toLowerCase() === 'en' ? 'en' : 'es';
 
   var T = {

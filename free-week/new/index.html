@@ -178,34 +178,19 @@ header{position:sticky;top:0;z-index:9;background:#fff;border-bottom:1px solid v
 
 <style>
 .ask{scroll-margin-top:100px}
-.calbox{max-width:none}
-.calbox h2{font-size:clamp(22px,2.6vw,28px)}
-.calbox .calp{font-size:16px;margin-top:8px;max-width:46em}
-.calbox .hint{font-size:14px;color:var(--muted);margin-top:6px}
-#calendly-embed{min-width:280px;min-height:700px;margin:14px -8px 0}
-#calendly-embed iframe{min-height:700px}
-.cal-loading{padding:40px 16px;text-align:center;color:var(--muted);font-size:15px}
-.cal-slow{display:none;text-align:center;padding:10px 8px 0}.cal-slow.show{display:block}
-.cal-fb{font-size:14px;color:var(--muted);text-align:center;margin-top:8px}
-#qs{margin-top:16px}#qs .opts{max-width:560px}#qs .row{max-width:560px}
-.calbox .qof{font-size:14px;font-weight:700;color:var(--muted);margin:0}
-.calbox #qh{font-size:20px;line-height:1.3;color:var(--navy);margin:4px 0 0}
-.calbox .qback{border:0;background:none;color:var(--blue);font:inherit;font-size:15px;font-weight:700;cursor:pointer;padding:10px 0 0}
-.calbox .ans{font-size:15px;background:var(--tint);border-radius:10px;padding:10px 12px}
-.calbox .ans button{border:0;background:none;color:var(--blue);font:inherit;font-weight:700;cursor:pointer;padding:0 0 0 6px}
-@media(max-width:879px){.ask{padding-block:18px 26px}.calbox{padding:16px 12px;display:flex;flex-direction:column}#calendly-embed{margin:6px -8px 0}.calbox .calp,.calbox .hint{order:3}.calbox .calp{margin-top:14px}.cal-slow,.cal-fb{order:2}}
-/* phones: the calendar comes right after the title, the explanation below it (same idea as /book/) */
+.go{max-width:none;text-align:center}
+.go h2{font-size:clamp(24px,3vw,32px)}
+.go ol{list-style:none;padding:0;margin:18px auto 0;display:grid;gap:12px;max-width:640px;text-align:left}
+.go li{display:flex;gap:12px;align-items:flex-start;font-size:17px;line-height:1.45}
+.go li b{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;font-size:16px}
+.go .cta{display:block;max-width:420px;margin:22px auto 0;font-size:19px;padding:18px 24px}
+.go .sm{margin-top:12px}
 </style>
-<section class="ask" id="book"><div class="in wide"><div class="quiz calbox">
-  <h2 data-t="calH"></h2>
-  <p class="calp" data-h="calP"></p>
-  <p class="hint" data-t="calHint"></p>
-  <div id="qs" aria-live="polite"></div>
-  <div id="calwrap" hidden>
-  <div id="calendly-embed"><div class="cal-loading" data-t="loading"></div></div>
-  <div class="cal-slow" id="cal-slow"><a class="cta" id="slow-link" href="#" target="_blank" rel="noopener" data-t="slowB"></a></div>
-  <p class="cal-fb" id="cal-fb"></p>
-  </div>
+<section class="ask" id="book"><div class="in"><div class="quiz go">
+  <h2 data-t="goH"></h2>
+  <ol><li><b>1</b><span data-h="go1"></span></li><li><b>2</b><span data-h="go2"></span></li><li><b>3</b><span data-h="go3"></span></li></ol>
+  <a class="cta" href="#book" data-t="ctaQ"></a>
+  <p class="sm" data-t="goS"></p>
 </div></div></section>
 <style>
 .lede{font-size:17px;margin-top:12px;max-width:42em}
@@ -313,18 +298,14 @@ footer .in{padding-block:22px;display:grid;gap:8px}footer a{color:#fff}
 {
 // ============================================================
 // FREE WEEK, CALL-ONLY PAGE (Dec 28, 2026)
-// The ad promises the free week; this page only books the free 30-minute call.
+// The ad promises the free week. Every button goes to /free-week/book/, a page with only the calendar
+// (the free-week call events in Calendly, which ask the same questions as the regular consults).
 // On the call Sebastian explains the free week, books the classes, practice test
 // and results call, and explains the $20 deposit (also in the last FAQ).
-// CALENDAR: the 30-minute Calendly events for this offer. Before the calendar, the same questions as
-// the regular consults (Spanish adds the citizenship question); answers are prefilled into the booking notes.
-// Tracking: Meta "Lead" when a call is booked (the free-week ad sets optimize for
-// Lead), "SelectedTime" when a time is picked; Clarity tag freeweek =
-// CalendarSeen / TimeSelected / CallBooked. Then /gracias.html?offer=fwcall,
-// which fires Schedule and the Google Ads conversion like every booking.
-// ?preview=1 or ?mstest=1: nothing is sent to Meta, Google or Clarity.
+// This page tags Clarity (freeweek = HowItWorksSeen / BookClicked / Shared). The booking page sends
+// Meta "Lead" when a call is booked, then /gracias.html?offer=fwcall.
+// ?preview=1 or ?mstest=1: nothing is sent to Meta, Google or Clarity (passed on to the booking page).
 // ============================================================
-const CALENDAR = { en: 'free-week-consultation-30-min', es: 'consulta-semana-gratis-30-min' };
 const SAT_DATES = ['2027-03-06','2027-05-01','2027-06-05','2027-08-28','2027-09-18','2027-10-02','2027-11-06','2027-12-04','2028-03-04'];
 const SHARE_URL = 'https://calculator.mezascholars.com/free-week/';
 const STUDENTS = [{"n": "Samantha H.", "img": "samantha.jpg", "a": 1180, "b": 1430, "m": 41000, "en": "University of Florida", "es": "University of Florida"}, {"n": "Yakori Y.", "gain": 260, "m": 19000, "en": "in 10 weeks", "es": "en 10 semanas"}, {"n": "Joshua V.", "img": "joshua-profile.jpg", "a": 1110, "b": 1240, "m": 19000, "en": "University of South Florida", "es": "University of South Florida"}];
@@ -386,7 +367,12 @@ const T = {
   "shOk": "Copied",
   "prac": "Practice mode: tracking is off. The calendar is real, so cancel any test booking.",
   "dep": "*Based on estimates.",
-  "ctaQ": "Book my free call",
+  "ctaQ": "Book my free week",
+  "goH": "How the free week works",
+  "go1": "<b style=\"all:unset;font-weight:700\">Book a free 30-minute call.</b> Pick a time that works for you.",
+  "go2": "On the call, we go over your student’s SAT situation and <b style=\"all:unset;font-weight:700\">set up the classes and practice test</b> with you.",
+  "go3": "Your student takes 2 live classes with David, a practice test, and you get a results call at the end of the week.",
+  "goS": "The free week is a trial of our full SAT program.",
   "calH": "Book your free 30-minute call",
   "calP": "We’ll go over your student’s SAT situation, walk you through the free week and, if it’s a good fit, set up the classes and practice test with you. <b>The free week is a trial of our full SAT program.</b>",
   "calHint": "Zoom call · Please join with your student · You’ll get a confirmation by email",
@@ -509,7 +495,12 @@ const T = {
   "shOk": "Copiado",
   "prac": "Modo de práctica: no se registra nada. El calendario es real, así que cancela cualquier reserva de prueba.",
   "dep": "*Basado en estimaciones.",
-  "ctaQ": "Reservar mi llamada gratis",
+  "ctaQ": "Reservar mi semana gratis",
+  "goH": "Cómo funciona la semana gratis",
+  "go1": "<b style=\"all:unset;font-weight:700\">Reserva una llamada gratis de 30 minutos.</b> Elige la hora que te convenga.",
+  "go2": "En la llamada revisamos la situación de tu hijo/a con el SAT y <b style=\"all:unset;font-weight:700\">programamos contigo las clases y el examen de práctica</b>.",
+  "go3": "Tu hijo/a toma 2 clases en vivo con David y un examen de práctica, y al final de la semana tienes una llamada de resultados.",
+  "goS": "La semana gratis es una prueba de nuestro programa SAT completo.",
   "calH": "Reserva tu llamada gratis de 30 minutos",
   "calP": "Revisaremos la situación de tu hijo/a con el SAT, te explicaremos la semana gratis y, si es una buena opción, programaremos contigo las clases y el examen de práctica. <b>La semana gratis es una prueba de nuestro programa SAT completo.</b>",
   "calHint": "Llamada por Zoom · Conéctate con tu hijo/a · Recibirás la confirmación por correo",
@@ -657,114 +648,30 @@ function text() {
   tr.innerHTML = REVIEWS.map(r => `<article><div class="gwho"><span class="gi" aria-hidden="true">${esc(r.n[0].toUpperCase())}</span><span>${esc(r.n)}<span class="stars" role="img" aria-label="5/5">★★★★★</span></span></div><p class="gtx">${esc(r[lang])}</p><button type="button" class="gmore" hidden>${c.rMore}</button><small>${r.o === lang ? (lang === 'en' ? 'Google review' : 'Reseña de Google') : c.gTr}</small></article>`).join('');
   tr.querySelectorAll('.gtx').forEach(p => { p.nextElementSibling.hidden = p.scrollHeight <= p.clientHeight + 2; });
   $('gprev').setAttribute('aria-label', c.gPrev); $('gnext').setAttribute('aria-label', c.gNext);
-  $('cal-fb').innerHTML = fill(c.fb, { u: esc(calUrl()) });
-  $('slow-link').href = calUrl();
 }
 document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => {
   if (b.dataset.lang === lang) return;
-  lang = b.dataset.lang; text(); if (answered() && !$('calwrap').hidden) loadCalendar(); else { $('calwrap').hidden = true; qStep = T[lang].qs.findIndex(q => ans[q.k] === undefined); if (qStep < 0) qStep = T[lang].qs.length; drawQs(); }
+  lang = b.dataset.lang; text(); links();
   try { history.replaceState(null, '', location.pathname + '?' + (p => (p.set('lang', lang), p))(new URLSearchParams(location.search)).toString()); } catch (e) {}
 }));
 $('gtrack').addEventListener('click', e => { const b = e.target.closest('.gmore'); if (!b) return; const p = b.previousElementSibling, o = p.classList.toggle('open'); b.textContent = T[lang][o ? 'rLess' : 'rMore']; });
 [['gprev', -1], ['gnext', 1]].forEach(([id, d]) => $(id).addEventListener('click', () => { const t = $('gtrack'); t.scrollBy({ left: d * t.clientWidth * .95, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); }));
 document.querySelector('.fineprint').addEventListener('click', () => document.querySelectorAll('#five details').forEach(d => d.open = true));
 
-// ---------- a few questions before the calendar (same as the regular consults) ----------
-// English: grade and last score. Spanish: also citizenship/green card (Bright Futures requires it).
-// The answers go into the Calendly booking's notes box (a1), so they show up on the booking.
-let ans = {}; try { ans = JSON.parse(sessionStorage.getItem('fwq') || '{}'); } catch (e) {}
-const saveAns = () => { try { sessionStorage.setItem('fwq', JSON.stringify(ans)); } catch (e) {} };
-const sayAns = (q, l) => { const v = ans[q.k]; if (v === undefined) return ''; if (q.k === 'score' && typeof v === 'string') return v; return T[l].qs.find(x => x.k === q.k).o[v]; };
-const answered = () => T[lang].qs.every(q => ans[q.k] !== undefined);
-const a1 = () => T[lang].qs.map(q => T[lang].a1[q.k] + ': ' + sayAns(q, lang)).join(' | ');
-let qStep = 0;
-function drawQs() {
-  const c = T[lang], qs = c.qs, box = $('qs');
-  if (answered() && qStep >= qs.length) {
-    box.innerHTML = `<p class="ans"><b>${c.yours}:</b> ${qs.map(q => esc(sayAns(q, lang))).join(' · ')}<button type="button" id="qchg">${c.change}</button></p>`;
-    if ($('calwrap').hidden) { $('calwrap').hidden = false; loadCalendar(); tag('CalendarShown'); }
-    return;
-  }
-  $('calwrap').hidden = true;
-  qStep = Math.min(qStep, qs.length - 1);
-  const q = qs[qStep], cur = ans[q.k];
-  box.innerHTML = `<p class="qof">${fill(c.of, { n: qStep + 1, t: qs.length })}</p><h3 id="qh" tabindex="-1">${q.q}</h3>` +
-    (q.k === 'score' ? `<div class="row"><input id="score" type="text" maxlength="40" autocomplete="off" placeholder="${q.ph}" aria-label="${q.q}" value="${typeof cur === 'string' ? esc(cur) : ''}"><button type="button" class="cta" id="snext" style="width:auto;margin:0;flex:none">${q.next}</button></div>` : '') +
-    `<div class="opts${q.two ? ' two' : ''}">${q.o.map((o, i) => `<button type="button" class="opt" data-i="${i}" aria-pressed="${cur === i}">${o}</button>`).join('')}</div>` +
-    (qStep ? `<button type="button" class="qback" id="qback">‹ ${c.qBack}</button>` : '');
+// ---------- every "Book my free week" button goes to the booking page ----------
+// /free-week/book/ shows only the calendar (Calendly asks the questions), keeping the language and ad details.
+function bookHref() {
+  const u = new URL('/free-week/book/', location.origin);
+  u.searchParams.set('lang', lang);
+  ['utm_source','utm_medium','utm_content','utm_term','utm_campaign','fbclid','gclid','hook','preview','mstest'].forEach(k => { const v = params.get(k); if (v) u.searchParams.set(k, v); });
+  return u.pathname + u.search;
 }
-function answerQ(v) {
-  const q = T[lang].qs[qStep]; ans[q.k] = v; saveAns();
-  tag(({ grade: 'Q1_Grade', score: 'Q2_Score', cit: 'Q3_Citizen' })[q.k]);
-  qStep++;
-  drawQs(); $('qh')?.focus({ preventScroll: true });
-}
-$('qs').addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b) return;
-  if (b.id === 'qchg') { qStep = 0; drawQs(); return; }
-  if (b.id === 'qback') { qStep = Math.max(0, qStep - 1); drawQs(); return; }
-  if (b.id === 'snext') { const v = $('score').value.trim().slice(0, 40); return answerQ(v || 1); }   // empty = "Not sure"
-  if (b.dataset.i !== undefined) answerQ(+b.dataset.i);
-});
-$('qs').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'score') { e.preventDefault(); $('snext').click(); } });
+function links() { document.querySelectorAll('a[href="#book"], a[data-book]').forEach(a => { a.setAttribute('data-book', '1'); a.href = bookHref(); }); }
+document.addEventListener('click', e => { const a = e.target.closest('a[data-book]'); if (a) tag('BookClicked'); });
+// Did the visitor scroll to the "how it works" box?
+if ('IntersectionObserver' in window) { const seen = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { tag('HowItWorksSeen'); seen.disconnect(); } }, { threshold: 0.3 }); seen.observe($('book')); }
 
-// ---------- the calendar ----------
-function calUrl() {
-  const u = new URL('https://calendly.com/mezascholars2025/' + CALENDAR[lang]);
-  u.searchParams.set('hide_gdpr_banner', '1');
-  u.searchParams.set('hide_event_type_details', '1');   // this page explains the call
-  u.searchParams.set('primary_color', '2a5298');
-  Object.keys(utm).forEach(k => { if (utm[k]) u.searchParams.set(k, utm[k]); });
-  u.searchParams.set('utm_campaign', 'lang_' + lang);    // the thank-you page reads the language from this
-  // the answers, in the booking's notes box. Spaces as %20: Calendly shows a "+" literally.
-  return u.toString() + (answered() ? '&a1=' + encodeURIComponent(a1()) : '');
-}
-let calAlive = false, slowTimer = 0;
-function loadCalendar() {
-  const box = $('calendly-embed');
-  box.innerHTML = `<div class="cal-loading">${T[lang].loading}</div>`;
-  $('cal-fb').innerHTML = fill(T[lang].fb, { u: esc(calUrl()) }); $('slow-link').href = calUrl();   // with the answers
-  calAlive = false; clearTimeout(slowTimer); $('cal-slow').classList.remove('show');
-  slowTimer = setTimeout(() => { if (!calAlive) $('cal-slow').classList.add('show'); }, 8000);
-  const go = () => { box.innerHTML = ''; Calendly.initInlineWidget({ url: calUrl(), parentElement: box, resize: true }); };
-  if (window.Calendly) return go();
-  if (!document.getElementById('cal-js')) {
-    const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'https://assets.calendly.com/assets/external/widget.css'; document.head.appendChild(css);
-    const s = document.createElement('script'); s.id = 'cal-js'; s.src = 'https://assets.calendly.com/assets/external/widget.js'; s.async = true; document.body.appendChild(s);
-  }
-  document.getElementById('cal-js').addEventListener('load', go, { once: true });
-}
-let booked = false;
-window.addEventListener('message', e => {
-  if (e.origin !== 'https://calendly.com' || !e.data || typeof e.data.event !== 'string') return;
-  const ev = e.data.event;
-  if (!calAlive) { calAlive = true; $('cal-slow').classList.remove('show'); }
-  if (ev === 'calendly.date_and_time_selected') {
-    tag('TimeSelected');
-    if (!test && !sent.fbTime) { sent.fbTime = 1; if (typeof fbq === 'function') fbq('trackCustom', 'SelectedTime', { content_name: 'Free Week', lang, source: utm.utm_source || 'direct' }); }
-  }
-  if (ev === 'calendly.event_scheduled' && !booked) {
-    booked = true; tag('CallBooked');
-    if (!test) {
-      if (typeof fbq === 'function') fbq('track', 'Lead', { content_name: 'Free Week Call', lang });
-      if (typeof gtag === 'function') gtag('event', 'freeweek_call_booked', { lang });
-    }
-    try { sessionStorage.setItem('fwcall', '1'); } catch (x) {}
-    const p = e.data.payload || {}, g = new URLSearchParams();
-    Object.keys(utm).forEach(k => { if (utm[k]) g.set(k, utm[k]); });
-    g.set('utm_campaign', 'lang_' + lang); g.set('offer', 'fwcall'); g.set('via', 'embed');
-    if (PREVIEW) g.set('preview', '1');
-    try { if (p.event && p.event.uri) g.set('event_uri', p.event.uri.split('/').pop()); } catch (x) {}
-    try { if (p.invitee && p.invitee.uri) g.set('invitee_uuid', p.invitee.uri.split('/').pop()); } catch (x) {}
-    setTimeout(() => { location.href = '/gracias.html?' + g.toString(); }, 1200);
-  }
-});
-// Did the visitor scroll far enough to see the calendar?
-if ('IntersectionObserver' in window) { const seen = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { tag('CalendarSeen'); seen.disconnect(); } }, { threshold: 0.3 }); seen.observe($('book')); }
-
-text();
-qStep = T[lang].qs.findIndex(q => ans[q.k] === undefined); if (qStep < 0) qStep = T[lang].qs.length;
-drawQs();
+text(); links();
 }
 </script>
 </body>
