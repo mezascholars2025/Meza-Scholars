@@ -716,8 +716,8 @@ function calUrl() {
   u.searchParams.set('primary_color', '2a5298');
   Object.keys(utm).forEach(k => { if (utm[k]) u.searchParams.set(k, utm[k]); });
   u.searchParams.set('utm_campaign', 'lang_' + lang);    // the thank-you page reads the language from this
-  if (answered()) u.searchParams.set('a1', a1());        // the answers, in the booking's notes box
-  return u.toString();
+  // the answers, in the booking's notes box. Spaces as %20: Calendly shows a "+" literally.
+  return u.toString() + (answered() ? '&a1=' + encodeURIComponent(a1()) : '');
 }
 let calAlive = false, slowTimer = 0;
 function loadCalendar() {
