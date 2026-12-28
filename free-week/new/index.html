@@ -187,6 +187,12 @@ header{position:sticky;top:0;z-index:9;background:#fff;border-bottom:1px solid v
 .cal-loading{padding:40px 16px;text-align:center;color:var(--muted);font-size:15px}
 .cal-slow{display:none;text-align:center;padding:10px 8px 0}.cal-slow.show{display:block}
 .cal-fb{font-size:14px;color:var(--muted);text-align:center;margin-top:8px}
+#qs{margin-top:16px}#qs .opts{max-width:560px}#qs .row{max-width:560px}
+.calbox .qof{font-size:14px;font-weight:700;color:var(--muted);margin:0}
+.calbox #qh{font-size:20px;line-height:1.3;color:var(--navy);margin:4px 0 0}
+.calbox .qback{border:0;background:none;color:var(--blue);font:inherit;font-size:15px;font-weight:700;cursor:pointer;padding:10px 0 0}
+.calbox .ans{font-size:15px;background:var(--tint);border-radius:10px;padding:10px 12px}
+.calbox .ans button{border:0;background:none;color:var(--blue);font:inherit;font-weight:700;cursor:pointer;padding:0 0 0 6px}
 @media(max-width:879px){.ask{padding-block:18px 26px}.calbox{padding:16px 12px;display:flex;flex-direction:column}#calendly-embed{margin:6px -8px 0}.calbox .calp,.calbox .hint{order:3}.calbox .calp{margin-top:14px}.cal-slow,.cal-fb{order:2}}
 /* phones: the calendar comes right after the title, the explanation below it (same idea as /book/) */
 </style>
@@ -194,9 +200,12 @@ header{position:sticky;top:0;z-index:9;background:#fff;border-bottom:1px solid v
   <h2 data-t="calH"></h2>
   <p class="calp" data-h="calP"></p>
   <p class="hint" data-t="calHint"></p>
+  <div id="qs" aria-live="polite"></div>
+  <div id="calwrap" hidden>
   <div id="calendly-embed"><div class="cal-loading" data-t="loading"></div></div>
   <div class="cal-slow" id="cal-slow"><a class="cta" id="slow-link" href="#" target="_blank" rel="noopener" data-t="slowB"></a></div>
   <p class="cal-fb" id="cal-fb"></p>
+  </div>
 </div></div></section>
 <style>
 .lede{font-size:17px;margin-top:12px;max-width:42em}
@@ -307,7 +316,8 @@ footer .in{padding-block:22px;display:grid;gap:8px}footer a{color:#fff}
 // The ad promises the free week; this page only books the free 30-minute call.
 // On the call Sebastian explains the free week, books the classes, practice test
 // and results call, and explains the $20 deposit (also in the last FAQ).
-// CALENDAR: the 30-minute Calendly events for this offer.
+// CALENDAR: the 30-minute Calendly events for this offer. Before the calendar, the same questions as
+// the regular consults (Spanish adds the citizenship question); answers are prefilled into the booking notes.
 // Tracking: Meta "Lead" when a call is booked (the free-week ad sets optimize for
 // Lead), "SelectedTime" when a time is picked; Clarity tag freeweek =
 // CalendarSeen / TimeSelected / CallBooked. Then /gracias.html?offer=fwcall,
@@ -380,6 +390,38 @@ const T = {
   "calH": "Book your free 30-minute call",
   "calP": "We’ll go over your student’s SAT situation, walk you through the free week and, if it’s a good fit, set up the classes and practice test with you. <b>The free week is a trial of our full SAT program.</b>",
   "calHint": "Zoom call · Please join with your student · You’ll get a confirmation by email",
+  "of": "Question {n} of {t} · then pick a time",
+  "qBack": "Back",
+  "yours": "Your answers",
+  "change": "Change",
+  "qs": [
+   {
+    "k": "grade",
+    "q": "What grade is your student in?",
+    "o": [
+     "9th grade",
+     "10th grade",
+     "11th grade",
+     "12th grade"
+    ],
+    "two": 1
+   },
+   {
+    "k": "score",
+    "q": "What was their most recent SAT or PSAT score?",
+    "ph": "For example, 1150",
+    "next": "Next",
+    "o": [
+     "Hasn’t taken it yet",
+     "Not sure"
+    ]
+   }
+  ],
+  "a1": {
+   "grade": "Grade",
+   "score": "Last SAT/PSAT",
+   "cit": "US citizen or permanent resident"
+  },
   "loading": "Loading the calendar…",
   "slowB": "Open the calendar →",
   "fb": "Calendar not loading? <a href=\"{u}\" target=\"_blank\" rel=\"noopener\">Open it here</a> or call us at <a href=\"tel:+17542524418\">(754) 252-4418</a>.",
@@ -471,6 +513,47 @@ const T = {
   "calH": "Reserva tu llamada gratis de 30 minutos",
   "calP": "Revisaremos la situación de tu hijo/a con el SAT, te explicaremos la semana gratis y, si es una buena opción, programaremos contigo las clases y el examen de práctica. <b>La semana gratis es una prueba de nuestro programa SAT completo.</b>",
   "calHint": "Llamada por Zoom · Conéctate con tu hijo/a · Recibirás la confirmación por correo",
+  "of": "Pregunta {n} de {t} · luego eliges la hora",
+  "qBack": "Atrás",
+  "yours": "Tus respuestas",
+  "change": "Cambiar",
+  "qs": [
+   {
+    "k": "grade",
+    "q": "¿En qué grado está tu hijo/a?",
+    "o": [
+     "9º grado",
+     "10º grado",
+     "11º grado",
+     "12º grado"
+    ],
+    "two": 1
+   },
+   {
+    "k": "score",
+    "q": "¿Cuál fue su último puntaje de SAT o PSAT?",
+    "ph": "Por ejemplo, 1150",
+    "next": "Seguir",
+    "o": [
+     "Todavía no lo ha tomado",
+     "No estoy seguro/a"
+    ]
+   },
+   {
+    "k": "cit",
+    "q": "¿Tu hijo/a es ciudadano/a de EE. UU. o residente permanente (green card)? Bright Futures lo requiere.",
+    "o": [
+     "Sí",
+     "No",
+     "No estoy seguro/a"
+    ]
+   }
+  ],
+  "a1": {
+   "grade": "Grado",
+   "score": "Último SAT/PSAT",
+   "cit": "Ciudadano/a o residente permanente"
+  },
   "loading": "Cargando el calendario…",
   "slowB": "Abrir el calendario →",
   "fb": "¿El calendario no carga? <a href=\"{u}\" target=\"_blank\" rel=\"noopener\">Ábrelo aquí</a> o llámanos al <a href=\"tel:+17542524418\">(754) 252-4418</a>.",
@@ -579,12 +662,51 @@ function text() {
 }
 document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => {
   if (b.dataset.lang === lang) return;
-  lang = b.dataset.lang; text(); loadCalendar();   // the calendar switches to that language's event
+  lang = b.dataset.lang; text(); if (answered() && !$('calwrap').hidden) loadCalendar(); else { $('calwrap').hidden = true; qStep = T[lang].qs.findIndex(q => ans[q.k] === undefined); if (qStep < 0) qStep = T[lang].qs.length; drawQs(); }
   try { history.replaceState(null, '', location.pathname + '?' + (p => (p.set('lang', lang), p))(new URLSearchParams(location.search)).toString()); } catch (e) {}
 }));
 $('gtrack').addEventListener('click', e => { const b = e.target.closest('.gmore'); if (!b) return; const p = b.previousElementSibling, o = p.classList.toggle('open'); b.textContent = T[lang][o ? 'rLess' : 'rMore']; });
 [['gprev', -1], ['gnext', 1]].forEach(([id, d]) => $(id).addEventListener('click', () => { const t = $('gtrack'); t.scrollBy({ left: d * t.clientWidth * .95, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); }));
 document.querySelector('.fineprint').addEventListener('click', () => document.querySelectorAll('#five details').forEach(d => d.open = true));
+
+// ---------- a few questions before the calendar (same as the regular consults) ----------
+// English: grade and last score. Spanish: also citizenship/green card (Bright Futures requires it).
+// The answers go into the Calendly booking's notes box (a1), so they show up on the booking.
+let ans = {}; try { ans = JSON.parse(sessionStorage.getItem('fwq') || '{}'); } catch (e) {}
+const saveAns = () => { try { sessionStorage.setItem('fwq', JSON.stringify(ans)); } catch (e) {} };
+const sayAns = (q, l) => { const v = ans[q.k]; if (v === undefined) return ''; if (q.k === 'score' && typeof v === 'string') return v; return T[l].qs.find(x => x.k === q.k).o[v]; };
+const answered = () => T[lang].qs.every(q => ans[q.k] !== undefined);
+const a1 = () => T[lang].qs.map(q => T[lang].a1[q.k] + ': ' + sayAns(q, lang)).join(' | ');
+let qStep = 0;
+function drawQs() {
+  const c = T[lang], qs = c.qs, box = $('qs');
+  if (answered() && qStep >= qs.length) {
+    box.innerHTML = `<p class="ans"><b>${c.yours}:</b> ${qs.map(q => esc(sayAns(q, lang))).join(' · ')}<button type="button" id="qchg">${c.change}</button></p>`;
+    if ($('calwrap').hidden) { $('calwrap').hidden = false; loadCalendar(); tag('CalendarShown'); }
+    return;
+  }
+  $('calwrap').hidden = true;
+  qStep = Math.min(qStep, qs.length - 1);
+  const q = qs[qStep], cur = ans[q.k];
+  box.innerHTML = `<p class="qof">${fill(c.of, { n: qStep + 1, t: qs.length })}</p><h3 id="qh" tabindex="-1">${q.q}</h3>` +
+    (q.k === 'score' ? `<div class="row"><input id="score" type="text" maxlength="40" autocomplete="off" placeholder="${q.ph}" aria-label="${q.q}" value="${typeof cur === 'string' ? esc(cur) : ''}"><button type="button" class="cta" id="snext" style="width:auto;margin:0;flex:none">${q.next}</button></div>` : '') +
+    `<div class="opts${q.two ? ' two' : ''}">${q.o.map((o, i) => `<button type="button" class="opt" data-i="${i}" aria-pressed="${cur === i}">${o}</button>`).join('')}</div>` +
+    (qStep ? `<button type="button" class="qback" id="qback">‹ ${c.qBack}</button>` : '');
+}
+function answerQ(v) {
+  const q = T[lang].qs[qStep]; ans[q.k] = v; saveAns();
+  tag(({ grade: 'Q1_Grade', score: 'Q2_Score', cit: 'Q3_Citizen' })[q.k]);
+  qStep++;
+  drawQs(); $('qh')?.focus({ preventScroll: true });
+}
+$('qs').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'qchg') { qStep = 0; drawQs(); return; }
+  if (b.id === 'qback') { qStep = Math.max(0, qStep - 1); drawQs(); return; }
+  if (b.id === 'snext') { const v = $('score').value.trim().slice(0, 40); return answerQ(v || 1); }   // empty = "Not sure"
+  if (b.dataset.i !== undefined) answerQ(+b.dataset.i);
+});
+$('qs').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'score') { e.preventDefault(); $('snext').click(); } });
 
 // ---------- the calendar ----------
 function calUrl() {
@@ -594,12 +716,14 @@ function calUrl() {
   u.searchParams.set('primary_color', '2a5298');
   Object.keys(utm).forEach(k => { if (utm[k]) u.searchParams.set(k, utm[k]); });
   u.searchParams.set('utm_campaign', 'lang_' + lang);    // the thank-you page reads the language from this
+  if (answered()) u.searchParams.set('a1', a1());        // the answers, in the booking's notes box
   return u.toString();
 }
 let calAlive = false, slowTimer = 0;
 function loadCalendar() {
   const box = $('calendly-embed');
   box.innerHTML = `<div class="cal-loading">${T[lang].loading}</div>`;
+  $('cal-fb').innerHTML = fill(T[lang].fb, { u: esc(calUrl()) }); $('slow-link').href = calUrl();   // with the answers
   calAlive = false; clearTimeout(slowTimer); $('cal-slow').classList.remove('show');
   slowTimer = setTimeout(() => { if (!calAlive) $('cal-slow').classList.add('show'); }, 8000);
   const go = () => { box.innerHTML = ''; Calendly.initInlineWidget({ url: calUrl(), parentElement: box, resize: true }); };
@@ -639,7 +763,8 @@ window.addEventListener('message', e => {
 if ('IntersectionObserver' in window) { const seen = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { tag('CalendarSeen'); seen.disconnect(); } }, { threshold: 0.3 }); seen.observe($('book')); }
 
 text();
-loadCalendar();
+qStep = T[lang].qs.findIndex(q => ans[q.k] === undefined); if (qStep < 0) qStep = T[lang].qs.length;
+drawQs();
 }
 </script>
 </body>
