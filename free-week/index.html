@@ -502,6 +502,10 @@ function track(name, std) {           // no names, emails, phones or answers are
   if (typeof gtag === 'function') gtag('event', 'freeweek_' + name.toLowerCase(), { lang });
   if (typeof clarity === 'function') clarity('set', 'freeweek', name);
 }
+function ctag(name) {                 // Clarity only: which question or screen a visitor reached
+  if (test || sent['c:' + name]) return; sent['c:' + name] = 1;
+  if (typeof clarity === 'function') clarity('set', 'freeweek', name);
+}
 
 // ---------- matching headline for the $18,000 video ad ----------
 // The ad's link carries &hook=18k. Those visitors see the ad's own number first; everyone else sees the usual page.
@@ -621,9 +625,13 @@ async function recheck() {              // a call time in a shared link may have
 }
 
 // ---------- questions ----------
+function scoreNum() {
+  const m = String(ans.score ?? '').match(/\d{3,4}/), v = m ? +m[0] : 0;
+  return v >= 400 && v <= 1600 ? Math.round(v / 10) * 10 : 0;
+}
 function scoreNote() {
-  const n = T[lang].n, s = +ans.score;
-  if (!s) return n.none;
+  const n = T[lang].n, s = scoreNum();
+  if (!s) return ['none', 'unsure'].includes(ans.score) ? n.none : '';
   const [m, a] = ans.grade === 3 ? [1190, 1330] : [1200, 1350];   // 12th grade = Class of 2027
   if (s < m) return fill(n.med, { s, d: m - s, c: m }) + n.req;
   if (s < a) return fill(n.aca, { s, d: a - s, c: a }) + n.req;
@@ -635,6 +643,7 @@ function options(q) {
   return d.concat(last ? fill(q.o[0], { d: last }) : [], q.o[1]);
 }
 function draw(focus) {
+  if (step === 9) ctag('ContactFormShown'); else if (step === 14) ctag('ClassPickerShown');
   const c = T[lang], Q = c.q, box = $('quiz'), total = Q.length;
   $('heroIn').classList.remove('wide');
   const at = n => fill(c.sN, { n });
@@ -644,7 +653,7 @@ function draw(focus) {
     box.innerHTML = (!step && fromShare && picked() ? pickedBox(c) : '') + (step ? '' : `<h2 style="margin-bottom:4px">${c.quizH}</h2><p class="sm" style="margin:0 0 14px">${c.quizS}</p>`) +
       head(fill(c.of, { n: step + 1, t: total }), 100 * (step + .4) / (total + 1)) +
       (note ? `<p class="note">${esc(note)}</p>` : '') + `<h2 id="qh" tabindex="-1">${q.q}</h2>` +
-      (q.k === 'score' ? `<div class="row"><input id="score" type="text" inputmode="numeric" maxlength="4" placeholder="${q.ph}" aria-label="${q.q}" value="${+ans.score || ''}"><button type="button" class="cta" id="snext" style="width:auto;margin:0">${q.next}</button></div>${err ? `<p class="err" role="alert">${err}</p>` : ''}` : '') +
+      (q.k === 'score' ? `<div class="row"><input id="score" type="text" maxlength="40" autocomplete="off" placeholder="${q.ph}" aria-label="${q.q}" value="${['none', 'unsure', undefined].includes(ans.score) ? '' : esc(ans.score)}"><button type="button" class="cta" id="snext" style="width:auto;margin:0">${q.next}</button></div>${err ? `<p class="err" role="alert">${err}</p>` : ''}` : '') +
       `<div class="opts${q.two ? ' two' : ''}">${options(q).map((o, i) => `<button type="button" class="opt" data-i="${i}" aria-pressed="${ans[q.k] === i && q.k !== 'score'}">${o}</button>`).join('')}</div>`;
   } else if (step === 8) {
     box.innerHTML = head(c.quizH, 92) + `<h2 id="qh" tabindex="-1">${c.gateH}</h2><p style="margin-top:12px">${c.gateP}</p><a class="cta" href="/calculator/?lang=${lang}">${c.gateA}</a>`;
@@ -689,7 +698,9 @@ function draw(focus) {
 function go(n) { err = ''; step = n; save(); draw(true); }
 function answer(k, v) {
   ans[k] = v; track('QuizStarted');
+  ctag(['Q1_Grade', 'Q2_Score', 'Q3_NextSAT', 'Q4_Price'][step] || 'Q' + (step + 1));
   if (step < T.en.q.length - 1) return go(step + 1);
+  ctag(ans.after === 2 ? 'Q4_NotNow' : 'Q4_Yes');
   track('QuizFinished');
   go(ans.after === 2 ? 8 : 9);
 }
@@ -713,9 +724,8 @@ $('quiz').addEventListener('click', e => {
   if (b.dataset.i) answer(q.k, q.k === 'score' ? ['none', 'unsure'][b.dataset.i] : +b.dataset.i);
 });
 function typed() {
-  const s = parseInt($('score').value, 10);
-  if (!(s >= 400 && s <= 1600)) { err = T[lang].q[1].bad; draw(); $('score').focus(); return; }
-  answer('score', Math.round(s / 10) * 10);
+  const v = $('score').value.trim().slice(0, 40);   // any answer is fine; empty counts as "Not sure"
+  answer('score', v || 'unsure');
 }
 $('quiz').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'score') { e.preventDefault(); typed(); } });
 $('quiz').addEventListener('input', e => { if (['ini', 'signer', 'agree'].includes(e.target.id)) $('perr').textContent = ''; if (e.target.id === 'ini') sign.initials = e.target.value; if (e.target.id === 'signer') sign.name = e.target.value; if (e.target.closest('#cf')) { read(); $('ferr').textContent = ''; e.target.removeAttribute('aria-invalid'); } });
@@ -724,7 +734,7 @@ function read() { me = { role: 'parent', student: $('student').value.trim(), nam
 // ---------- contact details, then calendar ----------
 function answers(l) {
   const Q = T[l].q, was = lang; lang = l;
-  const say = q => q.k === 'score' ? (+ans.score || (ans.score === 'none' ? q.o[0] : q.o[1])) : (options(q)[ans[q.k]] ?? '');
+  const say = q => q.k === 'score' ? (ans.score === 'none' ? q.o[0] : ans.score === 'unsure' || ans.score == null ? q.o[1] : String(ans.score)) : (options(q)[ans[q.k]] ?? '');
   const out = {}; Q.forEach(q => out[q.k] = say(q)); lang = was; return out;
 }
 const summary = () => answers('en');  // the lead sheet is always in English
@@ -865,6 +875,8 @@ if (step === 0) openShared();
 if (fromShare && step < 13) recheck();
 text(); draw(step >= 10);
 if (step >= 10) { const top = () => $('quiz').scrollIntoView({ behavior: 'instant' }); top(); addEventListener('load', top, { once: true }); }
+// Clarity: did the visitor scroll far enough to see the first question?
+if ('IntersectionObserver' in window) { const seen = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { ctag('QuizSeen'); seen.disconnect(); } }, { threshold: 0.5 }); seen.observe($('quiz')); }
 }
 </script>
 </body>
