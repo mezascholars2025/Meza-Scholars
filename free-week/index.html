@@ -172,6 +172,7 @@ header{position:sticky;top:0;z-index:9;background:#fff;border-bottom:1px solid v
     <a class="fineprint" href="#five" data-t="dep"></a>
     <p data-h="full"></p>
     <a class="cta" href="#book" data-t="ctaQ"></a>
+    <p class="deadline" data-dl></p>
   </div>
   <figure class="ph"><img src="/joshua-hero.jpg" alt="" id="jimg" width="1800" height="1200"></figure>
 </div></section>
@@ -185,9 +186,14 @@ header{position:sticky;top:0;z-index:9;background:#fff;border-bottom:1px solid v
 .go li b{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;font-size:16px}
 .go .cta{display:block;max-width:420px;margin:22px auto 0;font-size:19px;padding:18px 24px}
 .go .sm{margin-top:12px}
+.deadline{display:inline-block;margin-top:12px;background:#FFF4D1;color:#5B4300;border:1px solid #F3D27A;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:700;line-height:1.35}
+.deadline::before{content:"\23F3  "}
+.lead .deadline{display:block;text-align:center;border-radius:10px}
+@media(min-width:880px){.lead .deadline{display:inline-block;text-align:left}}
 </style>
 <section class="ask" id="book"><div class="in"><div class="quiz go">
   <h2 data-t="goH"></h2>
+  <p class="deadline" data-dl></p>
   <ol><li><b>1</b><span data-h="go1"></span></li><li><b>2</b><span data-h="go2"></span></li><li><b>3</b><span data-h="go3"></span></li></ol>
   <a class="cta" href="#book" data-t="ctaQ"></a>
   <p class="sm" data-t="goS"></p>
@@ -373,6 +379,7 @@ const T = {
   "go2": "On the call, we go over your student’s SAT situation and <b style=\"all:unset;font-weight:700\">set up the classes and practice test</b> with you.",
   "go3": "Your student takes 2 live classes with David, a practice test, and you get a results call at the end of the week.",
   "goS": "The free week is a trial of our full SAT program.",
+  "dl": "Next free week: {w} \u00b7 Spots close {c}", "dlToday": "today", "dlOn": "{d}",
   "calH": "Book your free 30-minute call",
   "calP": "We’ll go over your student’s SAT situation, walk you through the free week and, if it’s a good fit, set up the classes and practice test with you. <b>The free week is a trial of our full SAT program.</b>",
   "calHint": "Zoom call · Please join with your student · You’ll get a confirmation by email",
@@ -501,6 +508,7 @@ const T = {
   "go2": "En la llamada revisamos la situación de tu hijo/a con el SAT y <b style=\"all:unset;font-weight:700\">programamos contigo las clases y el examen de práctica</b>.",
   "go3": "Tu hijo/a toma 2 clases en vivo con David y un examen de práctica, y al final de la semana tienes una llamada de resultados.",
   "goS": "La semana gratis es una prueba de nuestro programa SAT completo.",
+  "dl": "Próxima semana gratis: {w} \u00b7 Las inscripciones cierran {c}", "dlToday": "hoy", "dlOn": "el {d}",
   "calH": "Reserva tu llamada gratis de 30 minutos",
   "calP": "Revisaremos la situación de tu hijo/a con el SAT, te explicaremos la semana gratis y, si es una buena opción, programaremos contigo las clases y el examen de práctica. <b>La semana gratis es una prueba de nuestro programa SAT completo.</b>",
   "calHint": "Llamada por Zoom · Conéctate con tu hijo/a · Recibirás la confirmación por correo",
@@ -629,6 +637,29 @@ document.addEventListener('click', async e => {
   if (ok) { b.textContent = T[lang].shOk; setTimeout(() => { b.textContent = T[lang].shB[2]; }, 2000); }
 });
 
+// ---------- next free week and its sign-up deadline ----------
+// The free week is always NEXT week. Spots close on the Monday a week before it starts (end of day, Florida time):
+// on a Monday the page says "spots close today" for next week; Tuesday to Sunday it shows the following week,
+// with spots closing next Monday. Sebastian sets the classes for that week on the call.
+const SKIP_WEEKS = [];   // Mondays (YYYY-MM-DD) of weeks with no free week, e.g. holidays; those weeks are skipped
+function fwDates() {
+  const p = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' }).split('-');
+  const t = new Date(+p[0], p[1] - 1, +p[2]), add = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+  const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  let close = add(t, (8 - t.getDay()) % 7), week = add(close, 7);
+  while (SKIP_WEEKS.includes(iso(week))) { close = add(close, 7); week = add(week, 7); }
+  return { close, week, end: add(week, 6), today: +close === +t };
+}
+function fwLine() {
+  const c = T[lang], d = fwDates(), loc = lang === 'es' ? 'es-US' : 'en-US';
+  const same = d.week.getMonth() === d.end.getMonth(), sm = x => x.toLocaleDateString(loc, { month: 'short', day: 'numeric' });
+  const w = lang === 'es'
+    ? (same ? `${d.week.getDate()}–${d.end.getDate()} de ${d.week.toLocaleDateString(loc, { month: 'long' })}` : `${d.week.getDate()} de ${d.week.toLocaleDateString(loc, { month: 'long' })} – ${d.end.getDate()} de ${d.end.toLocaleDateString(loc, { month: 'long' })}`)
+    : (same ? `${sm(d.week)}–${d.end.getDate()}` : `${sm(d.week)} – ${sm(d.end)}`);
+  const when = d.today ? c.dlToday : fill(c.dlOn, { d: d.close.toLocaleDateString(loc, { weekday: 'long', month: 'long', day: 'numeric' }) });
+  return fill(c.dl, { w, c: when });
+}
+
 // ---------- page text ----------
 function text() {
   const c = T[lang], nx = upcoming()[0];
@@ -636,7 +667,8 @@ function text() {
   document.title = lang === 'es' ? 'Semana SAT gratis | Meza Scholars' : 'Free SAT week | Meza Scholars';
   document.querySelectorAll('[data-t]').forEach(e => e.textContent = c[e.dataset.t]);
   document.querySelectorAll('[data-h]').forEach(e => e.innerHTML = c[e.dataset.h]);
-  document.querySelector('.ann').textContent = PREVIEW ? c.prac : nx ? fill(c.ann, { d: fmt(nx) }) : 'Meza Scholars';
+  document.querySelector('.ann').textContent = PREVIEW ? c.prac : fwLine();
+  document.querySelectorAll('[data-dl]').forEach(e => e.textContent = fwLine());
   document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
   const usd = v => '$' + v.toLocaleString('en-US');
   $('tot').textContent = usd(c.val.reduce((t, v) => t + v[1], 0));

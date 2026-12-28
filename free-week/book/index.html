@@ -342,7 +342,22 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
   function $(id) { return document.getElementById(id); }
   document.documentElement.lang = lang;
   document.title = c.title;
-  $('t-announce').innerHTML = params.get('preview') === '1' ? (lang === 'en' ? 'Practice mode: tracking is off. Bookings are real, so cancel any test.' : 'Modo de práctica: no se registra nada. Las reservas son reales, así que cancela cualquier prueba.') : c.announce;
+  // Next free week and its sign-up deadline (same rule as /free-week/): spots close on the Monday a week before.
+  function fwLine() {
+    var p = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' }).split('-');
+    var t = new Date(+p[0], p[1] - 1, +p[2]);
+    function add(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+    var close = add(t, (8 - t.getDay()) % 7), week = add(close, 7), end = add(week, 6), today = +close === +t;
+    var loc = lang === 'es' ? 'es-US' : 'en-US', same = week.getMonth() === end.getMonth();
+    function sm(x) { return x.toLocaleDateString(loc, { month: 'short', day: 'numeric' }); }
+    function mo(x) { return x.toLocaleDateString(loc, { month: 'long' }); }
+    var w = lang === 'es' ? (same ? week.getDate() + '–' + end.getDate() + ' de ' + mo(week) : week.getDate() + ' de ' + mo(week) + ' – ' + end.getDate() + ' de ' + mo(end))
+                          : (same ? sm(week) + '–' + end.getDate() : sm(week) + ' – ' + sm(end));
+    var day = close.toLocaleDateString(loc, { weekday: 'long', month: 'long', day: 'numeric' });
+    return lang === 'es' ? 'Próxima semana gratis: <strong>' + w + '</strong> · Las inscripciones cierran ' + (today ? '<strong>hoy</strong>' : 'el ' + day)
+                         : 'Next free week: <strong>' + w + '</strong> · Spots close ' + (today ? '<strong>today</strong>' : day);
+  }
+  $('t-announce').innerHTML = params.get('preview') === '1' ? (lang === 'en' ? 'Practice mode: tracking is off. Bookings are real, so cancel any test.' : 'Modo de práctica: no se registra nada. Las reservas son reales, así que cancela cualquier prueba.') : fwLine();
   $('t-tagline').textContent = c.tagline;
   $('t-rating').textContent = c.rating;
   $('t-h1').innerHTML = c.h1;
