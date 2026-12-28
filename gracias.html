@@ -83,7 +83,9 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
 
   var src = params.get('utm_source') || 'direct';
   if (typeof fbq === 'function') {
-    fbq('track', 'Schedule', { content_name: 'Free Consultation', source: src });
+    var fwCall = params.get('offer') === 'fwcall';   // free-week call page (/free-week/)
+    try { fwCall = fwCall || sessionStorage.getItem('fwcall') === '1'; } catch (e) {}
+    fbq('track', 'Schedule', { content_name: fwCall ? 'Free Week Call' : 'Free Consultation', source: src });
   }
   if (typeof gtag === 'function') {
     gtag('event', 'consult_booked', { source: src });
@@ -347,11 +349,20 @@ src="https://www.facebook.com/tr?id=1979333789636738&ev=PageView&noscript=1"
       var text = d.toLocaleString(l === 'en' ? 'en-US' : 'es-US', {
         weekday: 'long', month: 'long', day: 'numeric',
         hour: 'numeric', minute: '2-digit',
-        timeZone: params.get('offer') === 'freeweek' ? undefined : 'America/New_York', timeZoneName: 'short'   // free week: the family's own time zone
+        timeZone: ['freeweek', 'fwcall'].indexOf(params.get('offer')) >= 0 ? undefined : 'America/New_York', timeZoneName: 'short'   // free week: the family's own time zone
       });
       el.textContent = (l === 'en' ? 'Your call: ' : 'Su llamada: ') + text;
       el.style.display = el.hidden ? 'none' : 'block';
     } catch (e) {}
+  }
+
+  // Free-week call page (call only, Dec 2026): 30-minute call, classes are set up on the call.
+  var fwCallPage = params.get('offer') === 'fwcall';
+  try { fwCallPage = fwCallPage || sessionStorage.getItem('fwcall') === '1'; } catch (e) {}
+  if (fwCallPage) {
+    var sub = document.querySelector('.sub');
+    if (sub) sub.innerHTML = '<span class="es">Llamada gratis de 30 minutos con Meza Scholars por Zoom. En la llamada le explicamos la semana gratis y programamos con usted las clases de su hijo/a.</span>'
+      + '<span class="en">Free 30-minute call with Meza Scholars on Zoom. On the call we\u2019ll walk you through the free week and set up your student\u2019s classes with you.</span>';
   }
 
   // Free-week page: 30-minute call plus the "confirm your call" step.
